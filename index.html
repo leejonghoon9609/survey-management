@@ -3884,7 +3884,7 @@ body.swc-drag,body.swc-drag *{cursor:col-resize!important;user-select:none!impor
    BUILD 140: 사업 공정관리 — 측량방법(전체·실시간·탐사)을 공정판 카드 안, 「전체 물량」 제목 앞으로
    BUILD 141: 진행 단계에 「정산진행중」 추가 (정위치DB 와 완료 사이) — 일은 끝났는데 정산상황이 정산완료가 아닌 건
    ======================================================================== */
-const BUILD_NO='209';
+const BUILD_NO='210';
 const LEAD=2;   /* 표 맨 앞 고정 칸 수 : 체크바 + 순번 */
 document.getElementById('buildTag').textContent='BUILD '+BUILD_NO;
 
@@ -11060,8 +11060,8 @@ bindCloudPop();cloudInit();
    · 이은 사업은 카드에서 탱고 진행(실시간·결선·현장·탱고·정위치)·측점·거리·일별 작업자·작업계획서 승인구간을 1분마다 읽어 보여 줌
    · 보기만 : 공정관리 칸은 손대지 않음(다른 값은 빨강 「다름」 표시만)
    · 배치 경고 : 실시간 배치표에서 작업자를 넣으면(이은 사업) 승인구간·탱고 완료 경고 문구 · 배치표 사업명 앞 「작」 */
-const TG_SB={url:'https://yidswostdxaejjeikxhg.supabase.co',key:'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InlpZHN3b3N0ZHhhZWpqZWlreGhnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzc5NjM1MDAsImV4cCI6MjA5MzUzOTUwMH0.DIP9Yqr7v0Z5y4bdqU5UkoNn1OL0dh1WuYhaiOxtaq4'};   /* 탱고 공개(anon) 키 — 탱고 화면들에 이미 들어 있는 읽기용 */
-const TG_LINK_LABEL='탱고 연동',TG_APP='https://leejonghoon9609.github.io/survey-review/';
+var TG_SB={url:'https://yidswostdxaejjeikxhg.supabase.co',key:'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InlpZHN3b3N0ZHhhZWpqZWlreGhnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzc5NjM1MDAsImV4cCI6MjA5MzUzOTUwMH0.DIP9Yqr7v0Z5y4bdqU5UkoNn1OL0dh1WuYhaiOxtaq4'};   /* 탱고 공개(anon) 키 — 탱고 화면들에 이미 들어 있는 읽기용 */
+var TG_LINK_LABEL='탱고 연동',TG_APP='https://leejonghoon9609.github.io/survey-review/';
 async function tgGet(path,ms){const ctl=new AbortController();const t=setTimeout(()=>ctl.abort(),ms||15000);try{const r=await fetch(TG_SB.url+'/rest/v1/'+path,{headers:{apikey:TG_SB.key,Authorization:'Bearer '+TG_SB.key},signal:ctl.signal});if(!r.ok)throw new Error('탱고 서버 '+r.status);return await r.json();}finally{clearTimeout(t);}}
 function tgLinkIdx(make){const c=DISP.find(x=>x.label===TG_LINK_LABEL);if(c)return c.idx;if(!make)return null;const idx=nextColIdx();DISP.push({idx:idx,label:TG_LINK_LABEL,vis:false});return idx;}
 function tgLinkOf(d){const i=tgLinkIdx(false);if(i==null||!d||!d.row)return null;const v=d.row[i];if(!v)return null;try{const o=typeof v==='string'?JSON.parse(v):v;return o&&o.id?o:null;}catch(e){return null;}}
@@ -11069,7 +11069,7 @@ function tgLinkSet(d,o){const i=tgLinkIdx(true);d.row[i]=o?JSON.stringify(o):'';
 function tgBase(n){return String(n||'').replace(/_(S|A|B|C|TT?)\d*$/,'');}
 function tgNz(t){return String(t||'').toLowerCase().replace(/[\s_()\[\]·,.\-]/g,'');}
 function tgScore(a,b){a=tgNz(a);b=tgNz(b);if(!a||!b)return 0;const G={};for(let i=0;i<a.length-1;i++)G[a.substr(i,2)]=1;const g=Object.keys(G);if(!g.length)return 0;let n=0;g.forEach(x=>{if(b.indexOf(x)>=0)n++;});return n/g.length;}
-const TG_C={};   /* id → {at,data} 1분 캐시 */
+var TG_C={};   /* id → {at,data} 1분 캐시 */
 function tgLen(L){let s=0;(L||[]).forEach(l=>{if(!l||l.layer!=='통신관로'||!l.pts)return;for(let i=1;i<l.pts.length;i++)s+=Math.hypot(l.pts[i][0]-l.pts[i-1][0],l.pts[i][1]-l.pts[i-1][1]);});return s;}
 function tgClip(a,b,z){let t0=0,t1=1;const dx=b[0]-a[0],dy=b[1]-a[1],P=[-dx,dx,-dy,dy],Q=[a[0]-z.x0,z.x1-a[0],a[1]-z.y0,z.y1-a[1]];for(let i=0;i<4;i++){if(P[i]===0){if(Q[i]<0)return 0;}else{const t=Q[i]/P[i];if(P[i]<0){if(t>t1)return 0;if(t>t0)t0=t;}else{if(t<t0)return 0;if(t<t1)t1=t;}}}return (t1-t0)*Math.hypot(dx,dy);}
 async function tgFetch(link,force){const c=TG_C[link.id];if(c&&!force&&Date.now()-c.at<60000)return c.data;
@@ -11127,7 +11127,7 @@ async function tgRender(d,L,force){const B=document.getElementById('tgLB');if(!B
   B.innerHTML=h;
   try{const c=document.querySelector('#tgLinkPop .th .meta');if(c&&!/탱고 /.test(c.textContent))c.textContent+=' · 탱고 '+tgMd(T.upd)+' 저장';}catch(_){}}
 /* 배치표 「작」·연동 표시 + 작업자 넣을 때 경고 — 캐시가 없으면 뒤에서 읽어 두고 다시 그림 */
-function tgRowBadge(d){const L=tgLinkOf(d);if(!L)return '';const c=TG_C[L.id];if(!c&&!TG_C['_q'+L.id]){TG_C['_q'+L.id]=1;tgFetch(L).then(()=>{try{pjR();}catch(_){}}).catch(()=>{});}const T=c&&c.data;return (T&&T.zones?tgWz(d):'')+'<i class="tgln" title="탱고 연동(시범)">탱고</i>';}
+function tgRowBadge(d){if(!TG_C||!TG_LINK_LABEL)return '';const L=tgLinkOf(d);if(!L)return '';const c=TG_C[L.id];if(!c&&!TG_C['_q'+L.id]){TG_C['_q'+L.id]=1;tgFetch(L).then(()=>{try{pjR();}catch(_){}}).catch(()=>{});}const T=c&&c.data;return (T&&T.zones?tgWz(d):'')+'<i class="tgln" title="탱고 연동(시범)">탱고</i>';}
 function tgWarnAssign(d){const L=tgLinkOf(d);if(!L)return;const go=T=>{const m=[];if(T.zones)m.push('⚠ 작업계획서 승인 사업 — 승인 구간 '+T.zones+'개(관로 '+T.zLen.toFixed(1)+'m) 안에서만 작업하세요');if(T.done)m.push('⚠ 탱고에는 이미 실시간 완료('+tgMd(T.doneAt)+')로 등록된 사업이에요');if(m.length)tgWarnBox(d,m);};const c=TG_C[L.id];if(c)go(c.data);else tgFetch(L).then(go).catch(()=>{});}
 function tgWarnBox(d,m){const o=document.getElementById('tgWarn');if(o)o.remove();const w=document.createElement('div');w.id='tgWarn';w.style.cssText='position:fixed;left:50%;top:84px;transform:translateX(-50%);z-index:4100;background:#fffde7;border:3px solid #e53935;border-radius:12px;box-shadow:0 0 0 4px rgba(255,214,0,.55),0 10px 30px rgba(0,0,0,.25);padding:12px 16px;max-width:min(640px,92vw);font-size:13.5px;color:#5d4037';
   w.innerHTML='<div style="display:flex;align-items:center;gap:8px;margin-bottom:6px"><b style="color:#d50000;font-size:14px">작업 배치 확인</b><span style="font-size:12px;color:#8d6e00">'+esc(d.work||'')+'</span><button type="button" style="margin-left:auto;border:1px solid #e0c200;background:#fff;border-radius:6px;padding:2px 10px;font-weight:800;cursor:pointer">확인</button></div>'+m.map(x=>'<div style="font-weight:800;color:#b71c1c;margin-top:3px">'+esc(x)+'</div>').join('');
@@ -11193,19 +11193,22 @@ setTimeout(()=>{try{tgAddRender(true);}catch(_){}},2500);
 /* ======================= BUILD 208 : 「작」 배지 · 카드 「작업계획서 승인 필요」 =======================
    · 탱고에서 작업계획서 승인구간이 있는(「작」) 사업 → 공정관리 목록·카드 제목 앞에도 빨강 「작」
    · 사업 카드 진행 현황 오른쪽 위 : 「⚠ 작업계획서 승인 필요」 (승인 구간 수·관로 길이) */
-let TG_WZ_T=null;
+var TG_WZ_T=null;
 function tgWzRefresh(){clearTimeout(TG_WZ_T);TG_WZ_T=setTimeout(()=>{['renderLeftList','renderPeriods','renderPerWin','pgRender','plRender','pjR'].forEach(f=>{try{if(typeof window[f]==='function')window[f]();}catch(_){}});
   try{const d=DATA.find(x=>String(x._id)===String(CARD_ID));const t=document.getElementById('tcTitle');if(d&&t&&t.offsetParent){t.innerHTML=tgWz(d)+esc(d.work||'(사업명 없음)');const w=document.getElementById('tcWpz');if(w)w.outerHTML=tgCardWpz(d);}}catch(_){}},300);}
-function tgWzData(d){const L=tgLinkOf(d);if(!L)return null;const c=TG_C[L.id];if(!c&&!TG_C['_q'+L.id]){TG_C['_q'+L.id]=1;tgFetch(L).then(tgWzRefresh).catch(()=>{});}return c?c.data:undefined;}
-function tgWz(d){const T=tgWzData(d);if(!(T&&T.zones))return '';const A=wpaOf(d);return '<i class="tgwb'+(A?' ok':'')+'" title="작업계획서 승인 사업 — '+(A?'승인완료('+tgMd(A.at)+')':'승인 필요')+' · 승인 구간 '+T.zones+'개 · 관로 '+T.zLen.toFixed(1)+'m (탱고)">작</i>';}
+function tgWzData(d){if(!TG_C||!TG_LINK_LABEL)return null;const L=tgLinkOf(d);if(!L)return null;const c=TG_C[L.id];if(!c&&!TG_C['_q'+L.id]){TG_C['_q'+L.id]=1;tgFetch(L).then(tgWzRefresh).catch(()=>{});}return c?c.data:undefined;}
+function tgWz(d){try{return tgWz0(d);}catch(e){return '';}}
+function tgWz0(d){const T=tgWzData(d);if(!(T&&T.zones))return '';const A=wpaOf(d);return '<i class="tgwb'+(A?' ok':'')+'" title="작업계획서 승인 사업 — '+(A?'승인완료('+tgMd(A.at)+')':'승인 필요')+' · 승인 구간 '+T.zones+'개 · 관로 '+T.zLen.toFixed(1)+'m (탱고)">작</i>';}
 function wpaFit(){const z=document.getElementById('tcWpz');if(!z)return;const m=z.closest('.tc2-main'),bar=m&&m.querySelector('.tl-prog');if(!bar)return;const h=bar.getBoundingClientRect().top-m.getBoundingClientRect().top-14;z.style.height=Math.max(64,Math.min(120,h))+'px';}
-function tgCardWpz(d){setTimeout(wpaFit,0);const T=tgWzData(d);if(T===null)return '';if(T===undefined)return '<span class="tcwpz ld" id="tcWpz"><small>탱고에서 작업계획서 승인 구간 확인 중…</small></span>';if(!T.zones)return '';
+function tgCardWpz(d){try{return tgCardWpz0(d);}catch(e){return '';}}
+function tgCardWpz0(d){setTimeout(wpaFit,0);const T=tgWzData(d);if(T===null)return '';if(T===undefined)return '<span class="tcwpz ld" id="tcWpz"><small>탱고에서 작업계획서 승인 구간 확인 중…</small></span>';if(!T.zones)return '';
   const A=wpaOf(d),sub='승인 구간 '+T.zones+'개 · 구간 안 관로 '+T.zLen.toFixed(1)+'m / 전체 '+T.len.toFixed(1)+'m';
   if(A)return '<span class="tcwpz ok" id="tcWpz" data-wpa="view" title="눌러서 승인서 보기 · 다른 파일을 끌어다 놓으면 바꿔요"><b>✅ 작업계획서 승인완료</b><small>'+esc(sub)+'</small><span class="dz">📄 '+esc(String(A.name).slice(0,22))+' · '+esc(tgMd(A.at))+' '+esc(A.by||'')+'<i data-wpa="del">빼기</i></span></span>';
   return '<span class="tcwpz" id="tcWpz" data-wpa="pick" title="작업계획서 승인서 파일을 끌어다 놓거나 눌러서 등록"><b>⚠ 작업계획서 승인 필요</b><small>'+esc(sub)+'</small><span class="dz">📎 승인서를 끌어다 놓거나 눌러서 등록</span></span>';}
 /* ---- BUILD 209 : 작업계획서 승인서 등록 (배지에 끌어다 놓기·눌러서 고르기) → 승인완료(초록) ----
    숨김 칸 「작업계획서 승인서」 = {key,name,size,type,at,by} · 파일은 공용 파일(gj_files)에 */
 var WPA_LABEL='작업계획서 승인서';
+setTimeout(()=>{try{tgWzRefresh();}catch(_){}},0);   /* 시작 때 목록이 먼저 그려졌으면 「작」을 붙여 다시 그림 */
 function wpaOf(d){const c=DISP.find(x=>x.label===WPA_LABEL);if(!c||!d||!d.row)return null;const v=d.row[c.idx];if(!v)return null;try{const o=typeof v==='string'?JSON.parse(v):v;return o&&o.key?o:null;}catch(e){return null;}}
 function wpaCard(){return DATA.find(x=>String(x._id)===String(CARD_ID))||null;}
 async function wpaPut(d,file){if(!d||!file)return;if(file.size>20*1024*1024){toast('20MB 보다 큰 파일은 올릴 수 없어요',true);return;}
