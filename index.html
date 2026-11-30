@@ -1465,6 +1465,37 @@ body.rt-nmdrag *{cursor:col-resize !important;}
 #rtCxPop .cf .r{background:#EA002C;border-color:#EA002C;color:#fff;}
 #rtCxPop .cf .b{background:#2563EB;border-color:#2563EB;color:#fff;}
 #rtCxPop .cf .g{background:#16A34A;border-color:#16A34A;color:#fff;}
+
+/* ===== BUILD 206 : 탱고 연동(시범) — 사업 카드 「탱고」 · 배치 경고 ===== */
+#tgLinkPop{position:fixed;inset:0;z-index:4000;background:rgba(15,23,42,.42);display:flex;align-items:center;justify-content:center}
+#tgLinkPop .tw{width:min(1240px,96vw);max-height:92vh;overflow:auto;background:#fff;border-radius:14px;box-shadow:0 12px 40px rgba(0,0,0,.3)}
+#tgLinkPop .th{padding:13px 18px;border-bottom:2px solid #EA002C;display:flex;align-items:center;gap:10px;position:sticky;top:0;background:#fff;z-index:2}
+#tgLinkPop .th b{font-size:16px}#tgLinkPop .meta{font-size:12px;color:#64748b}
+#tgLinkPop .tag{font-size:11px;font-weight:800;border-radius:5px;padding:2px 7px}#tgLinkPop .tag.ln{background:#16a34a;color:#fff}#tgLinkPop .tag.pl{background:#fef3c7;color:#92400e;border:1px solid #f59e0b}
+#tgLinkPop .tx{margin-left:auto;border:1px solid #cbd5e1;background:#fff;border-radius:8px;width:32px;height:32px;font-size:17px;cursor:pointer;color:#64748b}
+#tgLinkPop .row{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:14px 18px}
+#tgLinkPop .box{border:1.5px solid #e2e8f0;border-radius:11px;padding:12px 14px}
+#tgLinkPop .h{font-weight:900;font-size:14px;border-left:4px solid var(--c);padding-left:8px;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+#tgLinkPop .steps{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:6px 0 12px}
+#tgLinkPop .st{border:1.5px solid #e2e8f0;border-radius:8px;padding:7px 6px;text-align:center;font-size:12px;color:#94a3b8}
+#tgLinkPop .st b{display:block;font-size:13px;margin-top:2px}
+#tgLinkPop .st.done{border-color:#E11D48;background:#FFF1F3;color:#9f1239}#tgLinkPop .st.cur{border-color:#22C55E;background:#F0FDF4;color:#166534;box-shadow:0 0 0 2px #bbf7d0}
+#tgLinkPop .kv{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:10px}
+#tgLinkPop .kv div{background:#f8fafc;border-radius:8px;padding:7px 9px;font-size:11.5px;color:#64748b}#tgLinkPop .kv b{display:block;font-size:16px;color:#0f172a;margin-top:2px}
+#tgLinkPop table{width:100%;border-collapse:collapse;font-size:12.5px}#tgLinkPop th{background:#f1f5f9;color:#475569;text-align:left;padding:6px 8px}#tgLinkPop td{padding:6px 8px;border-bottom:1px solid #f1f5f9}
+#tgLinkPop .wz{margin-top:10px;border:2.5px solid #e53935;border-radius:10px;background:#fffde7;padding:10px 12px}
+#tgLinkPop .wz .t{font-weight:900;color:#d50000;font-size:13.5px;margin-bottom:6px}#tgLinkPop .wz .s{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;color:#5d4037}#tgLinkPop .wz .s b{color:#1b5e20}
+#tgLinkPop .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}#tgLinkPop .b{border:1.5px solid #2563eb;color:#2563eb;background:#fff;border-radius:8px;padding:7px 12px;font-weight:800;font-size:12.5px;cursor:pointer;text-decoration:none}
+#tgLinkPop .b.g{border-color:#16a34a;color:#16a34a}#tgLinkPop .b.r{border-color:#e53935;background:#e53935;color:#fff}
+#tgLinkPop .cmp td:first-child{color:#64748b;width:120px}#tgLinkPop .cmp .gj{color:#0f172a;font-weight:700}#tgLinkPop .cmp .tg{color:#16a34a;font-weight:800}#tgLinkPop .ar{color:#e53935;font-weight:900}#tgLinkPop .ok{color:#16a34a;font-weight:900}
+#tgLinkPop .note{font-size:11.5px;color:#64748b;margin-top:8px;line-height:1.55}
+#tgLinkPop .pick{padding:14px 18px}#tgLinkPop .pick input{width:100%;box-sizing:border-box;border:1.5px solid #cbd5e1;border-radius:8px;padding:9px 11px;font-size:13.5px}
+#tgLinkPop .pl2{margin-top:10px;max-height:52vh;overflow:auto;border:1px solid #e2e8f0;border-radius:9px}
+#tgLinkPop .pi{display:flex;gap:10px;align-items:center;padding:9px 12px;border-bottom:1px solid #f1f5f9;cursor:pointer;font-size:13px}#tgLinkPop .pi:hover{background:#f0fdf4}
+#tgLinkPop .pi .sc{margin-left:auto;font-size:11px;color:#94a3b8;flex:none}#tgLinkPop .pi .sg{font-size:10.5px;font-weight:800;border-radius:4px;padding:1px 6px;background:#fee2e2;color:#b91c1c;flex:none}
+#tgLinkPop .ld{padding:30px;text-align:center;color:#94a3b8}
+.tgwb{display:inline-block;background:#e53935;color:#fff;font-size:10.5px;font-weight:900;border-radius:3px;padding:0 4px;margin-right:4px;line-height:15px;vertical-align:1px}
+.tgln{display:inline-block;background:#16a34a;color:#fff;font-size:10px;font-weight:800;border-radius:3px;padding:0 4px;margin-right:4px;line-height:15px;vertical-align:1px}
 /* ===== BUILD 205 : 사업 카드 도면삭제 · 도면 일괄 넣기 ===== */
 .tc2-up{display:inline-flex;align-items:center;gap:6px;}
 #tcDwDel{border-color:#64748B;color:#475569;background:#fff;}
@@ -3840,7 +3871,7 @@ body.swc-drag,body.swc-drag *{cursor:col-resize!important;user-select:none!impor
    BUILD 140: 사업 공정관리 — 측량방법(전체·실시간·탐사)을 공정판 카드 안, 「전체 물량」 제목 앞으로
    BUILD 141: 진행 단계에 「정산진행중」 추가 (정위치DB 와 완료 사이) — 일은 끝났는데 정산상황이 정산완료가 아닌 건
    ======================================================================== */
-const BUILD_NO='205';
+const BUILD_NO='206';
 const LEAD=2;   /* 표 맨 앞 고정 칸 수 : 체크바 + 순번 */
 document.getElementById('buildTag').textContent='BUILD '+BUILD_NO;
 
@@ -6313,7 +6344,7 @@ function openCard(id){
   let H='<div class="tc2-top"><div class="tc2-main"><div class="tc2-h" style="--c:#EA002C">진행 현황</div>'+h+'</div>'+
     '<div class="tc2-note"><div class="tc2-nh"><div class="tc2-h" style="--c:#D69E00">작업 특이사항</div><span class="pho-n" id="tcPhoN"></span><button type="button" class="pho-add" id="tcPhoAdd" title="현장 사진 올리기 (여러 장 · 폰에서는 바로 찍기)">사진 올리기 ＋</button></div><textarea id="tcNote" placeholder="작업 중 특이사항을 적어 주세요 · 적으면 자동 저장되고 공용으로 같이 보여요\n사진은 「사진 올리기 ＋」 또는 끌어다 놓기">'+esc(note)+'</textarea><div class="pho-strip" id="tcPho"></div><div class="tc2-sv" id="tcNoteSv"></div><input type="file" id="tcPhoFile" class="hide" accept="image/*" multiple></div></div>';
   H+='<div class="tc2-bot"><div class="tc2-info"><div class="tc2-ih"><div class="tc2-h" style="--c:#DB2777">사업 정보</div><span class="tc2-tip">값을 더블클릭하면 고쳐요 (빈 칸 「—」도 더블클릭해서 입력)</span><button class="btn" id="tcSave" disabled>수정 저장</button></div><div class="tc2-grid" id="tcInfo">'+cardInfoHTML(d)+'</div></div>'+
-    '<div class="tc2-dwg"><div class="tc2-dh"><span class="tc2-up"><button class="btn" id="tcUp">업로드 ↑</button><button class="btn" id="tcDwDel" disabled>도면삭제</button></span><span class="tc2-dt"><b class="dtab on" data-dt="dwg">준공도면</b><b class="dtab hide" data-dt="req">의뢰 도면</b><button class="btn" id="tcTango" title="탱고 (준비 중)">탱고</button></span><button class="btn" id="tcDn" disabled>다운로드 ↓</button></div>'+
+    '<div class="tc2-dwg"><div class="tc2-dh"><span class="tc2-up"><button class="btn" id="tcUp">업로드 ↑</button><button class="btn" id="tcDwDel" disabled>도면삭제</button></span><span class="tc2-dt"><b class="dtab on" data-dt="dwg">준공도면</b><b class="dtab hide" data-dt="req">의뢰 도면</b><button class="btn" id="tcTango" title="탱고 연동 — 탱고 시스템 사업과 이어 진행을 봐요 (시범)">탱고</button></span><button class="btn" id="tcDn" disabled>다운로드 ↓</button></div>'+
     '<div class="tc2-dv" id="tcDwg"><div class="tc2-empty">불러오는 중…</div></div><input type="file" id="tcDwgFile" class="hide"></div></div>';
   document.getElementById('tcBody').innerHTML=H;
   document.getElementById('cardPop').classList.remove('hide');
@@ -6609,7 +6640,7 @@ async function loadDwg(d){
 }
 document.getElementById('cardPop').addEventListener('click',e=>{
   if(e.target.id==='tcUp'){document.getElementById('tcDwgFile').click();return;}
-  if(e.target.id==='tcTango'){toast('탱고 기능은 준비 중이에요');return;}
+  if(e.target.id==='tcTango'){const d=DATA.find(x=>String(x._id)===String(CARD_ID));if(d)tgLinkOpen(d);return;}   /* BUILD 206 : 탱고 연동(시범) */
   if(e.target.id==='tcDn'&&DWG_URL){const a=document.createElement('a');a.href=DWG_URL;a.download=e.target.dataset.name||'준공도면';document.body.appendChild(a);a.click();a.remove();return;}
 });
 document.getElementById('cardPop').addEventListener('change',async e=>{
@@ -10392,7 +10423,7 @@ function rtHTML(){
   if(!rows.length)h+='<div class="rw-0">이 기간 실시간 일정이 없어요<br><span>오른쪽 「신규사업」이나 오른쪽 리스트 카드를 여기로 끌어 오세요 · 실시간측량 단계 사업은 오늘 칸에 자동으로 나와요</span></div>';
   const T0=new Date();T0.setHours(0,0,0,0);
   rows.forEach(d=>{const dl=rtDeadline(d),over=dl&&dl<T0,rq=parseDate(d.req);
-    h+='<div class="rw-r"><div class="nm">'+rtSrcB(d)+'<span data-pj-open="'+d._id+'" title="'+esc(d.work||'')+'"><b>'+esc(d.work||'(공사명 없음)')+'</b><small>📍 '+esc(d.region||'—')+(rq?' · 요청 '+rtMd(rq):'')+''+'</small></span><button type="button" class="rx" data-rt-rowx="'+esc(d._uid)+'" title="이번 주 일정에서 빼기">×</button></div>';
+    h+='<div class="rw-r"><div class="nm">'+rtSrcB(d)+'<span data-pj-open="'+d._id+'" title="'+esc(d.work||'')+'">'+tgRowBadge(d)+'<b>'+esc(d.work||'(공사명 없음)')+'</b><small>📍 '+esc(d.region||'—')+(rq?' · 요청 '+rtMd(rq):'')+''+'</small></span><button type="button" class="rx" data-rt-rowx="'+esc(d._uid)+'" title="이번 주 일정에서 빼기">×</button></div>';
     days.forEach((D,i)=>{const c=rtKind(D.ymd,d),dd=rtShCls(D.ymd,d._uid);const at=' data-rt-cell="'+esc(d._uid)+'" data-rt-dt="'+D.ymd+'"';
       if(c.k==='none')h+='<div class="dc off'+cls(D)+dd+'"'+at+' title="일정 없음 · 누르면 「배치 필요」로"></div>';
       else if(c.k==='need'&&c.cx)h+='<div class="dc need cxc'+cls(D)+'"'+at+'>'+rtRepB(D.ymd,d._uid)+rtCxB(D.ymd,d._uid)+'</div>'
@@ -10421,7 +10452,7 @@ function rtHTML(){
 /* ---------- 고치기 ---------- */
 function rtTarget(){const D=rtDays();return (D.find(x=>x.k===1)||D[Math.min(RT_ND-1,Math.max(0,RTW.focus))]).ymd;}
 function rtAddBiz(u){const d=pjBiz(u);if(!d)return;const dt=rtTarget();if(rtCell(dt,u))return toast('이미 그날 일정이 있어요');rtPut(dt,u,{w:[],st:'',src:'new',del:false});toast('「'+(d.work||'')+'」 '+rtLabel(dt)+' 「배치 필요」로 넣었어요');pjR();}
-function rtAddWorker(dt,u,n){const d=pjBiz(u);if(!d)return;const x=rtCell(dt,u),w=(x&&x.w||[]).slice();if(w.includes(n))return toast(n+'님은 이미 들어 있어요');w.push(n);rtPut(dt,u,{w,st:x&&x.st==='끝'?'':(x&&x.st||''),src:x&&x.src||'w',del:false});pjR();}
+function rtAddWorker(dt,u,n){const d=pjBiz(u);if(!d)return;try{tgWarnAssign(d);}catch(_w){}   /* BUILD 206 */const x=rtCell(dt,u),w=(x&&x.w||[]).slice();if(w.includes(n))return toast(n+'님은 이미 들어 있어요');w.push(n);rtPut(dt,u,{w,st:x&&x.st==='끝'?'':(x&&x.st||''),src:x&&x.src||'w',del:false});pjR();}
 function rtRmWorker(dt,u,n){const x=rtCell(dt,u);if(!x)return;rtPut(dt,u,{w:(x.w||[]).filter(y=>y!==n)});pjR();}
 function rtSetNext(u,v,by){const td=rtToday(),tm=rtTomorrow(),cur=rtCell(td,u),nx=rtCell(tm,u);
   rtPut(td,u,{next:v,w:cur?cur.w||[]:[],st:cur?cur.st||'':'',src:cur?cur.src||'':'auto',nby:by||cMe()});
@@ -11009,6 +11040,83 @@ updateUpMode();showPrevBtn();syncToolbar();syncHbar();
 renderAddForm();renderToday();renderUpSum();admVis();
 document.getElementById('mapBox').innerHTML='';
 bindCloudPop();cloudInit();
+
+/* ======================= BUILD 206 : 탱고 연동 (시범 · 보기만) =======================
+   · 사업 카드 「탱고」 → 탱고 시스템(survey-review, Supabase yidsw…)의 실시간 사업을 골라 한 번 이음
+     → 공정관리 줄의 숨김 칸 「탱고 연동」에 {id,name} 저장(공용 저장으로 모두에게)
+   · 이은 사업은 카드에서 탱고 진행(실시간·결선·현장·탱고·정위치)·측점·거리·일별 작업자·작업계획서 승인구간을 1분마다 읽어 보여 줌
+   · 보기만 : 공정관리 칸은 손대지 않음(다른 값은 빨강 「다름」 표시만)
+   · 배치 경고 : 실시간 배치표에서 작업자를 넣으면(이은 사업) 승인구간·탱고 완료 경고 문구 · 배치표 사업명 앞 「작」 */
+const TG_SB={url:'https://yidswostdxaejjeikxhg.supabase.co',key:'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InlpZHN3b3N0ZHhhZWpqZWlreGhnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzc5NjM1MDAsImV4cCI6MjA5MzUzOTUwMH0.DIP9Yqr7v0Z5y4bdqU5UkoNn1OL0dh1WuYhaiOxtaq4'};   /* 탱고 공개(anon) 키 — 탱고 화면들에 이미 들어 있는 읽기용 */
+const TG_LINK_LABEL='탱고 연동',TG_APP='https://leejonghoon9609.github.io/survey-review/';
+async function tgGet(path,ms){const ctl=new AbortController();const t=setTimeout(()=>ctl.abort(),ms||15000);try{const r=await fetch(TG_SB.url+'/rest/v1/'+path,{headers:{apikey:TG_SB.key,Authorization:'Bearer '+TG_SB.key},signal:ctl.signal});if(!r.ok)throw new Error('탱고 서버 '+r.status);return await r.json();}finally{clearTimeout(t);}}
+function tgLinkIdx(make){const c=DISP.find(x=>x.label===TG_LINK_LABEL);if(c)return c.idx;if(!make)return null;const idx=nextColIdx();DISP.push({idx:idx,label:TG_LINK_LABEL,vis:false});return idx;}
+function tgLinkOf(d){const i=tgLinkIdx(false);if(i==null||!d||!d.row)return null;const v=d.row[i];if(!v)return null;try{const o=typeof v==='string'?JSON.parse(v):v;return o&&o.id?o:null;}catch(e){return null;}}
+function tgLinkSet(d,o){const i=tgLinkIdx(true);d.row[i]=o?JSON.stringify(o):'';markDirty();}
+function tgBase(n){return String(n||'').replace(/_(S|A|B|C|TT?)\d*$/,'');}
+function tgNz(t){return String(t||'').toLowerCase().replace(/[\s_()\[\]·,.\-]/g,'');}
+function tgScore(a,b){a=tgNz(a);b=tgNz(b);if(!a||!b)return 0;const G={};for(let i=0;i<a.length-1;i++)G[a.substr(i,2)]=1;const g=Object.keys(G);if(!g.length)return 0;let n=0;g.forEach(x=>{if(b.indexOf(x)>=0)n++;});return n/g.length;}
+const TG_C={};   /* id → {at,data} 1분 캐시 */
+function tgLen(L){let s=0;(L||[]).forEach(l=>{if(!l||l.layer!=='통신관로'||!l.pts)return;for(let i=1;i<l.pts.length;i++)s+=Math.hypot(l.pts[i][0]-l.pts[i-1][0],l.pts[i][1]-l.pts[i-1][1]);});return s;}
+function tgClip(a,b,z){let t0=0,t1=1;const dx=b[0]-a[0],dy=b[1]-a[1],P=[-dx,dx,-dy,dy],Q=[a[0]-z.x0,z.x1-a[0],a[1]-z.y0,z.y1-a[1]];for(let i=0;i<4;i++){if(P[i]===0){if(Q[i]<0)return 0;}else{const t=Q[i]/P[i];if(P[i]<0){if(t>t1)return 0;if(t>t0)t0=t;}else{if(t<t0)return 0;if(t<t1)t1=t;}}}return (t1-t0)*Math.hypot(dx,dy);}
+async function tgFetch(link,force){const c=TG_C[link.id];if(c&&!force&&Date.now()-c.at<60000)return c.data;
+  const R=await tgGet('realtime_projects?id=eq.'+encodeURIComponent(link.id)+'&select=id,name,updated_at,rtDone:payload->rtDone,rtDaily:payload->rtDaily,wz:payload->wpZones9,points:payload->points,lines:payload->lines,mhs:payload->manholes');
+  const r=R&&R[0];if(!r)throw new Error('탱고에서 이 사업을 못 찾았어요(지워졌거나 이름이 바뀜)');
+  const P=(r.points||[]).filter(p=>p&&isFinite(+p.x)),Z=Array.isArray(r.wz)?r.wz:[];const inZ=(x,y)=>Z.some(z=>x>=z.x0&&x<=z.x1&&y>=z.y0&&y<=z.y1);
+  let zl=0;(r.lines||[]).forEach(l=>{if(!l||l.layer!=='통신관로'||!l.pts)return;for(let i=1;i<l.pts.length;i++)Z.forEach(z=>{zl+=tgClip(l.pts[i-1],l.pts[i],z);});});
+  const base=tgBase(r.name),q='name=like.'+encodeURIComponent(base+'*');const st={};
+  await Promise.all([['survey','survey_projects','routingDone:payload->>routingDone'],['field','field_projects','fin:payload->fieldDone->>final'],['tango','tango_projects','routingDone:payload->>routingDone,tangoDone:payload->>tangoDone'],['position','position_projects','pf:payload->fieldDone->>final']].map(async a=>{try{const L=await tgGet(a[1]+'?'+q+'&select=id,name,updated_at,del:payload->>delAt,'+a[2],12000);const x=(L||[]).filter(v=>!v.del&&tgBase(v.name)===base);if(x.length)st[a[0]]=x[0];}catch(e){st[a[0]+'Err']=1;}}));
+  const daily=(Array.isArray(r.rtDaily)?r.rtDaily:[]).map(x=>({date:x.date,worker:x.worker,pts:x.cumPts,dist:x.cumDist,at:x.at}));
+  const data={id:r.id,name:r.name,upd:r.updated_at,done:!!(r.rtDone&&r.rtDone.done),doneAt:r.rtDone&&r.rtDone.at,pts:P.length,mh:(r.mhs||[]).filter(m=>m&&m.type!=='riser'&&m.type!=='pend').length,len:tgLen(r.lines),daily,zones:Z.length,zPts:P.filter(p=>inZ(+p.x,+p.y)).length,zLen:zl,st};
+  TG_C[link.id]={at:Date.now(),data};return data;}
+function tgMd(s){if(!s)return '';const d=new Date(s);if(isNaN(+d))return String(s);return (d.getMonth()+1)+'/'+d.getDate();}
+function tgYmd6(v){v=String(v||'');if(/^\d{6}$/.test(v))return '20'+v.slice(0,2)+'-'+v.slice(2,4)+'-'+v.slice(4,6);return v;}
+function tgLinkClose(){const p=document.getElementById('tgLinkPop');if(p)p.remove();clearInterval(window._tgLinkT);}
+function tgLinkShell(d,inner){tgLinkClose();const p=document.createElement('div');p.id='tgLinkPop';const L=tgLinkOf(d);
+  p.innerHTML='<div class="tw"><div class="th"><b>'+esc(d.work||'(사업명 없음)')+'</b><span class="meta">'+esc([d.baal,d.region,d.method].filter(Boolean).join(' · '))+'</span>'+(L?'<span class="tag ln">🔗 탱고 연동</span>':'')+'<span class="tag pl">시범</span><button type="button" class="tx" data-tg="x" title="닫기">✕</button></div><div id="tgLB">'+inner+'</div></div>';
+  document.body.appendChild(p);p.addEventListener('click',e=>{if(e.target===p){tgLinkClose();return;}const b=e.target.closest('[data-tg]');if(!b)return;const a=b.getAttribute('data-tg');
+   if(a==='x')tgLinkClose();else if(a==='pick'){const o={id:b.getAttribute('data-id'),name:b.getAttribute('data-nm'),at:Date.now(),by:cMe()};tgLinkSet(d,o);toast('탱고 사업과 이었어요 — 보기만(공정관리 칸은 그대로)');tgLinkOpen(d);}
+   else if(a==='un'){if(!b.classList.contains('arm')){b.classList.add('arm');b.textContent='한 번 더 누르면 해제';setTimeout(()=>{try{b.classList.remove('arm');b.textContent='연동 해제';}catch(_){}},3000);return;}tgLinkSet(d,null);toast('탱고 연동을 풀었어요');tgLinkOpen(d);}
+   else if(a==='re'){const L2=tgLinkOf(d);if(L2)tgRender(d,L2,true);}
+   else if(a==='chg'){tgPick(d);}});
+  return p;}
+async function tgPick(d){tgLinkShell(d,'<div class="pick"><div class="h" style="--c:#16a34a">탱고 실시간 사업 고르기 <span class="meta" style="font-weight:600">이 공정관리 사업과 같은 탱고 사업을 골라요 · 비슷한 이름이 위로</span></div><input id="tgQ" placeholder="사업명 일부로 찾기"><div class="pl2" id="tgPL"><div class="ld">탱고 사업 목록 불러오는 중…</div></div></div>');
+  let L=[];try{L=await tgGet('realtime_projects?select=id,name,updated_at,del:g_del,done:g_rtdone,wz:g_wpz&order=updated_at.desc',20000);/* 가벼운 생성컬럼 */}catch(e){try{L=await tgGet('realtime_projects?select=id,name,updated_at,del:payload->>delAt,done:payload->rtDone->>done&order=updated_at.desc',20000);}catch(e2){const pl=document.getElementById('tgPL');if(pl)pl.innerHTML='<div class="ld" style="color:#c0392b">탱고 목록을 못 불러왔어요 — '+esc(e2.message||e2)+'</div>';return;}}
+  L=(L||[]).filter(x=>!x.del);L.forEach(x=>{x._s=tgScore(d.work,x.name);});
+  const draw=q=>{const pl=document.getElementById('tgPL');if(!pl)return;let A=L.slice();if(q){const z=tgNz(q);A=A.filter(x=>tgNz(x.name).indexOf(z)>=0);}else A.sort((a,b)=>b._s-a._s);
+   pl.innerHTML=A.slice(0,60).map(x=>'<div class="pi" data-tg="pick" data-id="'+esc(x.id)+'" data-nm="'+esc(x.name)+'">'+(x.wz>0?'<span class="sg">작 '+x.wz+'</span>':'')+'<span>'+esc(x.name)+'</span><span class="sc">'+(x.done==='true'?'실측완료 · ':'')+tgMd(x.updated_at)+(q?'':' · 비슷 '+Math.round(x._s*100)+'%')+'</span></div>').join('')||'<div class="ld">맞는 사업이 없어요</div>';};
+  draw('');const qi=document.getElementById('tgQ');if(qi){qi.oninput=()=>draw(qi.value.trim());qi.focus();}}
+function tgLinkOpen(d){const L=tgLinkOf(d);if(!L){tgPick(d);return;}tgLinkShell(d,'<div class="ld">탱고에서 읽는 중…</div>');tgRender(d,L,false);clearInterval(window._tgLinkT);window._tgLinkT=setInterval(()=>{if(!document.getElementById('tgLinkPop')){clearInterval(window._tgLinkT);return;}tgRender(d,L,true);},60000);}
+async function tgRender(d,L,force){const B=document.getElementById('tgLB');if(!B)return;let T;try{T=await tgFetch(L,force);}catch(e){B.innerHTML='<div class="ld" style="color:#c0392b">'+esc(e.message||e)+'<div class="btns" style="justify-content:center"><span class="b" data-tg="re">다시 읽기</span><span class="b g" data-tg="chg">다른 탱고 사업 고르기</span><span class="b" data-tg="un">연동 해제</span></div></div>';return;}
+  const S=T.st,stp=[['실시간측량',T.done?('✓ '+tgMd(T.doneAt)+' 완료'):'진행중',T.done?'done':'cur'],['결선',S.survey?(S.survey.routingDone==='true'?'✓ 완료':'진행중'):(T.done?'대기':'–'),S.survey?(S.survey.routingDone==='true'?'done':'cur'):(T.done?'cur':'')],['측량(현장)',S.field?(S.field.fin==='true'?'✓ 완료':'진행중'):'–',S.field?(S.field.fin==='true'?'done':'cur'):''],['탱고',S.tango?((S.tango.routingDone==='true'||S.tango.tangoDone==='true')?'✓ 완료':'진행중'):'–',S.tango?((S.tango.routingDone==='true'||S.tango.tangoDone==='true')?'done':'cur'):''],['정위치',S.position?(S.position.pf==='true'?'✓ 완료':'진행중'):'–',S.position?(S.position.pf==='true'?'done':'cur'):'']];
+  const days=T.daily.length,ws=[...new Set(T.daily.map(x=>x.worker).filter(Boolean))];
+  const d1=T.daily.length?tgYmd6(T.daily[0].date):'',d2=T.daily.length?tgYmd6(T.daily[T.daily.length-1].date):'';
+  let h='<div class="row"><div class="box"><div class="h" style="--c:#16a34a">탱고 진행 (자동) <span class="meta" style="font-weight:600">1분마다 읽어 옴 · '+new Date().toLocaleTimeString('ko-KR',{hour:'2-digit',minute:'2-digit'})+' 기준</span></div>'
+   +'<div class="steps">'+stp.map(x=>'<div class="st '+x[2]+'">'+x[0]+'<b>'+esc(x[1])+'</b></div>').join('')+'</div>'
+   +'<div class="kv"><div>측점<b>'+T.pts+'</b></div><div>맨홀<b>'+T.mh+'</b></div><div>관로 거리<b>'+T.len.toFixed(1)+'m</b></div><div>작업일<b>'+days+'일</b></div></div>'
+   +'<table><tr><th>날짜</th><th>작업자</th><th>누적 측점</th><th>누적 거리</th><th>일별 등록</th></tr>'+(T.daily.length?T.daily.map(x=>'<tr><td>'+esc(tgYmd6(x.date))+'</td><td>'+esc(x.worker||'—')+'</td><td>'+(x.pts!=null?x.pts:'–')+'</td><td>'+(x.dist?(+x.dist).toFixed(1)+'m':'–')+'</td><td>'+esc(tgMd(x.at))+'</td></tr>').join(''):'<tr><td colspan="5" style="color:#94a3b8">일별 등록 없음</td></tr>')+'</table>'
+   +(T.zones?'<div class="wz"><div class="t">⚠ 작업계획서 승인 구간 '+T.zones+'개</div><div class="s"><span>구간 안 측점 <b>'+T.zPts+'</b> / '+T.pts+'</span><span>구간 안 관로 <b>'+T.zLen.toFixed(1)+'m</b> / '+T.len.toFixed(1)+'m</span><span>구간 밖 관로 <b>'+Math.max(0,T.len-T.zLen).toFixed(1)+'m</b></span></div></div>':'')
+   +'<div class="btns"><a class="b" href="'+TG_APP+'realtime.html?open='+encodeURIComponent(T.id)+'" target="_blank" rel="noopener">🗺 탱고 도면 열기</a><span class="b" data-tg="re">다시 읽기</span><span class="b g" data-tg="chg">다른 탱고 사업</span><span class="b g" data-tg="un">연동 해제</span></div>'
+   +'<div class="note">탱고 사업: '+esc(T.name)+'</div></div>';
+  const gj={jin:String(d.jin||'').trim(),r1:String(colv(d,'측량1')||'').trim(),dist:colv(d,'실측'),wk:(typeof workerOf==='function'?String((workerOf(d)||{}).n||''):'')};
+  const tgJin=T.done?'실시간완료 ('+tgMd(T.doneAt)+')':'실시간진행중',rng=d1?(d1+(d2&&d2!==d1?' ~ '+d2.slice(5):'')):'';
+  const cmpRow=(k,a,b,same)=>'<tr><td>'+k+'</td><td class="gj">'+esc(a||'—')+'</td><td class="tg">'+esc(b||'—')+'</td><td class="'+(same?'ok':'ar')+'">'+(same?'같음':(a?'다름':'빈칸'))+'</td></tr>';
+  const nd=v=>{const x=parseFloat(String(v==null?'':v).replace(/[^\d.]/g,''));return isFinite(x)?x:null;};
+  h+='<div class="box"><div class="h" style="--c:#2563eb">공정관리 값 ↔ 탱고 값</div><table class="cmp"><tr><th>칸</th><th>지금 공정관리</th><th>탱고에서 온 값</th><th></th></tr>'
+   +cmpRow('진행상황',gj.jin,tgJin,(T.done?/실시간완료|결선|측량완료|탱고|정위치|완료/.test(gj.jin):/실시간/.test(gj.jin)))
+   +cmpRow('1차 측량(실시간)',gj.r1,rng,!!gj.r1&&!!d1&&gj.r1.indexOf(d1.slice(5).replace('-','.'))>=0)
+   +cmpRow('측량거리(km)',gj.dist!=null&&gj.dist!==''?String(gj.dist):'',(T.len/1000).toFixed(3),nd(gj.dist)!=null&&Math.abs(nd(gj.dist)-T.len/1000)<0.002)
+   +cmpRow('측량작업자',gj.wk,ws.join(', '),!!gj.wk&&ws.every(w=>gj.wk.indexOf(w)>=0))
+   +cmpRow('작업계획서 승인구간','',T.zones?(T.zones+'개 · '+T.zLen.toFixed(1)+'m'):'없음',!T.zones)
+   +'</table><div class="note">지금은 <b>보기만</b>이에요 — 공정관리 칸은 고치지 않고, 탱고 값과 다르면 빨강으로만 알려요.<br>실시간 배치표에서 이 사업에 작업자를 넣으면 경고 문구가 떠요(작업계획서 승인 구간 · 탱고 실측완료).</div></div></div>';
+  B.innerHTML=h;
+  try{const c=document.querySelector('#tgLinkPop .th .meta');if(c&&!/탱고 /.test(c.textContent))c.textContent+=' · 탱고 '+tgMd(T.upd)+' 저장';}catch(_){}}
+/* 배치표 「작」·연동 표시 + 작업자 넣을 때 경고 — 캐시가 없으면 뒤에서 읽어 두고 다시 그림 */
+function tgRowBadge(d){const L=tgLinkOf(d);if(!L)return '';const c=TG_C[L.id];if(!c&&!TG_C['_q'+L.id]){TG_C['_q'+L.id]=1;tgFetch(L).then(()=>{try{pjR();}catch(_){}}).catch(()=>{});}const T=c&&c.data;return (T&&T.zones?'<i class="tgwb" title="작업계획서 승인 구간 '+T.zones+'개 · 관로 '+T.zLen.toFixed(1)+'m">작</i>':'')+'<i class="tgln" title="탱고 연동(시범)">탱고</i>';}
+function tgWarnAssign(d){const L=tgLinkOf(d);if(!L)return;const go=T=>{const m=[];if(T.zones)m.push('⚠ 작업계획서 승인 사업 — 승인 구간 '+T.zones+'개(관로 '+T.zLen.toFixed(1)+'m) 안에서만 작업하세요');if(T.done)m.push('⚠ 탱고에는 이미 실시간 완료('+tgMd(T.doneAt)+')로 등록된 사업이에요');if(m.length)tgWarnBox(d,m);};const c=TG_C[L.id];if(c)go(c.data);else tgFetch(L).then(go).catch(()=>{});}
+function tgWarnBox(d,m){const o=document.getElementById('tgWarn');if(o)o.remove();const w=document.createElement('div');w.id='tgWarn';w.style.cssText='position:fixed;left:50%;top:84px;transform:translateX(-50%);z-index:4100;background:#fffde7;border:3px solid #e53935;border-radius:12px;box-shadow:0 0 0 4px rgba(255,214,0,.55),0 10px 30px rgba(0,0,0,.25);padding:12px 16px;max-width:min(640px,92vw);font-size:13.5px;color:#5d4037';
+  w.innerHTML='<div style="display:flex;align-items:center;gap:8px;margin-bottom:6px"><b style="color:#d50000;font-size:14px">작업 배치 확인</b><span style="font-size:12px;color:#8d6e00">'+esc(d.work||'')+'</span><button type="button" style="margin-left:auto;border:1px solid #e0c200;background:#fff;border-radius:6px;padding:2px 10px;font-weight:800;cursor:pointer">확인</button></div>'+m.map(x=>'<div style="font-weight:800;color:#b71c1c;margin-top:3px">'+esc(x)+'</div>').join('');
+  document.body.appendChild(w);w.querySelector('button').onclick=()=>w.remove();setTimeout(()=>{try{w.remove();}catch(_){}},15000);}
 /* ======================= BUILD 205 : 도면 일괄 넣기 · 도면삭제 ======================= */
 /* ---- 사업 카드 「도면삭제」 : 준공도면 = 지운 표시(같은 키에 덮어쓰기) · 의뢰 도면 = 지금 보이는 한 장을 목록에서 빼기 ---- */
 const DWG_GONE='(삭제됨)';
