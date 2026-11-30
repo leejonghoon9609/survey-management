@@ -1515,7 +1515,11 @@ body.rt-nmdrag *{cursor:col-resize !important;}
 .wpa-tabs b[data-wtab=wpa].on{color:#fff;background:#2563EB;border-color:#2563EB}
 .wpa-tabs b[data-wtab=wpa].on.ok{background:#15803d;border-color:#15803d}
 .tc2-note.has-wpa .tc2-nh>.tc2-h{display:none}
-.tc2-note.has-wpa .tc2-nh .pho-add{margin-left:0}
+.tc2-note.has-wpa .tc2-nh .pho-add{margin-left:0;font-size:0;padding:3px 8px}
+.tc2-note.has-wpa .tc2-nh .pho-add::after{content:'📷 사진 ＋';font-size:11.5px}
+.tc2-note.has-wpa .tc2-nh{min-width:0;gap:4px}
+.tc2-note.has-wpa .wpa-tabs{min-width:0}
+.tc2-note.has-wpa .wpa-tabs b{padding:3px 9px}
 .wpa-pane{display:none}
 .tc2-note.wtab-wpa .wpa-pane{display:flex;flex:1;min-height:0}
 .tc2-note.wtab-wpa>textarea,.tc2-note.wtab-wpa>.pho-strip,.tc2-note.wtab-wpa>.tc2-sv,.tc2-note.wtab-wpa .pho-add,.tc2-note.wtab-wpa .pho-n{display:none!important}
@@ -3908,7 +3912,7 @@ body.swc-drag,body.swc-drag *{cursor:col-resize!important;user-select:none!impor
    BUILD 140: 사업 공정관리 — 측량방법(전체·실시간·탐사)을 공정판 카드 안, 「전체 물량」 제목 앞으로
    BUILD 141: 진행 단계에 「정산진행중」 추가 (정위치DB 와 완료 사이) — 일은 끝났는데 정산상황이 정산완료가 아닌 건
    ======================================================================== */
-const BUILD_NO='214';
+const BUILD_NO='215';
 const LEAD=2;   /* 표 맨 앞 고정 칸 수 : 체크바 + 순번 */
 document.getElementById('buildTag').textContent='BUILD '+BUILD_NO;
 
@@ -11239,7 +11243,7 @@ function wpaZ(d){try{const T=tgWzData(d);return T&&T.zones?T:null;}catch(e){retu
 function wpaTab(d){if(WPA_TAB_ID!==CARD_ID){WPA_TAB_ID=CARD_ID;WPA_TAB=wpaOf(d)?'note':'wpa';}return WPA_TAB;}
 function wpaNoteCls(d){return wpaZ(d)?' has-wpa'+(wpaTab(d)==='wpa'?' wtab-wpa':''):'';}
 function tgWpaBtn(d){const T=wpaZ(d);if(!T)return '<span id="tcWpaB" class="hide"></span>';const A=wpaOf(d),t=wpaTab(d);
-  return '<span id="tcWpaB" class="wpa-tabs"><b data-wtab="wpa" class="'+(t==='wpa'?'on':'')+(A?' ok':'')+'" title="작업계획서 승인서">'+(A?'✓ 승인서':'승인서 올리기')+'</b><b data-wtab="note" class="'+(t==='note'?'on':'')+'">작업 특이사항</b></span>';}
+  return '<span id="tcWpaB" class="wpa-tabs"><b data-wtab="wpa" class="'+(t==='wpa'?'on':'')+(A?' ok':'')+'" title="작업계획서 승인서">'+(A?'✓ 승인서':'승인서')+'</b><b data-wtab="note" class="'+(t==='note'?'on':'')+'" title="작업 특이사항 — 메모 · 현장 사진">특이사항</b></span>';}
 function tgWpaPane(d){const T=wpaZ(d);if(!T)return '<div id="tcWpaPane" class="wpa-pane"></div>';const A=wpaOf(d);
   if(!A)return '<div id="tcWpaPane" class="wpa-pane"><div class="wpa-dz" data-wpa="pick"><span class="ic">📎</span><b>작업계획서 승인서를 끌어다 놓거나<br>눌러서 올려 주세요</b><small>PDF · 이미지 · 한글 · 워드 · 엑셀 (20MB까지)</small><small>올리면 「작업계획서 승인완료」로 바뀌어요</small></div></div>';
   setTimeout(()=>wpaPrev(d),0);
