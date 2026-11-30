@@ -2440,8 +2440,8 @@ body.swc-drag,body.swc-drag *{cursor:col-resize!important;user-select:none!impor
         </div>
       </div>
       <div class="ad-col ad-tgc">
-        <div class="ad-sec"><b>탱고에서 먼저 등록된 사업</b><span class="ad-tag">준비 중</span></div>
-        <div class="ad-tg"><b>0건</b>탱고와 연결한 뒤, 현장에서 탱고에 먼저 만든 사업이 여기에 떠요. 담당자가 「리스트의 이 사업과 같음」 또는 「새 사업으로 확정」을 골라요.</div>
+        <div class="ad-sec"><b>탱고에서 먼저 등록된 사업</b><span class="ad-tag">시범</span></div>
+        <div class="ad-tg" id="adTg"><b>0건</b>탱고와 연결한 뒤, 현장에서 탱고에 먼저 만든 사업이 여기에 떠요. 담당자가 「리스트의 이 사업과 같음」 또는 「새 사업으로 확정」을 골라요.</div>
       </div>
     </div>
     <div class="card" id="upFlow">
@@ -3871,7 +3871,7 @@ body.swc-drag,body.swc-drag *{cursor:col-resize!important;user-select:none!impor
    BUILD 140: 사업 공정관리 — 측량방법(전체·실시간·탐사)을 공정판 카드 안, 「전체 물량」 제목 앞으로
    BUILD 141: 진행 단계에 「정산진행중」 추가 (정위치DB 와 완료 사이) — 일은 끝났는데 정산상황이 정산완료가 아닌 건
    ======================================================================== */
-const BUILD_NO='206';
+const BUILD_NO='207';
 const LEAD=2;   /* 표 맨 앞 고정 칸 수 : 체크바 + 순번 */
 document.getElementById('buildTag').textContent='BUILD '+BUILD_NO;
 
@@ -11078,13 +11078,14 @@ function tgLinkShell(d,inner){tgLinkClose();const p=document.createElement('div'
    if(a==='x')tgLinkClose();else if(a==='pick'){const o={id:b.getAttribute('data-id'),name:b.getAttribute('data-nm'),at:Date.now(),by:cMe()};tgLinkSet(d,o);toast('탱고 사업과 이었어요 — 보기만(공정관리 칸은 그대로)');tgLinkOpen(d);}
    else if(a==='un'){if(!b.classList.contains('arm')){b.classList.add('arm');b.textContent='한 번 더 누르면 해제';setTimeout(()=>{try{b.classList.remove('arm');b.textContent='연동 해제';}catch(_){}},3000);return;}tgLinkSet(d,null);toast('탱고 연동을 풀었어요');tgLinkOpen(d);}
    else if(a==='re'){const L2=tgLinkOf(d);if(L2)tgRender(d,L2,true);}
-   else if(a==='chg'){tgPick(d);}});
+   else if(a==='chg'){tgPick(d);}
+   else if(a==='new'){tgNewAsk(b.getAttribute('data-id'),d);}});
   return p;}
 async function tgPick(d){tgLinkShell(d,'<div class="pick"><div class="h" style="--c:#16a34a">탱고 실시간 사업 고르기 <span class="meta" style="font-weight:600">이 공정관리 사업과 같은 탱고 사업을 골라요 · 비슷한 이름이 위로</span></div><input id="tgQ" placeholder="사업명 일부로 찾기"><div class="pl2" id="tgPL"><div class="ld">탱고 사업 목록 불러오는 중…</div></div></div>');
   let L=[];try{L=await tgGet('realtime_projects?select=id,name,updated_at,del:g_del,done:g_rtdone,wz:g_wpz&order=updated_at.desc',20000);/* 가벼운 생성컬럼 */}catch(e){try{L=await tgGet('realtime_projects?select=id,name,updated_at,del:payload->>delAt,done:payload->rtDone->>done&order=updated_at.desc',20000);}catch(e2){const pl=document.getElementById('tgPL');if(pl)pl.innerHTML='<div class="ld" style="color:#c0392b">탱고 목록을 못 불러왔어요 — '+esc(e2.message||e2)+'</div>';return;}}
   L=(L||[]).filter(x=>!x.del);L.forEach(x=>{x._s=tgScore(d.work,x.name);});
   const draw=q=>{const pl=document.getElementById('tgPL');if(!pl)return;let A=L.slice();if(q){const z=tgNz(q);A=A.filter(x=>tgNz(x.name).indexOf(z)>=0);}else A.sort((a,b)=>b._s-a._s);
-   pl.innerHTML=A.slice(0,60).map(x=>'<div class="pi" data-tg="pick" data-id="'+esc(x.id)+'" data-nm="'+esc(x.name)+'">'+(x.wz>0?'<span class="sg">작 '+x.wz+'</span>':'')+'<span>'+esc(x.name)+'</span><span class="sc">'+(x.done==='true'?'실측완료 · ':'')+tgMd(x.updated_at)+(q?'':' · 비슷 '+Math.round(x._s*100)+'%')+'</span></div>').join('')||'<div class="ld">맞는 사업이 없어요</div>';};
+   pl.innerHTML=A.slice(0,60).map(x=>'<div class="pi" data-tg="pick" data-id="'+esc(x.id)+'" data-nm="'+esc(x.name)+'">'+(x.wz>0?'<span class="sg">작 '+x.wz+'</span>':'')+'<span>'+esc(x.name)+'</span>'+(tgDiff(d.work,x.name).length?'<span class="sg" style="background:#fff7ed;color:#c2410c;border-color:#fdba74" title="'+esc(tgDiff(d.work,x.name).join(' · '))+'">⚠ 다른 사업?</span>':'')+'<span class="sc">'+(x.done==='true'?'실측완료 · ':'')+tgMd(x.updated_at)+(q?'':' · 비슷 '+Math.round(x._s*100)+'%')+'</span></div>').join('')||'<div class="ld">맞는 사업이 없어요</div>';};
   draw('');const qi=document.getElementById('tgQ');if(qi){qi.oninput=()=>draw(qi.value.trim());qi.focus();}}
 function tgLinkOpen(d){const L=tgLinkOf(d);if(!L){tgPick(d);return;}tgLinkShell(d,'<div class="ld">탱고에서 읽는 중…</div>');tgRender(d,L,false);clearInterval(window._tgLinkT);window._tgLinkT=setInterval(()=>{if(!document.getElementById('tgLinkPop')){clearInterval(window._tgLinkT);return;}tgRender(d,L,true);},60000);}
 async function tgRender(d,L,force){const B=document.getElementById('tgLB');if(!B)return;let T;try{T=await tgFetch(L,force);}catch(e){B.innerHTML='<div class="ld" style="color:#c0392b">'+esc(e.message||e)+'<div class="btns" style="justify-content:center"><span class="b" data-tg="re">다시 읽기</span><span class="b g" data-tg="chg">다른 탱고 사업 고르기</span><span class="b" data-tg="un">연동 해제</span></div></div>';return;}
@@ -11096,6 +11097,7 @@ async function tgRender(d,L,force){const B=document.getElementById('tgLB');if(!B
    +'<div class="kv"><div>측점<b>'+T.pts+'</b></div><div>맨홀<b>'+T.mh+'</b></div><div>관로 거리<b>'+T.len.toFixed(1)+'m</b></div><div>작업일<b>'+days+'일</b></div></div>'
    +'<table><tr><th>날짜</th><th>작업자</th><th>누적 측점</th><th>누적 거리</th><th>일별 등록</th></tr>'+(T.daily.length?T.daily.map(x=>'<tr><td>'+esc(tgYmd6(x.date))+'</td><td>'+esc(x.worker||'—')+'</td><td>'+(x.pts!=null?x.pts:'–')+'</td><td>'+(x.dist?(+x.dist).toFixed(1)+'m':'–')+'</td><td>'+esc(tgMd(x.at))+'</td></tr>').join(''):'<tr><td colspan="5" style="color:#94a3b8">일별 등록 없음</td></tr>')+'</table>'
    +(T.zones?'<div class="wz"><div class="t">⚠ 작업계획서 승인 구간 '+T.zones+'개</div><div class="s"><span>구간 안 측점 <b>'+T.zPts+'</b> / '+T.pts+'</span><span>구간 안 관로 <b>'+T.zLen.toFixed(1)+'m</b> / '+T.len.toFixed(1)+'m</span><span>구간 밖 관로 <b>'+Math.max(0,T.len-T.zLen).toFixed(1)+'m</b></span></div></div>':'')
+   +tgDiffBox(d,T)
    +'<div class="btns"><a class="b" href="'+TG_APP+'realtime.html?open='+encodeURIComponent(T.id)+'" target="_blank" rel="noopener">🗺 탱고 도면 열기</a><span class="b" data-tg="re">다시 읽기</span><span class="b g" data-tg="chg">다른 탱고 사업</span><span class="b g" data-tg="un">연동 해제</span></div>'
    +'<div class="note">탱고 사업: '+esc(T.name)+'</div></div>';
   const gj={jin:String(d.jin||'').trim(),r1:String(colv(d,'측량1')||'').trim(),dist:colv(d,'실측'),wk:(typeof workerOf==='function'?String((workerOf(d)||{}).n||''):'')};
@@ -11104,7 +11106,7 @@ async function tgRender(d,L,force){const B=document.getElementById('tgLB');if(!B
   const nd=v=>{const x=parseFloat(String(v==null?'':v).replace(/[^\d.]/g,''));return isFinite(x)?x:null;};
   h+='<div class="box"><div class="h" style="--c:#2563eb">공정관리 값 ↔ 탱고 값</div><table class="cmp"><tr><th>칸</th><th>지금 공정관리</th><th>탱고에서 온 값</th><th></th></tr>'
    +cmpRow('진행상황',gj.jin,tgJin,(T.done?/실시간완료|결선|측량완료|탱고|정위치|완료/.test(gj.jin):/실시간/.test(gj.jin)))
-   +cmpRow('1차 측량(실시간)',gj.r1,rng,!!gj.r1&&!!d1&&gj.r1.indexOf(d1.slice(5).replace('-','.'))>=0)
+   +cmpRow('1차 측량(실시간)',gj.r1,rng,!!gj.r1&&!!d1&&(gj.r1.replace(/\D/g,'').indexOf(d1.replace(/\D/g,''))>=0||gj.r1.indexOf(d1.slice(5).replace('-','.'))>=0))
    +cmpRow('측량거리(km)',gj.dist!=null&&gj.dist!==''?String(gj.dist):'',(T.len/1000).toFixed(3),nd(gj.dist)!=null&&Math.abs(nd(gj.dist)-T.len/1000)<0.002)
    +cmpRow('측량작업자',gj.wk,ws.join(', '),!!gj.wk&&ws.every(w=>gj.wk.indexOf(w)>=0))
    +cmpRow('작업계획서 승인구간','',T.zones?(T.zones+'개 · '+T.zLen.toFixed(1)+'m'):'없음',!T.zones)
@@ -11117,6 +11119,63 @@ function tgWarnAssign(d){const L=tgLinkOf(d);if(!L)return;const go=T=>{const m=[
 function tgWarnBox(d,m){const o=document.getElementById('tgWarn');if(o)o.remove();const w=document.createElement('div');w.id='tgWarn';w.style.cssText='position:fixed;left:50%;top:84px;transform:translateX(-50%);z-index:4100;background:#fffde7;border:3px solid #e53935;border-radius:12px;box-shadow:0 0 0 4px rgba(255,214,0,.55),0 10px 30px rgba(0,0,0,.25);padding:12px 16px;max-width:min(640px,92vw);font-size:13.5px;color:#5d4037';
   w.innerHTML='<div style="display:flex;align-items:center;gap:8px;margin-bottom:6px"><b style="color:#d50000;font-size:14px">작업 배치 확인</b><span style="font-size:12px;color:#8d6e00">'+esc(d.work||'')+'</span><button type="button" style="margin-left:auto;border:1px solid #e0c200;background:#fff;border-radius:6px;padding:2px 10px;font-weight:800;cursor:pointer">확인</button></div>'+m.map(x=>'<div style="font-weight:800;color:#b71c1c;margin-top:3px">'+esc(x)+'</div>').join('');
   document.body.appendChild(w);w.querySelector('button').onclick=()=>w.remove();setTimeout(()=>{try{w.remove();}catch(_){}},15000);}
+
+/* ======================= BUILD 207 : 탱고 사업 → 공정관리 새 사업 등록 (시범 1건) =======================
+   · 탱고에 먼저 만든 실시간 사업을 공정관리 리스트에 새 사업으로 올리고 바로 연동
+   · 이름에서 읽는 것 : 시행시기(26년)·발주처(SKT/SKB)·행정구역(과천시)·협력사(뉴젠스 → 리스트에 있는 이름)
+     탱고에서 읽는 것 : 1차 측량(실시간) 날짜·측량작업자·측량거리·진행상황(실시간완료 → 결선 단계)
+     지역본부 : 같은 행정구역 사업에서 가장 많이 쓴 값 · 요청일 : 탱고 첫 작업일(임시)
+   · 같은 탱고 사업에 붙어 있던 다른 공정관리 사업의 연동은 풀어 줌(한 탱고 사업 = 한 공정관리 사업)
+   · 사업추가 탭 「탱고에서 먼저 등록된 사업」 : 시범 사업만 보여 줌 */
+const TG_PILOT=['26년_간선망_신축국사_관로_과천문원(간선3-1링)_SKT단독_경기 과천시_SKTNS(뉴젠스)'];
+function tgKinds(n){n=String(n||'');return ['인입','간선','배선','인출','지장','이설','신설','통합설계','재개발','원인자'].filter(k=>n.indexOf(k)>=0);}
+function tgDiff(a,b){a=String(a||'');b=String(b||'');const o=[];const ya=(a.match(/^(\d{2})년/)||[])[1],yb=(b.match(/^(\d{2})년/)||[])[1];if(ya&&yb&&ya!==yb)o.push('연도 '+ya+'년 ↔ '+yb+'년');
+  const ka=tgKinds(a),kb=tgKinds(b),ma=['인입','간선','배선','인출'].filter(k=>ka.includes(k)),mb=['인입','간선','배선','인출'].filter(k=>kb.includes(k));if(ma.length&&mb.length&&!ma.some(k=>mb.includes(k)))o.push('공사 종류 '+ma.join('·')+' ↔ '+mb.join('·'));
+  const ga=(a.match(/\(([^()]*(구간|링)[^()]*)\)/)||[])[1],gb=(b.match(/\(([^()]*(구간|링)[^()]*)\)/)||[])[1];if(ga&&gb&&tgNz(ga)!==tgNz(gb))o.push('구간 '+ga+' ↔ '+gb);
+  return o;}
+function tgDiffBox(d,T){const o=tgDiff(d.work,T.name);if(!o.length)return '';const reg=DATA.find(x=>x!==d&&(tgLinkOf(x)||{}).id===T.id);
+  return '<div class="wz" style="border-color:#f97316;background:#fff7ed;margin-top:8px"><div class="t" style="color:#c2410c">⚠ 이름은 비슷하지만 다른 사업 같아요</div><div class="s" style="display:block;color:#7c2d12">'+o.map(esc).join(' · ')+'<br>탱고 사업이 공정관리에 아직 없으면 새 사업으로 등록해서 이어 주세요.</div>'
+   +'<div class="btns" style="margin-top:6px"><span class="b" data-tg="new" data-id="'+esc(T.id)+'" style="border-color:#ea580c;background:#ea580c;color:#fff">➕ 이 탱고 사업을 공정관리 새 사업으로 등록</span></div></div>';}
+function tgLab(k,def){const i=COL[k];const c=(i!=null&&i>=0)?DISP.find(x=>x.idx===i):null;return c?c.label:def;}
+function tgTop(label,pred){const c=DISP.find(x=>x.label===label);if(!c)return '';const m=new Map();DATA.forEach(d=>{if(!pred(d))return;const v=String(d.row[c.idx]==null?'':d.row[c.idx]).trim();if(v)m.set(v,(m.get(v)||0)+1);});let b='',n=0;m.forEach((k,v)=>{if(k>n){n=k;b=v;}});return b;}
+async function tgReadOne(id){const R=await tgGet('realtime_projects?id=eq.'+encodeURIComponent(id)+'&select=id,name',12000);return R&&R[0];}
+async function tgNewAsk(id,fromD){let T;try{T=await tgFetch({id:id},true);}catch(e){toast('탱고 사업을 못 읽었어요 · '+(e.message||e),true);return;}
+  const ex=DATA.find(x=>{const L=tgLinkOf(x)||{};return L.id===id&&(L.from==='tango'||tgDiff(x.work,L.name).length===0);});if(ex){toast('이미 공정관리에 등록된 사업이에요 — 그 사업을 열어요');tgLinkOpen(ex);return;}
+  const v=tgNewVals(T);const old=DATA.filter(x=>(tgLinkOf(x)||{}).id===id);
+  askConfirm('탱고 사업을 공정관리 새 사업으로 올릴까요?\n\n「'+v.src+'」 '+v.v['공사명']+'\n\n'+Object.keys(v.v).filter(k=>k!=='공사명'&&k!=='이슈사항').map(k=>'· '+k+' : '+v.v[k]).join('\n')+(old.length?'\n\n지금 이 탱고 사업에 붙어 있는 공정관리 사업('+old.length+'건)의 연동은 풀어요:\n'+old.map(x=>'· '+String(x.work).slice(0,48)).join('\n'):''),()=>tgNewGo(T,v,old),{title:'탱고 → 공정관리 새 사업',ok:'등록하고 연동'});}
+function tgNewVals(T){const nm=tgBase(T.name),seg=nm.split('_');const src=/SKB/.test(nm)?'SKB':'SKT';const v={};
+  v['공사명']=nm;const y=(nm.match(/^(\d{2})년/)||[])[1];if(y)v['시행시기']=y+'년';
+  const rg=seg.map(x=>(x.match(/^(?:서울|경기|인천|강원|충북|충남|대전|세종|전북|전남|광주|경북|경남|대구|울산|부산|제주)\S*\s+(\S+(?:시|군|구))/)||[])[1]).find(Boolean);if(rg)v['행정구역']=rg;
+  v['사업자']=src;
+  const co=(nm.match(/SKTNS\(([^)]+)\)/)||[])[1];if(co){const c=DISP.find(x=>x.label==='공사협력사');let hit='';if(c){const m=new Map();DATA.forEach(d=>{const s=String(d.row[c.idx]||'').trim();if(s&&s.indexOf(co)>=0)m.set(s,(m.get(s)||0)+1);});let n=0;m.forEach((k,s)=>{if(k>n){n=k;hit=s;}});}v['공사협력사']=hit||co;}
+  if(rg){const ji=tgTop(tgLab('지사','지역본부'),d=>d.region===rg);if(ji)v[tgLab('지사','지역본부')]=ji;}
+  const d1=T.daily.length?tgYmd6(T.daily[0].date):'',d2=T.daily.length?tgYmd6(T.daily[T.daily.length-1].date):'';
+  v['요청일']=d1||todayYmd();v['측량방법']='실시간';
+  v[tgLab('진행','측량예정일')]=T.done?'실시간완료':'실시간진행중';
+  if(d1)v[tgLab('측량1','1차 측량 (실시간)')]=d1;   /* 날짜 칸이라 시작일 하나만 (기간은 연동 창에) */
+  const ws=[...new Set(T.daily.map(x=>x.worker).filter(Boolean))];if(ws.length)v['측량작업자 이름/연락처']=ws.join(', ');
+  if(T.len>0)v[tgLab('실측','측량 심사내역')]=+(T.len/1000).toFixed(3);
+  v['이슈사항']='('+todayYmd().slice(2)+') 탱고에서 먼저 등록된 사업 — 공정관리 새 사업으로 자동 등록(시범 연동) · 요청일은 탱고 첫 작업일로 임시 입력';
+  return {src,v};}
+function tgNewGo(T,v,old){let nd;try{nd=addBizRows([{src:v.src,v:v.v}])[0];}catch(e){console.error(e);toast('등록하지 못했어요 · '+(e.message||e),true);return;}
+  old.forEach(x=>tgLinkSet(x,null));
+  tgLinkSet(nd,{id:T.id,name:T.name,at:Date.now(),by:cMe(),from:'tango'});
+  try{deriveItem(nd);render();renderCards();renderToday();}catch(_){}
+  toast('공정관리에 새 사업으로 올리고 탱고와 이었어요 · '+v.v['공사명'].slice(0,30));
+  tgLinkOpen(nd);}
+/* 사업추가 탭 「탱고에서 먼저 등록된 사업」 */
+let TG_ADD_AT=0,TG_ADD_L=null;
+async function tgAddRender(force){const box=document.getElementById('adTg');if(!box)return;
+  if(force||!TG_ADD_L||Date.now()-TG_ADD_AT>60000){TG_ADD_AT=Date.now();try{const A=[];for(const b of TG_PILOT){const L=await tgGet('realtime_projects?name=like.'+encodeURIComponent(b+'*')+'&select=id,name,updated_at,del:payload->>delAt,done:payload->rtDone->>done',12000);(L||[]).forEach(x=>{if(!x.del&&tgBase(x.name)===b)A.push(x);});}TG_ADD_L=A;}catch(e){box.innerHTML='<b>탱고를 못 읽었어요</b>'+esc(e.message||e);return;}}
+  const L=TG_ADD_L||[];const linked=id=>DATA.find(x=>(tgLinkOf(x)||{}).id===id&&tgDiff(x.work,(tgLinkOf(x)||{}).name).length===0);
+  const wait=L.filter(x=>!linked(x.id)),done=L.filter(x=>linked(x.id));
+  box.innerHTML='<b>'+wait.length+'건'+(done.length?' <span style="font-weight:600;color:#15803d;font-size:12px">· 등록됨 '+done.length+'</span>':'')+'</b>'
+   +wait.map(x=>'<div style="margin-top:6px;padding:7px 9px;border:1.5px solid #f97316;border-radius:8px;background:#fff7ed;color:#7c2d12"><div style="font-weight:700;word-break:break-all">'+esc(tgBase(x.name))+'</div><div style="font-size:11.5px;margin:2px 0 5px">탱고 '+(x.done==='true'?'실측완료 · ':'')+tgMd(x.updated_at)+' 저장 · 공정관리에 아직 없음</div><button type="button" class="btn" data-tgadd="'+esc(x.id)+'" style="border-color:#ea580c;background:#ea580c;color:#fff;font-weight:800">새 사업으로 확정</button></div>').join('')
+   +done.map(x=>{const d=linked(x.id);return '<div style="margin-top:6px;padding:7px 9px;border:1.5px solid #86efac;border-radius:8px;background:#f0fdf4;color:#14532d"><div style="font-weight:700;word-break:break-all">✓ '+esc(tgBase(x.name))+'</div><button type="button" class="btn" data-tgopen="'+esc(d._uid)+'" style="margin-top:5px">연동 창 열기</button></div>';}).join('')
+   +(L.length?'':'<br>')+'<div style="font-size:11.5px;margin-top:6px">지금은 시범 사업만 보여요. 탱고에 먼저 만든 사업이 공정관리에 없으면 「새 사업으로 확정」으로 올려요.</div>';}
+document.addEventListener('click',e=>{const a=e.target.closest('[data-tgadd]');if(a){tgNewAsk(a.getAttribute('data-tgadd'),null);return;}const o=e.target.closest('[data-tgopen]');if(o){const d=DATA.find(x=>x._uid===o.getAttribute('data-tgopen'));if(d)tgLinkOpen(d);}});
+(function(){const f=renderToday;renderToday=function(){const r=f.apply(this,arguments);try{tgAddRender(false);}catch(_){}return r;};})();
+setTimeout(()=>{try{tgAddRender(true);}catch(_){}},2500);
 /* ======================= BUILD 205 : 도면 일괄 넣기 · 도면삭제 ======================= */
 /* ---- 사업 카드 「도면삭제」 : 준공도면 = 지운 표시(같은 키에 덮어쓰기) · 의뢰 도면 = 지금 보이는 한 장을 목록에서 빼기 ---- */
 const DWG_GONE='(삭제됨)';
