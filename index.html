@@ -1495,23 +1495,34 @@ body.rt-nmdrag *{cursor:col-resize !important;}
 #tgLinkPop .pi .sc{margin-left:auto;font-size:11px;color:#94a3b8;flex:none}#tgLinkPop .pi .sg{font-size:10.5px;font-weight:800;border-radius:4px;padding:1px 6px;background:#fee2e2;color:#b91c1c;flex:none}
 #tgLinkPop .ld{padding:30px;text-align:center;color:#94a3b8}
 .tgwb{display:inline-block;background:#e53935;color:#fff;font-size:10.5px;font-weight:900;border-radius:3px;padding:0 4px;margin-right:4px;line-height:15px;vertical-align:1px}
-.tcwpz{display:flex;flex-direction:column;gap:1px;margin:0 0 6px;padding:5px 10px;border:2px solid #e53935;border-radius:8px;background:repeating-linear-gradient(-45deg,#fff59d 0 10px,#ffee58 10px 20px);color:#b71c1c;line-height:1.3;cursor:pointer;transition:box-shadow .12s}
-.tcwpz b{font-size:14px;font-weight:900;letter-spacing:-.2px}
-.tcwpz small{font-size:11.5px;font-weight:700;color:#7f1d1d;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tc2-note .tc2-nh .tc2-h{white-space:nowrap}
-.tcwpz.ok small{display:flex;min-width:0}.tcwpz.ok small i{flex-shrink:0}
-.tcwpz.hov{box-shadow:0 0 0 3px #2563eb}
-.tcwpz.ok{border-color:#15803d;background:repeating-linear-gradient(-45deg,#dcfce7 0 10px,#bbf7d0 10px 20px);color:#14532d}
+.tc2-top>.tc2-main{position:relative}
+.tcwpz{position:absolute;top:6px;right:6px;width:318px;height:94px;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;gap:2px;padding:4px 14px;border:3px solid #e53935;border-radius:10px;background:repeating-linear-gradient(-45deg,#fff59d 0 10px,#ffee58 10px 20px);box-shadow:0 0 0 3px rgba(255,214,0,.45);color:#b71c1c;line-height:1.25;cursor:pointer;z-index:2;transition:box-shadow .12s}
+.tcwpz>*{flex-shrink:0}
+.tcwpz b{font-size:18px;font-weight:900;letter-spacing:-.3px;line-height:1.15}
+.tcwpz small{font-size:12px;font-weight:700;color:#7f1d1d;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tcwpz.hov{box-shadow:0 0 0 4px #2563eb}
+.tcwpz.ok{border-color:#15803d;background:repeating-linear-gradient(-45deg,#dcfce7 0 10px,#bbf7d0 10px 20px);box-shadow:0 0 0 3px rgba(34,197,94,.35);color:#14532d}
 .tcwpz.ok small{color:#166534}
-.tcwpz.ok small i{font-style:normal;color:#b91c1c;margin-left:8px;text-decoration:underline}
-.tcwpz.ld{border-style:dashed;background:#fffde7;color:#a16207;cursor:default}
-.wpa-add{margin-left:auto;border:0;background:#2563EB;color:#fff;font-weight:800;font-size:12px;font-family:inherit;border-radius:6px;padding:3px 10px;cursor:pointer;white-space:nowrap}
-.wpa-add.ok{background:#fff;color:#15803d;border:1.5px solid #16a34a;padding:2px 9px}
-.wpa-add+.pho-add{margin-left:0}
-.tc2-nh:has(.wpa-add){gap:5px}
-.tc2-nh:has(.wpa-add) .pho-add,.tc2-nh .wpa-add{padding:3px 7px;font-size:11.5px}
-.tc2-nh .wpa-add.ok{padding:2px 6px}
-.tc2-nh:has(.wpa-add) .pho-n:empty{display:none}
+.tcwpz.ld{border-style:dashed;background:#fffde7;color:#a16207;box-shadow:none;cursor:default}
+.wpa-tabs{display:flex;gap:3px;margin-right:auto}
+.wpa-tabs b{font-size:13px;font-weight:800;padding:3px 10px;border-radius:6px 6px 0 0;border:1.5px solid #e2e8f0;border-bottom:0;color:#64748b;background:#f8fafc;cursor:pointer;white-space:nowrap}
+.wpa-tabs b.on{color:#1e293b;background:#fff;border-color:#D69E00}
+.wpa-tabs b[data-wtab=wpa].on{color:#fff;background:#2563EB;border-color:#2563EB}
+.wpa-tabs b[data-wtab=wpa].on.ok{background:#15803d;border-color:#15803d}
+.tc2-note.has-wpa .tc2-nh>.tc2-h{display:none}
+.tc2-note.has-wpa .tc2-nh .pho-add{margin-left:0}
+.wpa-pane{display:none}
+.tc2-note.wtab-wpa .wpa-pane{display:flex;flex:1;min-height:0}
+.tc2-note.wtab-wpa>textarea,.tc2-note.wtab-wpa>.pho-strip,.tc2-note.wtab-wpa>.tc2-sv,.tc2-note.wtab-wpa .pho-add,.tc2-note.wtab-wpa .pho-n{display:none!important}
+.wpa-dz{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:2px dashed #2563EB;border-radius:8px;background:#EFF6FF;color:#1e3a8a;cursor:pointer;text-align:center;padding:10px;min-height:120px}
+.wpa-dz b{font-size:14px;font-weight:900}.wpa-dz small{font-size:11.5px;color:#475569}.wpa-dz .ic{font-size:26px;line-height:1}
+.wpa-dz.hov,.wpa-file.hov{box-shadow:0 0 0 3px #2563eb;background:#DBEAFE}
+.wpa-file{flex:1;display:flex;flex-direction:column;gap:5px;min-height:0;border:2px solid #16a34a;border-radius:8px;background:#F0FDF4;padding:6px}
+.wpa-file .pv{flex:1;min-height:90px;border-radius:6px;background:#fff;border:1px solid #bbf7d0;overflow:hidden;display:flex;align-items:center;justify-content:center;color:#64748b;font-size:12px;cursor:pointer}
+.wpa-file .pv{position:relative}.wpa-file .pv img,.wpa-file .pv iframe{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;border:0}.wpa-file .pv iframe{pointer-events:none}
+.wpa-file .inf{font-size:11.5px;color:#14532d;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wpa-file .bt{display:flex;gap:5px}.wpa-file .bt button{flex:1;border:1.5px solid #16a34a;background:#fff;color:#15803d;font-weight:800;font-size:11.5px;font-family:inherit;border-radius:6px;padding:3px 0;cursor:pointer}
+.wpa-file .bt button.x{border-color:#fca5a5;color:#b91c1c}
 .tgwb.ok{background:#16a34a}
 .lrow.wzrow,.prow.wzrow{background:#FFFBE6!important;border-color:#E53935!important;border-left-color:var(--c)!important;box-shadow:0 0 0 1px #E53935}
 tr.r.wzrow>td{background:#FFFBE6!important;border-top:1.5px solid #E53935;border-bottom:1.5px solid #E53935}
@@ -3892,7 +3903,7 @@ body.swc-drag,body.swc-drag *{cursor:col-resize!important;user-select:none!impor
    BUILD 140: 사업 공정관리 — 측량방법(전체·실시간·탐사)을 공정판 카드 안, 「전체 물량」 제목 앞으로
    BUILD 141: 진행 단계에 「정산진행중」 추가 (정위치DB 와 완료 사이) — 일은 끝났는데 정산상황이 정산완료가 아닌 건
    ======================================================================== */
-const BUILD_NO='212';
+const BUILD_NO='213';
 const LEAD=2;   /* 표 맨 앞 고정 칸 수 : 체크바 + 순번 */
 document.getElementById('buildTag').textContent='BUILD '+BUILD_NO;
 
@@ -6354,7 +6365,7 @@ function openCard(id){
   const pct=F.cur>=n?100:Math.round((F.cur+0.5)/n*100);
   let h='<div class="tc-now"><span class="turn solid" style="--c:'+(d._cancel?'#94a3b8':wsColor(K0))+';cursor:default">'+esc(d._cancel?'취소':K0)+'</span>'+
         '<span class="tc-pct">'+esc(F.kind)+' · 진행률 <b>'+pct+'%</b></span>'+
-        (d.wait!=null?'<span class="elap">'+esc(d.sinceFrom||'')+'부터 '+d.wait+'일째</span>':'')+'</div>';
+        (d.wait!=null?'<span class="elap">'+esc(d.sinceFrom||'')+'부터 '+d.wait+'일째</span>':'')+tgCardWpz(d)+'</div>';
   h+='<div class="tl">';
   h+='<div class="tl-prog" title="진행률 '+pct+'%"><i style="width:'+pct+'%;'+(d._cancel?'background:#94a3b8':'')+'"></i></div>';
   h+='<div class="tl-steps" style="grid-template-columns:repeat('+n+',1fr)">'+F.steps.map(x=>'<div class="tl-step '+x.st+'">'+esc(x.k)+'<b'+(x.st==='cur'?' class="now"':'')+'>'+esc(x.v)+'</b></div>').join('')+'</div>';
@@ -6363,7 +6374,7 @@ function openCard(id){
   /* BUILD 107 : 위 = 진행 + 작업 특이사항 / 아래 = 사업 정보(두 줄) + 준공도면 */
   const nIdx=noteIdx(),note=nIdx!=null?String(d.row[nIdx]==null?'':d.row[nIdx]):'';
   let H='<div class="tc2-top"><div class="tc2-main"><div class="tc2-h" style="--c:#EA002C">진행 현황</div>'+h+'</div>'+
-    '<div class="tc2-note"><div class="tc2-nh"><div class="tc2-h" style="--c:#D69E00">작업 특이사항</div><span class="pho-n" id="tcPhoN"></span>'+tgWpaBtn(d)+'<button type="button" class="pho-add" id="tcPhoAdd" title="현장 사진 올리기 (여러 장 · 폰에서는 바로 찍기)">사진 올리기 ＋</button></div>'+tgCardWpz(d)+'<textarea id="tcNote" placeholder="작업 중 특이사항을 적어 주세요 · 적으면 자동 저장되고 공용으로 같이 보여요\n사진은 「사진 올리기 ＋」 또는 끌어다 놓기">'+esc(note)+'</textarea><div class="pho-strip" id="tcPho"></div><div class="tc2-sv" id="tcNoteSv"></div><input type="file" id="tcPhoFile" class="hide" accept="image/*" multiple></div></div>';
+    '<div class="tc2-note'+wpaNoteCls(d)+'"><div class="tc2-nh"><div class="tc2-h" style="--c:#D69E00">작업 특이사항</div><span class="pho-n" id="tcPhoN"></span>'+tgWpaBtn(d)+'<button type="button" class="pho-add" id="tcPhoAdd" title="현장 사진 올리기 (여러 장 · 폰에서는 바로 찍기)">사진 올리기 ＋</button></div>'+tgWpaPane(d)+'<textarea id="tcNote" placeholder="작업 중 특이사항을 적어 주세요 · 적으면 자동 저장되고 공용으로 같이 보여요\n사진은 「사진 올리기 ＋」 또는 끌어다 놓기">'+esc(note)+'</textarea><div class="pho-strip" id="tcPho"></div><div class="tc2-sv" id="tcNoteSv"></div><input type="file" id="tcPhoFile" class="hide" accept="image/*" multiple></div></div>';
   H+='<div class="tc2-bot"><div class="tc2-info"><div class="tc2-ih"><div class="tc2-h" style="--c:#DB2777">사업 정보</div><span class="tc2-tip">값을 더블클릭하면 고쳐요 (빈 칸 「—」도 더블클릭해서 입력)</span><button class="btn" id="tcSave" disabled>수정 저장</button></div><div class="tc2-grid" id="tcInfo">'+cardInfoHTML(d)+'</div></div>'+
     '<div class="tc2-dwg"><div class="tc2-dh"><span class="tc2-up"><button class="btn" id="tcUp">업로드 ↑</button><button class="btn" id="tcDwDel" disabled>도면삭제</button></span><span class="tc2-dt"><b class="dtab on" data-dt="dwg">준공도면</b><b class="dtab hide" data-dt="req">의뢰 도면</b><button class="btn" id="tcTango" title="탱고 연동 — 탱고 시스템 사업과 이어 진행을 봐요 (시범)">탱고</button></span><button class="btn" id="tcDn" disabled>다운로드 ↓</button></div>'+
     '<div class="tc2-dv" id="tcDwg"><div class="tc2-empty">불러오는 중…</div></div><input type="file" id="tcDwgFile" class="hide"></div></div>';
@@ -11209,14 +11220,33 @@ function tgWz(d){try{return tgWz0(d);}catch(e){return '';}}
 /* BUILD 211 : 승인 전 「작」 사업 줄 = 연노랑 바탕 + 빨강 테두리 · 승인서 등록하면 다른 사업과 같은 모양(초록 「작」만) */
 function tgWzCls(d){try{const T=tgWzData(d);return T&&T.zones&&!wpaOf(d)?' wzrow':'';}catch(e){return '';}}
 function tgWz0(d){const T=tgWzData(d);if(!(T&&T.zones))return '';const A=wpaOf(d);return '<i class="tgwb'+(A?' ok':'')+'" title="작업계획서 승인 사업 — '+(A?'승인완료('+tgMd(A.at)+')':'승인 필요')+' · 승인 구간 '+T.zones+'개 · 관로 '+T.zLen.toFixed(1)+'m (탱고)">작</i>';}
-function wpaFit(){}
-function tgWpaBtn(d){try{const T=tgWzData(d);if(!(T&&T.zones))return '<span id="tcWpaB" class="hide"></span>';const A=wpaOf(d);return '<button type="button" id="tcWpaB" class="wpa-add'+(A?' ok':'')+'" data-wpa="pick" title="작업계획서 승인서 파일 올리기 (PDF·이미지·한글·워드·엑셀)">'+(A?'승인서 바꾸기':'승인서 올리기 ＋')+'</button>';}catch(e){return '<span id="tcWpaB" class="hide"></span>';}}
-function wpaRe(d){const x=document.getElementById('tcWpz');if(x)x.outerHTML=tgCardWpz(d);else{const n=document.querySelector('#cardPop .tc2-note textarea');if(n)n.insertAdjacentHTML('beforebegin',tgCardWpz(d));}const y=document.getElementById('tcWpaB');if(y)y.outerHTML=tgWpaBtn(d);}
+/* ---- BUILD 213 : 진행 현황 오른쪽 위 = 승인 상태 배지 · 작업 특이사항 칸 = 「승인서」 탭(먼저) + 「작업 특이사항」 탭 ---- */
+var WPA_TAB=null,WPA_TAB_ID=null;
+function wpaFit(){const z=document.getElementById('tcWpz');if(!z||!z.classList.contains('tcwpz'))return;const m=z.closest('.tc2-main'),bar=m&&m.querySelector('.tl-prog');if(!bar)return;const h=bar.getBoundingClientRect().top-m.getBoundingClientRect().top-14;z.style.height=Math.max(64,Math.min(120,h))+'px';}
+function wpaZ(d){try{const T=tgWzData(d);return T&&T.zones?T:null;}catch(e){return null;}}
+function wpaTab(d){if(WPA_TAB_ID!==CARD_ID){WPA_TAB_ID=CARD_ID;WPA_TAB=wpaOf(d)?'note':'wpa';}return WPA_TAB;}
+function wpaNoteCls(d){return wpaZ(d)?' has-wpa'+(wpaTab(d)==='wpa'?' wtab-wpa':''):'';}
+function tgWpaBtn(d){const T=wpaZ(d);if(!T)return '<span id="tcWpaB" class="hide"></span>';const A=wpaOf(d),t=wpaTab(d);
+  return '<span id="tcWpaB" class="wpa-tabs"><b data-wtab="wpa" class="'+(t==='wpa'?'on':'')+(A?' ok':'')+'" title="작업계획서 승인서">'+(A?'✓ 승인서':'승인서 올리기')+'</b><b data-wtab="note" class="'+(t==='note'?'on':'')+'">작업 특이사항</b></span>';}
+function tgWpaPane(d){const T=wpaZ(d);if(!T)return '<div id="tcWpaPane" class="wpa-pane"></div>';const A=wpaOf(d);
+  if(!A)return '<div id="tcWpaPane" class="wpa-pane"><div class="wpa-dz" data-wpa="pick"><span class="ic">📎</span><b>작업계획서 승인서를 끌어다 놓거나<br>눌러서 올려 주세요</b><small>PDF · 이미지 · 한글 · 워드 · 엑셀 (20MB까지)</small><small>올리면 「작업계획서 승인완료」로 바뀌어요</small></div></div>';
+  setTimeout(()=>wpaPrev(d),0);
+  return '<div id="tcWpaPane" class="wpa-pane"><div class="wpa-file"><div class="pv" id="wpaPv" data-wpa="view" title="눌러서 크게 보기">승인서 불러오는 중…</div><div class="inf">📄 '+esc(A.name)+' · '+(A.size?Math.max(1,Math.round(A.size/1024)).toLocaleString()+'KB · ':'')+esc(tgMd(A.at))+' '+esc(A.by||'')+'</div><div class="bt"><button type="button" data-wpa="view">크게 보기</button><button type="button" data-wpa="pick">바꾸기</button><button type="button" class="x" data-wpa="del">빼기</button></div></div></div>';}
+let WPA_PV_URL=null;
+async function wpaPrev(d){const A=wpaOf(d),pv=document.getElementById('wpaPv');if(!A||!pv)return;const ext=(String(A.name).split('.').pop()||'').toLowerCase(),type=ADW_MIME[ext];
+  if(!type){pv.innerHTML='<span style="font-size:30px">📄</span>&nbsp;'+esc(ext.toUpperCase())+' 파일 · 눌러서 내려받기';return;}
+  let f=null;try{f=await cTplGet(A.key);}catch(e){}const pv2=document.getElementById('wpaPv');if(!pv2)return;if(!f||!f.buf){pv2.textContent='승인서를 못 불러왔어요 — 공용 저장소 연결을 확인해 주세요';return;}
+  if(WPA_PV_URL)URL.revokeObjectURL(WPA_PV_URL);WPA_PV_URL=URL.createObjectURL(new Blob([f.buf],{type}));
+  pv2.innerHTML=type==='application/pdf'?'<iframe src="'+WPA_PV_URL+'#toolbar=0&navpanes=0&view=FitH" title="승인서"></iframe>':'<img src="'+WPA_PV_URL+'" alt="승인서">';}
+function wpaRe(d){const x=document.getElementById('tcWpz');if(x)x.outerHTML=tgCardWpz(d);
+  const y=document.getElementById('tcWpaB');if(y)y.outerHTML=tgWpaBtn(d);
+  const p=document.getElementById('tcWpaPane');if(p)p.outerHTML=tgWpaPane(d);
+  const n=document.querySelector('#cardPop .tc2-note');if(n){const z=!!wpaZ(d);n.classList.toggle('has-wpa',z);n.classList.toggle('wtab-wpa',z&&wpaTab(d)==='wpa');}}
 function tgCardWpz(d){try{return tgCardWpz0(d);}catch(e){return '';}}
-function tgCardWpz0(d){const T=tgWzData(d);if(T===null)return '<span id="tcWpz" class="hide"></span>';if(T===undefined)return '<span class="tcwpz ld" id="tcWpz"><small>탱고에서 작업계획서 승인 구간 확인 중…</small></span>';if(!T.zones)return '<span id="tcWpz" class="hide"></span>';
-  const A=wpaOf(d),sub='승인 구간 '+T.zones+'개 · 관로 '+T.zLen.toFixed(1)+' / '+T.len.toFixed(1)+'m';
-  if(A)return '<span class="tcwpz ok" id="tcWpz" data-wpa="view" title="눌러서 승인서 보기 · 다른 파일을 끌어다 놓으면 바꿔요"><b>✅ 작업계획서 승인완료</b><small>📄 '+esc(String(A.name).slice(0,30))+' · '+esc(tgMd(A.at))+' '+esc(A.by||'')+'<i data-wpa="del">빼기</i></small></span>';
-  return '<span class="tcwpz" id="tcWpz" data-wpa="pick" title="작업계획서 승인서 파일을 여기에 끌어다 놓거나 「승인서 올리기 ＋」"><b>⚠ 작업계획서 승인 필요</b><small>'+esc(sub)+'</small><small>📎 승인서를 여기에 끌어다 놓아도 돼요</small></span>';}
+function tgCardWpz0(d){setTimeout(wpaFit,0);const T=tgWzData(d);if(T===null)return '<span id="tcWpz" class="hide"></span>';if(T===undefined)return '<span class="tcwpz ld" id="tcWpz"><small>탱고에서 작업계획서 승인 구간 확인 중…</small></span>';if(!T.zones)return '<span id="tcWpz" class="hide"></span>';
+  const A=wpaOf(d),sub='승인 구간 '+T.zones+'개 · 구간 안 관로 '+T.zLen.toFixed(1)+'m / 전체 '+T.len.toFixed(1)+'m';
+  if(A)return '<span class="tcwpz ok" id="tcWpz" data-wpa="tab" title="눌러서 승인서 탭 보기"><b>✅ 작업계획서 승인완료</b><small>'+esc(sub)+'</small><small>📄 '+esc(String(A.name).slice(0,28))+' · '+esc(tgMd(A.at))+' '+esc(A.by||'')+'</small></span>';
+  return '<span class="tcwpz" id="tcWpz" data-wpa="tab" title="눌러서 승인서 올리기 탭으로 · 파일을 끌어다 놓아도 돼요"><b>⚠ 작업계획서 승인 필요</b><small>'+esc(sub)+'</small></span>';}
 /* ---- BUILD 209 : 작업계획서 승인서 등록 (배지에 끌어다 놓기·눌러서 고르기) → 승인완료(초록) ----
    숨김 칸 「작업계획서 승인서」 = {key,name,size,type,at,by} · 파일은 공용 파일(gj_files)에 */
 var WPA_LABEL='작업계획서 승인서';
@@ -11224,7 +11254,7 @@ setTimeout(()=>{try{tgWzRefresh();}catch(_){}},0);   /* 시작 때 목록이 먼
 function wpaOf(d){const c=DISP.find(x=>x.label===WPA_LABEL);if(!c||!d||!d.row)return null;const v=d.row[c.idx];if(!v)return null;try{const o=typeof v==='string'?JSON.parse(v):v;return o&&o.key?o:null;}catch(e){return null;}}
 function wpaCard(){return DATA.find(x=>String(x._id)===String(CARD_ID))||null;}
 async function wpaPut(d,file){if(!d||!file)return;if(file.size>20*1024*1024){toast('20MB 보다 큰 파일은 올릴 수 없어요',true);return;}
-  const w=document.getElementById('tcWpz');if(w){w.classList.add('ld');w.innerHTML='<small>승인서 올리는 중…</small>';}
+  const w=document.getElementById('tcWpz');if(w){w.classList.add('ld');w.innerHTML='<small>승인서 올리는 중…</small>';}const pz=document.querySelector('#tcWpaPane .wpa-dz');if(pz)pz.innerHTML='<b>승인서 올리는 중…</b>';
   try{const k='wpa:'+cUid(),buf=await file.arrayBuffer();const v={name:file.name,at:Date.now(),size:buf.byteLength,buf:buf,by:cMe()};await tplPut(k,v);
     if(!(await cFilePut(k,file.name,buf.byteLength,buf)))toast('공용 저장소에 못 올렸어요 — 이 PC에만 있어요. 연결을 확인해 주세요',true);
     d.row[cLabelIdx(WPA_LABEL)]=JSON.stringify({key:k,name:file.name,size:buf.byteLength,type:file.type||'',at:Date.now(),by:cMe()});markDirty();
@@ -11236,10 +11266,10 @@ async function wpaView(d){const A=wpaOf(d);if(!A)return;let f=null;try{f=await c
   if(ADW_MIME[ext])dwgView(url,type,A.name);else{const a=document.createElement('a');a.href=url;a.download=A.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);}}
 (function(){const inp=document.createElement('input');inp.type='file';inp.id='wpaFile';inp.className='hide';inp.accept='.pdf,.png,.jpg,.jpeg,.gif,.webp,.bmp,.hwp,.hwpx,.doc,.docx,.xlsx,.xls';document.body.appendChild(inp);
   inp.addEventListener('change',()=>{const f=inp.files&&inp.files[0];inp.value='';if(f)wpaPut(wpaCard(),f);});
-  document.addEventListener('click',e=>{const t=e.target.closest('[data-wpa]');if(!t||!t.closest('#tcWpz,#tcWpaB'))return;e.stopPropagation();const a=t.getAttribute('data-wpa'),d=wpaCard();if(!d)return;
-    if(a==='pick')inp.click();else if(a==='view')wpaView(d);
+  document.addEventListener('click',e=>{const w=e.target.closest('[data-wtab]');if(w&&w.closest('#tcWpaB')){const d=wpaCard();if(d){WPA_TAB=w.getAttribute('data-wtab');WPA_TAB_ID=CARD_ID;wpaRe(d);if(WPA_TAB==='note'){const n=document.getElementById('tcNote');if(n)n.focus();}}return;}const t=e.target.closest('[data-wpa]');if(!t||!t.closest('#tcWpz,#tcWpaB,#tcWpaPane'))return;e.stopPropagation();const a=t.getAttribute('data-wpa'),d=wpaCard();if(!d)return;
+    if(a==='pick')inp.click();else if(a==='view')wpaView(d);else if(a==='tab'){WPA_TAB='wpa';WPA_TAB_ID=CARD_ID;wpaRe(d);}
     else if(a==='del')askConfirm('작업계획서 승인서를 뺄까요?\n\n「'+(wpaOf(d)||{}).name+'」\n\n빼면 다시 「작업계획서 승인 필요」로 돌아가요.',()=>{d.row[cLabelIdx(WPA_LABEL)]='';markDirty();toast('승인서를 뺐어요 — 승인 필요');tgWzRefresh();wpaRe(d);},{title:'승인서 빼기',ok:'빼기',danger:true});},true);
-  const on=e=>{const z=e.target&&e.target.closest&&e.target.closest('#tcWpz');if(!z||z.classList.contains('ld'))return null;return z;};
+  const on=e=>{const z=e.target&&e.target.closest&&(e.target.closest('#tcWpz')||e.target.closest('#tcWpaPane .wpa-dz,#tcWpaPane .wpa-file'));if(!z||z.classList.contains('ld')||!z.offsetParent)return null;return z;};
   document.addEventListener('dragover',e=>{const z=on(e);if(!z)return;e.preventDefault();e.stopPropagation();z.classList.add('hov');},true);
   document.addEventListener('dragleave',e=>{const z=on(e);if(z&&!z.contains(e.relatedTarget))z.classList.remove('hov');},true);
   document.addEventListener('drop',e=>{const z=on(e);if(!z)return;e.preventDefault();e.stopPropagation();z.classList.remove('hov');const f=e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files[0];if(f)wpaPut(wpaCard(),f);},true);})();
