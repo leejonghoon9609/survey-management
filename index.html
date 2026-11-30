@@ -1535,6 +1535,8 @@ body.rt-nmdrag *{cursor:col-resize !important;}
 .tgwb.ok{background:#16a34a}
 .lrow.wzrow,.prow.wzrow{background:#FFFBE6!important;border-color:#E53935!important;border-left-color:var(--c)!important;box-shadow:0 0 0 1px #E53935}
 tr.r.wzrow>td{background:#FFFBE6!important;border-top:1.5px solid #E53935;border-bottom:1.5px solid #E53935}
+.tc2-dwg.dwdrop{outline:3px dashed #2563EB;outline-offset:-3px;background:#EFF6FF}
+.tc2-dwg.dwdrop .tc2-dv{opacity:.6}
 .pm-r.wzrow{background:#FFFBE6!important;border-color:#E53935!important;border-left-color:var(--c)!important;box-shadow:0 0 0 1px #E53935}
 .wzneed{display:inline-block;background:#E53935;color:#fff;font-size:11px;font-weight:900;border-radius:4px;padding:1px 7px;margin-left:4px;white-space:nowrap;box-shadow:0 0 0 2px #FFD600}
 .pg-r.wzrow{background:#FFFBE6!important;outline:1.5px solid #E53935;outline-offset:-1px}
@@ -3914,7 +3916,7 @@ body.swc-drag,body.swc-drag *{cursor:col-resize!important;user-select:none!impor
    BUILD 140: 사업 공정관리 — 측량방법(전체·실시간·탐사)을 공정판 카드 안, 「전체 물량」 제목 앞으로
    BUILD 141: 진행 단계에 「정산진행중」 추가 (정위치DB 와 완료 사이) — 일은 끝났는데 정산상황이 정산완료가 아닌 건
    ======================================================================== */
-const BUILD_NO='216';
+const BUILD_NO='217';
 const LEAD=2;   /* 표 맨 앞 고정 칸 수 : 체크바 + 순번 */
 document.getElementById('buildTag').textContent='BUILD '+BUILD_NO;
 
@@ -6673,7 +6675,7 @@ async function loadDwg(d){
   if((!f||!f.buf)&&DWG_AUTO&&rdwRefs(d).length){DWG_AUTO=false;DWG_MODE='req';return loadRdw(d);}
   DWG_AUTO=false;dwgDelBtn(!!(f&&f.buf));
   if(DWG_URL){URL.revokeObjectURL(DWG_URL);DWG_URL=null;}
-  if(!f||!f.buf){box.innerHTML='<div class="tc2-empty">준공도면이 아직 없어요<br><span>위 「업로드 ↑」로 PDF·이미지·도면 파일을 올려 주세요</span></div>';dn.disabled=true;return;}
+  if(!f||!f.buf){box.innerHTML='<div class="tc2-empty">준공도면이 아직 없어요<br><span>위 「업로드 ↑」 또는 여기에 끌어다 놓아 PDF·이미지·도면 파일을 올려 주세요</span></div>';dn.disabled=true;return;}
   const ext=(String(f.name).split('.').pop()||'').toLowerCase(),mime=DWG_MIME[ext]||'application/octet-stream';
   DWG_URL=URL.createObjectURL(new Blob([f.buf],{type:mime}));
   const info='<div class="tc2-fi"><b>'+esc(f.name)+'</b> · '+(f.size?Math.round(f.size/1024).toLocaleString()+' KB':'')+(f.by?' · '+esc(f.by):'')+(f.at?' · '+fmtDate(new Date(f.at)):'')+'</div>';
@@ -6702,6 +6704,14 @@ document.getElementById('cardPop').addEventListener('change',async e=>{
   };
   if(file.size>8*1024*1024)askConfirm('파일이 커요 ('+Math.round(file.size/1048576)+'MB). 올리는 데 시간이 걸릴 수 있어요.\n계속할까요?',go,{title:'준공도면 올리기',ok:'올리기'});else go();
 });
+/* BUILD 217 : 준공도면 칸에 파일을 끌어다 놓으면 「업로드 ↑」와 같이 준공도면으로 올림 */
+(function(){const cp=document.getElementById('cardPop');const zone=e=>e.target&&e.target.closest&&e.target.closest('#cardPop .tc2-dwg');
+  cp.addEventListener('dragover',e=>{const z=zone(e);if(!z||!(e.dataTransfer&&[...e.dataTransfer.types].includes('Files')))return;e.preventDefault();z.classList.add('dwdrop');});
+  cp.addEventListener('dragleave',e=>{const z=zone(e);if(z&&!z.contains(e.relatedTarget))z.classList.remove('dwdrop');});
+  cp.addEventListener('drop',e=>{const z=zone(e);if(!z)return;e.preventDefault();z.classList.remove('dwdrop');const f=e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files[0];if(!f)return;
+    const put=()=>{if(DWG_MODE==='req'){DWG_MODE='dwg';try{document.querySelectorAll('#cardPop [data-dt]').forEach(b=>b.classList.toggle('on',b.dataset.dt==='dwg'));}catch(_){}}
+      const inp=document.getElementById('tcDwgFile');const dt=new DataTransfer();dt.items.add(f);inp.files=dt.files;inp.dispatchEvent(new Event('change',{bubbles:true}));};
+    if(document.querySelector('#tcDwg img,#tcDwg iframe,#tcDwg canvas')&&DWG_MODE!=='req')askConfirm('이미 올린 준공도면이 있어요.\n\n「'+f.name+'」(으)로 바꿀까요?',put,{title:'준공도면 바꾸기',ok:'바꾸기'});else put();});})();
 function closeCard(){jinClose();PHO_URLS.forEach(u=>URL.revokeObjectURL(u));PHO_URLS=[];document.getElementById('cardPop').classList.add('hide');CARD_ID=null;CARD_UID=null;CARD_DRAFT={};CARD_SHOW=new Set();}
 document.getElementById('cardPop').addEventListener('click',e=>{
   if(e.target.id==='cardPop'||e.target.id==='tcX'||e.target.id==='tcClose'){requestCloseCard();return;}
