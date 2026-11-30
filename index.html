@@ -1495,6 +1495,10 @@ body.rt-nmdrag *{cursor:col-resize !important;}
 #tgLinkPop .pi .sc{margin-left:auto;font-size:11px;color:#94a3b8;flex:none}#tgLinkPop .pi .sg{font-size:10.5px;font-weight:800;border-radius:4px;padding:1px 6px;background:#fee2e2;color:#b91c1c;flex:none}
 #tgLinkPop .ld{padding:30px;text-align:center;color:#94a3b8}
 .tgwb{display:inline-block;background:#e53935;color:#fff;font-size:10.5px;font-weight:900;border-radius:3px;padding:0 4px;margin-right:4px;line-height:15px;vertical-align:1px}
+.tcwpz{margin-left:auto;display:flex;flex-direction:column;justify-content:center;min-width:300px;padding:7px 16px;border:3px solid #e53935;border-radius:10px;background:repeating-linear-gradient(-45deg,#fff59d 0 10px,#ffee58 10px 20px);box-shadow:0 0 0 3px rgba(255,214,0,.45);color:#b71c1c;line-height:1.25}
+.tcwpz b{font-size:17px;font-weight:900;letter-spacing:-.2px}
+.tcwpz small{font-size:11.5px;font-weight:700;color:#7f1d1d}
+.tcwpz.ld{border-style:dashed;background:#fffde7;color:#a16207;box-shadow:none}
 .tgln{display:inline-block;background:#16a34a;color:#fff;font-size:10px;font-weight:800;border-radius:3px;padding:0 4px;margin-right:4px;line-height:15px;vertical-align:1px}
 /* ===== BUILD 205 : 사업 카드 도면삭제 · 도면 일괄 넣기 ===== */
 .tc2-up{display:inline-flex;align-items:center;gap:6px;}
@@ -3871,7 +3875,7 @@ body.swc-drag,body.swc-drag *{cursor:col-resize!important;user-select:none!impor
    BUILD 140: 사업 공정관리 — 측량방법(전체·실시간·탐사)을 공정판 카드 안, 「전체 물량」 제목 앞으로
    BUILD 141: 진행 단계에 「정산진행중」 추가 (정위치DB 와 완료 사이) — 일은 끝났는데 정산상황이 정산완료가 아닌 건
    ======================================================================== */
-const BUILD_NO='207';
+const BUILD_NO='208';
 const LEAD=2;   /* 표 맨 앞 고정 칸 수 : 체크바 + 순번 */
 document.getElementById('buildTag').textContent='BUILD '+BUILD_NO;
 
@@ -6175,7 +6179,7 @@ function renderLeftList(){
   if(!rows.length){box.innerHTML='<div class="pempty">해당하는 사업이 없어요</div>';return;}
   box.innerHTML=rows.slice(0,300).map(d=>{
     const live=turnGroup(d.turn)==='live';
-    return '<div class="lrow" data-card="'+d._id+'" style="--c:'+(d._cancel?'#94a3b8':wsColor(d._ws))+'"><div style="min-width:0"><div class="w" title="'+esc(d.work)+'">'+esc(d.work)+'</div><div class="m">'+esc([d.seq||d.eng,d._grp,workerOf(d).n?'작업자 '+workerOf(d).n:''].filter(Boolean).join(' · '))+'</div></div>'+
+    return '<div class="lrow" data-card="'+d._id+'" style="--c:'+(d._cancel?'#94a3b8':wsColor(d._ws))+'"><div style="min-width:0"><div class="w" title="'+esc(d.work)+'">'+tgWz(d)+esc(d.work)+'</div><div class="m">'+esc([d.seq||d.eng,d._grp,workerOf(d).n?'작업자 '+workerOf(d).n:''].filter(Boolean).join(' · '))+'</div></div>'+
       '<div class="r">'+wsBadge(d)+(d.wait!=null?'<span class="elap'+(live&&d.wait>20?' over':(live&&d.wait>15?' warn':''))+'">'+d.wait+'일</span>':'')+'</div></div>';
   }).join('')+(rows.length>300?'<div class="pempty">… 외 '+(rows.length-300)+'건 — 「전체 창」에서 보세요</div>':'');
 }
@@ -6324,7 +6328,7 @@ function openCard(id){
   const d=DATA.find(x=>String(x._id)===String(id));if(!d)return;
   CARD_ID=d._id;ensureIds();CARD_UID=d._uid;CARD_DRAFT={};CARD_SHOW=new Set();
   if(ensureJrCol()!=null)markDirty();
-  document.getElementById('tcTitle').textContent=d.work||'(사업명 없음)';
+  document.getElementById('tcTitle').innerHTML=tgWz(d)+esc(d.work||'(사업명 없음)');
   document.getElementById('tcMeta').textContent=[d.seq,d.eng,d.baal,String(colv(d,'협력사')||'').trim(),d.jisa,d.method,d._src?('리스트: '+d._src):''].filter(Boolean).join(' · ');
   const st=cardSteps(d),seg=cardSegments(d);
   const tot=seg.reduce((s,x)=>s+x.n,0);
@@ -6333,7 +6337,7 @@ function openCard(id){
   const pct=F.cur>=n?100:Math.round((F.cur+0.5)/n*100);
   let h='<div class="tc-now"><span class="turn solid" style="--c:'+(d._cancel?'#94a3b8':wsColor(K0))+';cursor:default">'+esc(d._cancel?'취소':K0)+'</span>'+
         '<span class="tc-pct">'+esc(F.kind)+' · 진행률 <b>'+pct+'%</b></span>'+
-        (d.wait!=null?'<span class="elap">'+esc(d.sinceFrom||'')+'부터 '+d.wait+'일째</span>':'')+'</div>';
+        (d.wait!=null?'<span class="elap">'+esc(d.sinceFrom||'')+'부터 '+d.wait+'일째</span>':'')+tgCardWpz(d)+'</div>';
   h+='<div class="tl">';
   h+='<div class="tl-prog" title="진행률 '+pct+'%"><i style="width:'+pct+'%;'+(d._cancel?'background:#94a3b8':'')+'"></i></div>';
   h+='<div class="tl-steps" style="grid-template-columns:repeat('+n+',1fr)">'+F.steps.map(x=>'<div class="tl-step '+x.st+'">'+esc(x.k)+'<b'+(x.st==='cur'?' class="now"':'')+'>'+esc(x.v)+'</b></div>').join('')+'</div>';
@@ -6389,7 +6393,7 @@ function infoGroupOf(l){
   return '메모';
 }
 function cardCells(){
-  return DISP.filter(c=>!isAutoIdx(c.idx)&&c.label!==NOTE_LABEL&&c.label!=='발주처(자동)'&&c.label!==RDW_LABEL&&c.label!==PHO_LABEL);
+  return DISP.filter(c=>!isAutoIdx(c.idx)&&c.label!==NOTE_LABEL&&c.label!=='발주처(자동)'&&c.label!==RDW_LABEL&&c.label!==PHO_LABEL&&c.label!==TG_LINK_LABEL);
 }
 function infoVal(d,c){
   const v=(c.idx in CARD_DRAFT)?CARD_DRAFT[c.idx]:d.row[c.idx];
@@ -10190,7 +10194,7 @@ function pjRowsHTML(){
     if(!d)return '<div class="pj-r gone"><div class="pj-n"><em>'+(i+1)+'</em><span>(목록에서 지워진 사업)</span></div>'+'<div class="pj-c"></div>'.repeat(7)+'</div>';
     const k=workStage(d),ci=PJ_COL[k]!=null?PJ_COL[k]:-1,tam=d.mKey==='탐사',DT=pjStageDates(d);
     const pre=(k==='미착수'||k==='대기(불가)')?'<span class="pj-st" style="--c:'+wsColor(k)+'">'+esc(k==='대기(불가)'?'대기':k)+'</span>':'';
-    let h='<div class="pj-r" data-pj-open="'+d._id+'" title="'+esc(d.work||'')+' · '+esc(k)+'"><div class="pj-n"><em>'+(i+1)+'</em>'+pre+'<span>'+esc(d.work||'(공사명 없음)')+'</span></div>';
+    let h='<div class="pj-r" data-pj-open="'+d._id+'" title="'+esc(d.work||'')+' · '+esc(k)+'"><div class="pj-n"><em>'+(i+1)+'</em>'+pre+'<span>'+tgWz(d)+esc(d.work||'(공사명 없음)')+'</span></div>';
     /* BUILD 160 : 점 타임라인 — 가는 줄 위에 점 · 지난 단계 ●(끝난 날) · 지금 단계 테두리 점 + 「진행중」(시작일~) · 아직은 빈 점 */
     PD_ST.forEach((s,j)=>{
       if(tam&&j<2){h+='<div class="pj-c tl na" title="탐사 — 해당 없음"><span class="ln"></span></div>';return;}
@@ -10829,7 +10833,7 @@ function pgRender(){
     if(d._id==null)d._id=++idSeq;
     const L=d.mKey==='탐사'?PG_L2:PG_L1,i=L.indexOf(d._pst),src=d._src||d.baal||'',rq=parseDate(d.req),x=distOf(d),v=pgDays(d);
     h+='<div class="pg-r" data-pg-open="'+d._id+'">'+VC.map(c=>{const k=c.k;
-      if(k==='work')return '<span class="nm" title="'+esc(d.work)+'">'+esc(d.work||'(공사명 없음)')+'</span>';
+      if(k==='work')return '<span class="nm" title="'+esc(d.work)+'">'+tgWz(d)+esc(d.work||'(공사명 없음)')+'</span>';
       if(k==='trk')return '<span class="tr">'+L.map((k,j)=>{const s=WSTAGES.find(z=>z.k===k);return '<i class="'+(j<i?'d':j===i?'now':'')+'" style="--c:'+s.c+'">'+(s.sh||k)+'</i>';}).join('')+'</span>';
       if(k==='req')return '<span class="r">'+(rq?pmYmd(rq):'—')+'</span>';
       if(k==='days')return '<span class="r"'+(v!=null?' title="'+(d.wait!=null?'지금 차례('+esc(d.turn)+')가 된 뒤로':'요청일부터')+'"':'')+'>'+(v!=null?'<b'+(v>20?' class="late"':'')+'>'+v+'</b>일':'—')+'</span>';
@@ -10902,7 +10906,7 @@ function swcCell(k,d){
   switch(k){
     case 'st':return wsBadge(d);
     case 'src':return '<span class="src" style="--c:'+(SRC_C[src]||'#64748b')+'">'+esc(src)+'</span>';
-    case 'work':return esc(d.work||'(공사명 없음)');
+    case 'work':return tgWz(d)+esc(d.work||'(공사명 없음)');
     case 'jr':return esc([d.jisa,d.region].filter(Boolean).join(' · '));
     case 'meth':return esc(d.mKey||d.method||'');
     case 'req':{const rq=parseDate(d.req);return rq?pmYmd(rq):'';}
@@ -11176,6 +11180,17 @@ async function tgAddRender(force){const box=document.getElementById('adTg');if(!
 document.addEventListener('click',e=>{const a=e.target.closest('[data-tgadd]');if(a){tgNewAsk(a.getAttribute('data-tgadd'),null);return;}const o=e.target.closest('[data-tgopen]');if(o){const d=DATA.find(x=>x._uid===o.getAttribute('data-tgopen'));if(d)tgLinkOpen(d);}});
 (function(){const f=renderToday;renderToday=function(){const r=f.apply(this,arguments);try{tgAddRender(false);}catch(_){}return r;};})();
 setTimeout(()=>{try{tgAddRender(true);}catch(_){}},2500);
+
+/* ======================= BUILD 208 : 「작」 배지 · 카드 「작업계획서 승인 필요」 =======================
+   · 탱고에서 작업계획서 승인구간이 있는(「작」) 사업 → 공정관리 목록·카드 제목 앞에도 빨강 「작」
+   · 사업 카드 진행 현황 오른쪽 위 : 「⚠ 작업계획서 승인 필요」 (승인 구간 수·관로 길이) */
+let TG_WZ_T=null;
+function tgWzRefresh(){clearTimeout(TG_WZ_T);TG_WZ_T=setTimeout(()=>{['renderLeftList','pgRender','plRender','pjR'].forEach(f=>{try{if(typeof window[f]==='function')window[f]();}catch(_){}});
+  try{const d=DATA.find(x=>String(x._id)===String(CARD_ID));const t=document.getElementById('tcTitle');if(d&&t&&t.offsetParent){t.innerHTML=tgWz(d)+esc(d.work||'(사업명 없음)');const w=document.getElementById('tcWpz');if(w)w.outerHTML=tgCardWpz(d);}}catch(_){}},300);}
+function tgWzData(d){const L=tgLinkOf(d);if(!L)return null;const c=TG_C[L.id];if(!c&&!TG_C['_q'+L.id]){TG_C['_q'+L.id]=1;tgFetch(L).then(tgWzRefresh).catch(()=>{});}return c?c.data:undefined;}
+function tgWz(d){const T=tgWzData(d);return T&&T.zones?'<i class="tgwb" title="작업계획서 승인 사업 — 승인 구간 '+T.zones+'개 · 관로 '+T.zLen.toFixed(1)+'m (탱고)">작</i>':'';}
+function tgCardWpz(d){const T=tgWzData(d);if(T===null)return '';if(T===undefined)return '<span class="tcwpz ld" id="tcWpz"><small>탱고에서 작업계획서 승인 구간 확인 중…</small></span>';if(!T.zones)return '';
+  return '<span class="tcwpz" id="tcWpz" title="탱고 실시간측량에서 설정한 작업계획서 승인 구간"><b>⚠ 작업계획서 승인 필요</b><small>승인 구간 '+T.zones+'개 · 구간 안 관로 '+T.zLen.toFixed(1)+'m / 전체 '+T.len.toFixed(1)+'m</small></span>';}
 /* ======================= BUILD 205 : 도면 일괄 넣기 · 도면삭제 ======================= */
 /* ---- 사업 카드 「도면삭제」 : 준공도면 = 지운 표시(같은 키에 덮어쓰기) · 의뢰 도면 = 지금 보이는 한 장을 목록에서 빼기 ---- */
 const DWG_GONE='(삭제됨)';
