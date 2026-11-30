@@ -1535,6 +1535,8 @@ body.rt-nmdrag *{cursor:col-resize !important;}
 .tgwb.ok{background:#16a34a}
 .lrow.wzrow,.prow.wzrow{background:#FFFBE6!important;border-color:#E53935!important;border-left-color:var(--c)!important;box-shadow:0 0 0 1px #E53935}
 tr.r.wzrow>td{background:#FFFBE6!important;border-top:1.5px solid #E53935;border-bottom:1.5px solid #E53935}
+.pm-r.wzrow{background:#FFFBE6!important;border-color:#E53935!important;border-left-color:var(--c)!important;box-shadow:0 0 0 1px #E53935}
+.wzneed{display:inline-block;background:#E53935;color:#fff;font-size:11px;font-weight:900;border-radius:4px;padding:1px 7px;margin-left:4px;white-space:nowrap;box-shadow:0 0 0 2px #FFD600}
 .pg-r.wzrow{background:#FFFBE6!important;outline:1.5px solid #E53935;outline-offset:-1px}
 .tgln{display:inline-block;background:#16a34a;color:#fff;font-size:10px;font-weight:800;border-radius:3px;padding:0 4px;margin-right:4px;line-height:15px;vertical-align:1px}
 /* ===== BUILD 205 : 사업 카드 도면삭제 · 도면 일괄 넣기 ===== */
@@ -3912,7 +3914,7 @@ body.swc-drag,body.swc-drag *{cursor:col-resize!important;user-select:none!impor
    BUILD 140: 사업 공정관리 — 측량방법(전체·실시간·탐사)을 공정판 카드 안, 「전체 물량」 제목 앞으로
    BUILD 141: 진행 단계에 「정산진행중」 추가 (정위치DB 와 완료 사이) — 일은 끝났는데 정산상황이 정산완료가 아닌 건
    ======================================================================== */
-const BUILD_NO='215';
+const BUILD_NO='216';
 const LEAD=2;   /* 표 맨 앞 고정 칸 수 : 체크바 + 순번 */
 document.getElementById('buildTag').textContent='BUILD '+BUILD_NO;
 
@@ -9952,8 +9954,8 @@ function pmRender(){
     if(d._id==null)d._id=++idSeq;
     const x=distOf(d),src=pmSrc(d),rq=parseDate(d.req);
     const el=d.elapsed!=null?d.elapsed+'일째':(d.days!=null?'소요 '+d.days+'일':'');
-    h+='<div class="pm-r" draggable="true" data-uid="'+esc(d._uid||'')+'" data-pm-open="'+d._id+'" style="--c:'+wsColor(d._pst)+'"><div class="a">'+wsBadge(d)+'<span class="src" style="--c:'+(SRC_C[src]||'#64748b')+'">'+esc(src)+'</span>'+(d.mKey?'<span class="mt">'+esc(d.mKey)+'</span>':'')+'<span class="el">'+(rq?'요청 '+pmYmd(rq):'')+(el?(rq?' · ':'')+el:'')+'</span></div>'+
-      '<div class="nm">'+esc(d.work||'(공사명 없음)')+'</div><div class="b"><span>'+esc([d.jisa,d.region].filter(Boolean).join(' · '))+'</span><span class="km'+(x?'':' z')+'">'+(x?x.v.toFixed(3)+' km':'— km')+'</span></div></div>';    return h;};
+    h+='<div class="pm-r'+tgWzCls(d)+'" draggable="true" data-uid="'+esc(d._uid||'')+'" data-pm-open="'+d._id+'" style="--c:'+wsColor(d._pst)+'"><div class="a">'+wsBadge(d)+'<span class="src" style="--c:'+(SRC_C[src]||'#64748b')+'">'+esc(src)+'</span>'+(d.mKey?'<span class="mt">'+esc(d.mKey)+'</span>':'')+(tgWzCls(d)?'<span class="wzneed">⚠ 작업계획서 승인 필요</span>':'')+'<span class="el">'+(rq?'요청 '+pmYmd(rq):'')+(el?(rq?' · ':'')+el:'')+'</span></div>'+
+      '<div class="nm">'+tgWz(d)+esc(d.work||'(공사명 없음)')+'</div><div class="b"><span>'+esc([d.jisa,d.region].filter(Boolean).join(' · '))+'</span><span class="km'+(x?'':' z')+'">'+(x?x.v.toFixed(3)+' km':'— km')+'</span></div></div>';    return h;};
   const GRP=PM.q?'':(RTV?PM.rtGrp:(PM.grp==='date'?'':PM.grp));
   if(GRP&&list.length){
     /* BUILD 152 : 지역(지사)별로 묶기 — 머리를 누르면 펼치고 접어요 · BUILD 187 : 실시간 화면은 날짜(요청일)별도 */
@@ -11229,7 +11231,7 @@ setTimeout(()=>{try{tgAddRender(true);}catch(_){}},2500);
    · 탱고에서 작업계획서 승인구간이 있는(「작」) 사업 → 공정관리 목록·카드 제목 앞에도 빨강 「작」
    · 사업 카드 진행 현황 오른쪽 위 : 「⚠ 작업계획서 승인 필요」 (승인 구간 수·관로 길이) */
 var TG_WZ_T=null;
-function tgWzRefresh(){clearTimeout(TG_WZ_T);TG_WZ_T=setTimeout(()=>{['renderLeftList','renderPeriods','renderPerWin','pgRender','plRender','pjR'].forEach(f=>{try{if(typeof window[f]==='function')window[f]();}catch(_){}});
+function tgWzRefresh(){clearTimeout(TG_WZ_T);TG_WZ_T=setTimeout(()=>{['renderLeftList','renderPeriods','renderPerWin','pgRender','plRender','pjR'].forEach(f=>{try{if(typeof window[f]==='function')window[f]();}catch(_){}});try{const pp=document.getElementById('p-process');if(pp&&pp.classList.contains('on')&&!(document.activeElement&&document.activeElement.id==='pmQ'))pmRender();}catch(_){}
   try{const d=DATA.find(x=>String(x._id)===String(CARD_ID));const t=document.getElementById('tcTitle');if(d&&t&&t.offsetParent){t.innerHTML=tgWz(d)+esc(d.work||'(사업명 없음)');wpaRe(d);}}catch(_){}},300);}
 function tgWzData(d){if(!TG_C||!TG_LINK_LABEL)return null;const L=tgLinkOf(d);if(!L)return null;const c=TG_C[L.id];if(!c&&!TG_C['_q'+L.id]){TG_C['_q'+L.id]=1;tgFetch(L).then(tgWzRefresh).catch(()=>{});}return c?c.data:undefined;}
 function tgWz(d){try{return tgWz0(d);}catch(e){return '';}}
