@@ -1537,20 +1537,20 @@ body.rt-nmdrag *{cursor:col-resize !important;}
 tr.r.wzrow>td{background:#FFFBE6!important;border-top:1.5px solid #E53935;border-bottom:1.5px solid #E53935}
 .tc2-dwg.dwdrop{outline:3px dashed #2563EB;outline-offset:-3px;background:#EFF6FF}
 .tc2-dwg.dwdrop .tc2-dv{opacity:.6}
-#wpaAl .blk{position:fixed;background:rgba(30,41,59,.55);z-index:9500}
-#wpaAl .ring{position:fixed;z-index:9501;border:3px solid #F59E0B;border-radius:14px;pointer-events:none;animation:wpaRing 2s ease-in-out infinite}
-@keyframes wpaRing{0%,100%{box-shadow:0 0 0 3px rgba(245,158,11,.35),0 0 18px 2px rgba(245,158,11,.35)}50%{box-shadow:0 0 0 7px rgba(245,158,11,.18),0 0 30px 8px rgba(245,158,11,.45)}}
-#wpaAl .bub{position:fixed;z-index:9502;width:290px;height:290px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px;box-sizing:border-box;background:radial-gradient(circle at 35% 30%,#FFFBEB 0%,#FEF3C7 55%,#FDE68A 100%);color:#7C2D12;border:3px solid #F59E0B;box-shadow:0 12px 36px rgba(15,23,42,.28);animation:wpaPulse 2s ease-in-out infinite;pointer-events:none}
-@keyframes wpaPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
-#wpaAl .bub .ic{font-size:38px;line-height:1;margin-bottom:6px}
-#wpaAl .bub b{font-size:21px;font-weight:900;line-height:1.3;letter-spacing:-.4px;color:#B45309}
-#wpaAl .bub small{display:block;margin-top:8px;font-size:12.5px;font-weight:600;line-height:1.5;color:#78350F}
-#wpaAl .bub .nm{margin-top:6px;font-size:11.5px;font-weight:700;color:#92400E;max-width:220px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#wpaAl .ar{position:fixed;z-index:9502;font-size:40px;color:#F59E0B;pointer-events:none;animation:wpaArr 1.6s ease-in-out infinite}
-@keyframes wpaArr{0%,100%{transform:translateX(0)}50%{transform:translateX(8px)}}
-#wpaAl .top{position:fixed;z-index:9503;left:0;right:0;top:0;height:50px;display:flex;align-items:center;justify-content:center;gap:10px;background:#FFFBEB;border-bottom:3px solid #F59E0B;color:#92400E;font-size:16px;font-weight:800;letter-spacing:-.2px;box-shadow:0 3px 12px rgba(15,23,42,.15)}
-#wpaAl .x{position:fixed;z-index:9504;top:8px;right:16px;border:1.5px solid #D97706;background:#fff;color:#B45309;font-size:14px;font-weight:800;font-family:inherit;border-radius:8px;padding:6px 14px;cursor:pointer}
-#wpaAl .x:hover{background:#F59E0B;color:#fff}
+#wpaAl .blk{position:fixed;background:rgba(40,0,6,.55);z-index:9500}
+#wpaAl .ring{position:fixed;z-index:9501;border:4px solid #ff1744;border-radius:14px;pointer-events:none;animation:wpaRing 1.1s ease-in-out infinite}
+@keyframes wpaRing{0%,100%{box-shadow:0 0 0 4px rgba(255,23,68,.55),0 0 30px 6px rgba(255,23,68,.6)}50%{box-shadow:0 0 0 10px rgba(255,23,68,.25),0 0 60px 18px rgba(255,23,68,.85)}}
+#wpaAl .bub{position:fixed;z-index:9502;width:330px;height:330px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:34px;box-sizing:border-box;background:radial-gradient(circle at 35% 30%,#ff5252 0%,#d50000 55%,#8e0000 100%);color:#fff;border:5px solid #FFD600;box-shadow:0 0 0 8px rgba(255,214,0,.35),0 20px 60px rgba(0,0,0,.6);animation:wpaPulse 1.1s ease-in-out infinite;pointer-events:none}
+@keyframes wpaPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.09)}}
+#wpaAl .bub .ic{font-size:46px;line-height:1;margin-bottom:6px}
+#wpaAl .bub b{font-size:25px;font-weight:900;line-height:1.25;letter-spacing:-.5px;text-shadow:0 2px 6px rgba(0,0,0,.35)}
+#wpaAl .bub small{display:block;margin-top:9px;font-size:12.5px;font-weight:700;line-height:1.45;color:#FFEBEE}
+#wpaAl .bub .nm{margin-top:7px;font-size:11.5px;font-weight:800;color:#FFF59D;max-width:250px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#wpaAl .ar{position:fixed;z-index:9502;font-size:54px;color:#FFD600;text-shadow:0 0 18px rgba(255,214,0,.9);pointer-events:none;animation:wpaArr .9s ease-in-out infinite}
+@keyframes wpaArr{0%,100%{transform:translateX(0)}50%{transform:translateX(14px)}}
+#wpaAl .top{position:fixed;z-index:9503;left:0;right:0;top:0;height:58px;display:flex;align-items:center;justify-content:center;gap:12px;background:linear-gradient(90deg,#7f0000,#d50000,#7f0000);color:#fff;font-size:19px;font-weight:900;letter-spacing:-.3px;box-shadow:0 4px 20px rgba(0,0,0,.5)}
+#wpaAl .x{position:fixed;z-index:9504;top:9px;right:16px;border:2px solid #fff;background:rgba(0,0,0,.25);color:#fff;font-size:15px;font-weight:900;font-family:inherit;border-radius:10px;padding:7px 16px;cursor:pointer}
+#wpaAl .x:hover{background:#fff;color:#d50000}
 .pm-r.wzrow{background:#FFFBE6!important;border-color:#E53935!important;border-left-color:var(--c)!important;box-shadow:0 0 0 1px #E53935}
 .wzneed{display:inline-block;background:#E53935;color:#fff;font-size:11px;font-weight:900;border-radius:4px;padding:1px 7px;margin-left:4px;white-space:nowrap;box-shadow:0 0 0 2px #FFD600}
 .pg-r.wzrow{background:#FFFBE6!important;outline:1.5px solid #E53935;outline-offset:-1px}
@@ -3930,7 +3930,7 @@ body.swc-drag,body.swc-drag *{cursor:col-resize!important;user-select:none!impor
    BUILD 140: 사업 공정관리 — 측량방법(전체·실시간·탐사)을 공정판 카드 안, 「전체 물량」 제목 앞으로
    BUILD 141: 진행 단계에 「정산진행중」 추가 (정위치DB 와 완료 사이) — 일은 끝났는데 정산상황이 정산완료가 아닌 건
    ======================================================================== */
-const BUILD_NO='219';
+const BUILD_NO='220';
 const LEAD=2;   /* 표 맨 앞 고정 칸 수 : 체크바 + 순번 */
 document.getElementById('buildTag').textContent='BUILD '+BUILD_NO;
 
@@ -10018,14 +10018,14 @@ function wpaAlarmPos(){const a=document.getElementById('wpaAl'),t=document.query
   const set=(e,l,tp,w,h)=>{e.style.left=l+'px';e.style.top=tp+'px';e.style.width=Math.max(0,w)+'px';e.style.height=Math.max(0,h)+'px';};
   set(B[0],0,0,W,y0);set(B[1],0,y1,W,H-y1);set(B[2],0,y0,x0,y1-y0);set(B[3],x1,y0,W-x1,y1-y0);
   set(a.querySelector('.ring'),x0,y0,x1-x0,y1-y0);
-  const bub=a.querySelector('.bub'),bw=290,bl=Math.max(12,x0-bw-80),bt=Math.max(70,Math.min(H-bw-12,(y0+y1)/2-bw/2));bub.style.left=bl+'px';bub.style.top=bt+'px';
-  const ar=a.querySelector('.ar');ar.style.left=(bl+bw+14)+'px';ar.style.top=(bt+bw/2-26)+'px';}
+  const bub=a.querySelector('.bub'),bw=330,bl=Math.max(12,x0-bw-80),bt=Math.max(70,Math.min(H-bw-12,(y0+y1)/2-bw/2));bub.style.left=bl+'px';bub.style.top=bt+'px';
+  const ar=a.querySelector('.ar');ar.style.left=(bl+bw+10)+'px';ar.style.top=(bt+bw/2-34)+'px';}
 function wpaAlarm(d,n,reg){wpaAlarmClose();try{openCard(d._id);}catch(e){return;}WPA_TAB='wpa';WPA_TAB_ID=CARD_ID;wpaRe(d);
   const a=document.createElement('div');a.id='wpaAl';
   a.innerHTML='<div class="blk"></div><div class="blk"></div><div class="blk"></div><div class="blk"></div><div class="ring"></div>'
-   +'<div class="top">📋 작업계획서 승인서가 아직 없는 사업이에요 — '+(reg?'승인서를 올린 뒤 등록해 주세요':'승인서를 올린 뒤 후측량 작업자 배치를 등록해 주세요')+'</div>'
+   +'<div class="top">⛔ 작업계획서 승인이 안 된 사업이에요 — '+(reg?'후측량 작업자 배치를 등록할 수 없어요':'승인 후 후측량 작업자 배치를 등록하세요')+'</div>'
    +'<button type="button" class="x" title="닫기 (Esc)">✕ 닫기</button>'
-   +'<div class="bub"><span class="ic">📋</span><b>작업계획서 승인 후<br>후측량을 진행해 주세요</b><small>오른쪽 칸에 승인서를<br>끌어다 놓거나 눌러서 올려 주세요</small><span class="nm">'+esc(d.work||'')+'</span>'+(n>1?'<small>승인 안 된 사업 '+n+'건</small>':'')+'</div><div class="ar">➜</div>';
+   +'<div class="bub"><span class="ic">⛔</span><b>작업계획서 승인 후<br>후측량 진행하세요</b><small>밝은 칸에 작업계획서 승인서를<br>끌어다 놓거나 눌러서 올려 주세요</small><span class="nm">'+esc(d.work||'')+'</span>'+(n>1?'<small>승인 안 된 사업 '+n+'건</small>':'')+'</div><div class="ar">➜</div>';
   document.body.appendChild(a);a.querySelector('.x').onclick=wpaAlarmClose;
   requestAnimationFrame(()=>requestAnimationFrame(wpaAlarmPos));setTimeout(wpaAlarmPos,350);window.addEventListener('resize',wpaAlarmPos);}
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.getElementById('wpaAl')){e.preventDefault();e.stopPropagation();wpaAlarmClose();}},true);
