@@ -636,6 +636,11 @@ body.listwin .lwbar{display:flex;align-items:center;gap:10px;padding:8px 4px 10p
 .pm-lh .pm-gbtn{border:1.5px solid #2563EB;color:#2563EB;font-weight:800;background:#fff;}
 .pm-lh .pm-gbtn:hover{background:#EFF6FF;}
 .pm-lh .pm-gbtn.on{background:#2563EB;color:#fff;}
+.pm-q{display:flex;align-items:center;gap:6px;padding:8px 10px 6px;flex:none}
+.pm-q input{flex:1;min-width:0;border:1.5px solid #cbd5e1;border-radius:8px;padding:6px 10px;font-size:13px;font-family:inherit}
+.pm-q input:focus{outline:none;border-color:#FFB400;box-shadow:0 0 0 3px rgba(255,180,0,.2)}
+.pm-q .n{font-size:12px;font-weight:800;color:#b45309;white-space:nowrap}
+.pm-q button{border:1px solid #cbd5e1;background:#fff;border-radius:6px;padding:3px 8px;cursor:pointer;font-weight:800;color:#64748b}
 .pm-gtool{display:flex;align-items:center;gap:8px;padding:0 2px 6px;font-size:12px;color:#64748b;}
 .pm-gtool button{margin-left:auto;border:1px solid #cbd5e1;background:#fff;border-radius:6px;padding:2px 9px;font-size:11.5px;font-family:inherit;color:#334155;cursor:pointer;}
 .pm-g{border:1.5px solid #CBD5E1;border-left:5px solid var(--c);border-radius:9px;margin-bottom:7px;background:#fff;overflow:hidden;}
@@ -3903,7 +3908,7 @@ body.swc-drag,body.swc-drag *{cursor:col-resize!important;user-select:none!impor
    BUILD 140: 사업 공정관리 — 측량방법(전체·실시간·탐사)을 공정판 카드 안, 「전체 물량」 제목 앞으로
    BUILD 141: 진행 단계에 「정산진행중」 추가 (정위치DB 와 완료 사이) — 일은 끝났는데 정산상황이 정산완료가 아닌 건
    ======================================================================== */
-const BUILD_NO='213';
+const BUILD_NO='214';
 const LEAD=2;   /* 표 맨 앞 고정 칸 수 : 체크바 + 순번 */
 document.getElementById('buildTag').textContent='BUILD '+BUILD_NO;
 
@@ -9903,7 +9908,7 @@ function pmRender(){
       '<input type="date" id="pmDate" value="'+pmYmd(pmDate())+'" title="날짜로 바로 가기"></span>'+
       '<span class="pm-lb">기준</span><select id="pmBasis">'+Object.keys(PM_BASIS).map(k=>'<option value="'+k+'"'+(PM.basis===k?' selected':'')+'>'+PM_BASIS[k]+'</option>').join('')+'</select>';}
   else sub='<span class="pm-hint">목록 전체의 공정을 봐요</span>';
-  let h='<div class="pm"><div class="pm-top"><div class="pm-slot" id="pmSlot">'+[['biz','사업현황','#0F766E'],['rt','실시간 공정관리','#E11D48'],['proj','프로젝트','#7C3AED']].map(v=>'<button type="button" class="pm-mode pm-vw'+(PM_VIEW()===v[0]?' on':'')+'" data-pm-view="'+v[0]+'" style="--c:'+v[2]+'">'+v[1]+'</button>').join('')+'</div><div class="pm-modes">'+PM_MODES.map(m=>'<button type="button" class="pm-mode'+(PM.mode===m.k?' on':'')+'" data-pm-mode="'+m.k+'" style="--c:'+m.c+'">'+m.t+'</button>').join('')+'</div><div class="pm-sub">'+sub+'</div><button type="button" class="winbtn pm-win" data-pm-win="1" title="별도 창 — 다른 모니터로 옮길 수 있어요">사업진행현황 ↗</button></div>';
+  let h='<div class="pm"><div class="pm-top"><div class="pm-slot" id="pmSlot">'+[['biz','사업현황','#0F766E'],['rt','실시간 작업자 배치','#E11D48'],['proj','후측량 작업자 배치','#7C3AED']].map(v=>'<button type="button" class="pm-mode pm-vw'+(PM_VIEW()===v[0]?' on':'')+'" data-pm-view="'+v[0]+'" style="--c:'+v[2]+'">'+v[1]+'</button>').join('')+'</div><div class="pm-modes">'+PM_MODES.map(m=>'<button type="button" class="pm-mode'+(PM.mode===m.k?' on':'')+'" data-pm-mode="'+m.k+'" style="--c:'+m.c+'">'+m.t+'</button>').join('')+'</div><div class="pm-sub">'+sub+'</div><button type="button" class="winbtn pm-win" data-pm-win="1" title="별도 창 — 다른 모니터로 옮길 수 있어요">사업진행현황 ↗</button></div>';
   /* ── BUILD 140 : 측량방법을 공정판 카드 안, 제목 앞으로 ── */
   const methH='<span class="pm-meth"><span class="pm-lb">측량방법</span><span class="pm-seg big">'+[['','전체'],['실시간','실시간'],['탐사','탐사']].map(x=>'<button type="button" class="'+(PM.meth===x[0]?'on':'')+'" data-pm-meth="'+x[0]+'">'+x[1]+' <i>'+mc[x[0]]+'</i></button>').join('')+'</span></span>';
   /* BUILD 166 : 왼쪽 단계 카드 칸 접기 / 펴기 (그 PC 브라우저에 기억) */
@@ -9931,11 +9936,13 @@ function pmRender(){
   const RTV=PM_VIEW()==='rt';if(RTV)list=list.filter(d=>PM.rtCat?rtCatOf(d)===PM.rtCat:!!rtCatOf(d));
   if(PM.row)list=list.filter(d=>d._prow===PM.row);
   if(PM.stage)list=list.filter(d=>d._pst===PM.stage);
+  if(PM.q){const qs=tgNz(PM.q);list=list.filter(d=>tgNz([d.work,d.eng,d.seq,d.region,d.jisa,d.baal,d._src,workerOf(d).n].join(' ')).indexOf(qs)>=0);}   /* BUILD 214 : 사업 찾기 */
   const ord={};WSTAGES.forEach((s,i)=>ord[s.k]=i);
   list=list.slice().sort((a,b)=>(ord[a._pst]-ord[b._pst])||((b.elapsed==null?-1:b.elapsed)-(a.elapsed==null?-1:a.elapsed)));
   const lkm=list.reduce((s,d)=>{const x=distOf(d);return s+(x?x.v:0);},0);
   const ltitle=[RTV&&PM.rtCat?(RT_CAT.find(c=>c.k===PM.rtCat)||{}).t:'',PM.row,PM.stage].filter(Boolean).join(' · ')||(RTV?'실시간 전체':'전체');
   h+='<div class="card pm-list"><div class="pm-lh"><b>'+esc(ltitle)+'</b><span class="n">'+list.length.toLocaleString()+'건</span><span class="k">'+pmKm(lkm)+' km</span>'+((PM.row||PM.stage||(RTV&&PM.rtCat))?'<button type="button" data-pm-clear="1">전체 보기</button>':'')+(RTV?'':'<button type="button" class="pm-gbtn rg'+(PM.grp==='region'?' on':'')+'" data-pm-grp="region" title="리스트를 행정구역(시·군)별로 묶어요 — 가까운 현장끼리 · 다시 누르면 풀려요">지역별</button>'+'<button type="button" class="pm-gbtn'+(PM.grp==='jisa'?' on':'')+'" data-pm-grp="jisa" title="리스트를 발주사(지사)별로 묶어요 · 다시 누르면 풀려요">발주사별</button>')+'<button type="button" class="winbtn pm-lwin" data-pm-lwin="1" title="지금 고른 사업들을 표로 — 별도 창 (다른 모니터로 옮길 수 있어요)">리스트 보기 ↗</button>'+'</div>'+(RTV?rtDonutHTML(rows)+'<div class="rt-gbar">'+RT_GRP.map(g=>'<button type="button" class="'+g.k+(PM.rtGrp===g.k?' on':'')+'" data-rt-grp="'+g.k+'" title="'+g.t+' · 다시 누르면 풀려요">'+g.n+'</button>').join('')+'</div>':'')+'<div class="pm-ls" id="pmLs">';
+  h+='<div class="pm-q"><input id="pmQ" type="text" autocomplete="off" placeholder="🔍 사업 찾기 — 공사명 · Eng번호 · 관리번호 · 지역 · 작업자" value="'+esc(PM.q||'')+'">'+(PM.q?'<span class="n">'+list.length.toLocaleString()+'건</span><button type="button" data-pm-qx="1" title="찾기 지우기">✕</button>':'')+'</div>';
   if(!list.length)h+='<div class="pm-empty">해당하는 사업이 없어요</div>';
   const pmCardH=d=>{let h='';
     if(d._id==null)d._id=++idSeq;
@@ -9943,7 +9950,7 @@ function pmRender(){
     const el=d.elapsed!=null?d.elapsed+'일째':(d.days!=null?'소요 '+d.days+'일':'');
     h+='<div class="pm-r" draggable="true" data-uid="'+esc(d._uid||'')+'" data-pm-open="'+d._id+'" style="--c:'+wsColor(d._pst)+'"><div class="a">'+wsBadge(d)+'<span class="src" style="--c:'+(SRC_C[src]||'#64748b')+'">'+esc(src)+'</span>'+(d.mKey?'<span class="mt">'+esc(d.mKey)+'</span>':'')+'<span class="el">'+(rq?'요청 '+pmYmd(rq):'')+(el?(rq?' · ':'')+el:'')+'</span></div>'+
       '<div class="nm">'+esc(d.work||'(공사명 없음)')+'</div><div class="b"><span>'+esc([d.jisa,d.region].filter(Boolean).join(' · '))+'</span><span class="km'+(x?'':' z')+'">'+(x?x.v.toFixed(3)+' km':'— km')+'</span></div></div>';    return h;};
-  const GRP=RTV?PM.rtGrp:(PM.grp==='date'?'':PM.grp);
+  const GRP=PM.q?'':(RTV?PM.rtGrp:(PM.grp==='date'?'':PM.grp));
   if(GRP&&list.length){
     /* BUILD 152 : 지역(지사)별로 묶기 — 머리를 누르면 펼치고 접어요 · BUILD 187 : 실시간 화면은 날짜(요청일)별도 */
     const RG=GRP==='region',DT=GRP==='date',NONE=DT?'(요청일 없음)':RG?'(행정구역 없음)':'(지사 없음)',rk=RG?pmRegionKeyer(list):null;
@@ -9970,6 +9977,11 @@ function pmRender(){
   pmFit();
 }
 
+/* BUILD 214 : 오른쪽 리스트 「사업 찾기」 — 글자를 넣으면 묶음 없이 맞는 사업만 */
+(function(){let T=null;const go=(v)=>{PM.q=v;try{pmRender();}catch(_){}const i=document.getElementById('pmQ');if(i){i.focus();try{i.setSelectionRange(i.value.length,i.value.length);}catch(_){}}};
+  document.addEventListener('input',e=>{if(e.target&&e.target.id==='pmQ'){const v=e.target.value.trim();clearTimeout(T);T=setTimeout(()=>go(v),250);}});
+  document.addEventListener('keydown',e=>{if(e.target&&e.target.id==='pmQ'&&e.key==='Escape'){e.preventDefault();go('');}});
+  document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[data-pm-qx]')){go('');}});})();
 /* ===== BUILD 150 : 가운데 세부공정 자리 — 칸 나누기(뼈대) =====
    위 : [작업자 | 프로젝트] + 단계 머리(실시간측량 · 결선 · 후측량 · 탱고 · 정위치 · 정산진행중 · 정산완료) + 사업 목록별 현황
    아래 : 왼쪽 칸 + 세부공정 칸 — 내용은 다음 빌드부터 하나씩 */
