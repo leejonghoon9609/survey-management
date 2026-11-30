@@ -1521,7 +1521,11 @@ body.rt-nmdrag *{cursor:col-resize !important;}
 .tc2-note.has-wpa .wpa-tabs{min-width:0}
 .tc2-note.has-wpa .wpa-tabs b{padding:3px 9px}
 .wpa-pane{display:none}
-.tc2-note.wtab-wpa .wpa-pane{display:flex;flex:1;min-height:0}
+.tc2-note.wtab-wpa .wpa-pane{display:flex;flex:1;min-height:0;min-width:0;width:100%;overflow:hidden}
+.tc2-note{min-width:0}
+.wpa-file,.wpa-dz{min-width:0;width:100%;box-sizing:border-box}
+.wpa-file .inf{min-width:0;max-width:100%}
+.wpa-file .bt button{min-width:0;white-space:nowrap}
 .tc2-note.wtab-wpa>textarea,.tc2-note.wtab-wpa>.pho-strip,.tc2-note.wtab-wpa>.tc2-sv,.tc2-note.wtab-wpa .pho-add,.tc2-note.wtab-wpa .pho-n{display:none!important}
 .wpa-dz{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:2px dashed #2563EB;border-radius:8px;background:#EFF6FF;color:#1e3a8a;cursor:pointer;text-align:center;padding:10px;min-height:120px}
 .wpa-dz b{font-size:14px;font-weight:900}.wpa-dz small{font-size:11.5px;color:#475569}.wpa-dz .ic{font-size:26px;line-height:1}
@@ -3930,7 +3934,7 @@ body.swc-drag,body.swc-drag *{cursor:col-resize!important;user-select:none!impor
    BUILD 140: 사업 공정관리 — 측량방법(전체·실시간·탐사)을 공정판 카드 안, 「전체 물량」 제목 앞으로
    BUILD 141: 진행 단계에 「정산진행중」 추가 (정위치DB 와 완료 사이) — 일은 끝났는데 정산상황이 정산완료가 아닌 건
    ======================================================================== */
-const BUILD_NO='220';
+const BUILD_NO='221';
 const LEAD=2;   /* 표 맨 앞 고정 칸 수 : 체크바 + 순번 */
 document.getElementById('buildTag').textContent='BUILD '+BUILD_NO;
 
