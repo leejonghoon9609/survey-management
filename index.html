@@ -1634,35 +1634,31 @@ tr.r.wzrow>td{background:#FFFBE6!important;border-top:1.5px solid #E53935;border
 #p-wp aside .it b{font-size:13px;word-break:break-all}
 #p-wp aside .it .bt{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
 #p-wp aside .info{font-size:12px;line-height:1.75;color:#475569}
-/* 관리 창 */
-#wpPop{position:fixed;inset:0;background:rgba(15,23,42,.45);z-index:9100;display:flex;align-items:center;justify-content:center;padding:16px}
-#wpPop.hide{display:none}
-#wpPop .pp{width:min(1080px,96vw);max-height:94vh;overflow:auto;background:#fff;border-radius:16px;box-shadow:0 20px 60px rgba(0,0,0,.3)}
-#wpPop .ph{padding:14px 20px;border-bottom:3px solid #FFB400;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-#wpPop .ph b.t{font-size:16.5px;color:#0f172a}#wpPop .ph .mt{font-size:12px;color:#64748b}
-#wpPop .ph .x{margin-left:auto;border:0;background:none;font-size:22px;color:#64748b;cursor:pointer;line-height:1}
-#wpPop .flow{display:flex;align-items:flex-start;padding:14px 20px;border-bottom:1px solid #eef0f2}
-#wpPop .flow .st{flex:1;text-align:center}
-#wpPop .flow .c{width:30px;height:30px;border-radius:50%;margin:0 auto 5px;display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff;background:#d1d5db}
-#wpPop .flow .t{font-size:12.5px;font-weight:700;color:#334155}#wpPop .flow .d{font-size:11px;color:#64748b;min-height:14px}
-#wpPop .flow .ln{height:3px;flex:.6;background:#e5e7eb;margin-top:14px}#wpPop .flow .ln.on{background:#c2410c}
-#wpPop .bd{display:grid;grid-template-columns:1fr 1fr 290px;gap:18px;padding:16px 20px}
-@media (max-width:900px){#wpPop .bd{grid-template-columns:1fr}}
-#wpPop .g h4{margin:0 0 10px;font-size:13.5px;border-left:4px solid #EA002C;padding-left:8px;color:#0f172a}
-#wpPop .f{margin-bottom:10px}#wpPop .f label{display:block;font-size:11.5px;color:#475569;font-weight:700;margin-bottom:3px}
-#wpPop .f input,#wpPop .f textarea{width:100%;box-sizing:border-box;border:1px solid #cbd5e1;border-radius:8px;padding:7px 10px;font-size:13px;font-family:inherit;background:#fff}
-#wpPop .f input:disabled{background:#f8fafc;color:#94a3b8}
-#wpPop .f .v{border:1px solid #e2e8f0;background:#f8fafc;border-radius:8px;padding:7px 10px;font-size:12.5px;color:#334155;line-height:1.5}
-#wpPop .f .req{color:#EA002C}
-#wpPop .dz{border:2px dashed #93c5fd;background:#eff6ff;border-radius:10px;padding:14px;text-align:center;color:#1d4ed8;font-weight:700;font-size:12.5px;cursor:pointer;line-height:1.6}
-#wpPop .dz.over{background:#dbeafe}
-#wpPop .dz small{display:block;font-weight:400;font-size:11px}
-#wpPop .af{border:1px solid #bbf7d0;background:#f0fdf4;border-radius:10px;padding:10px;font-size:12.5px;color:#166534;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
-#wpPop .af span{flex:1 1 100%;word-break:break-all}
-#wpPop .log div{font-size:12px;padding:6px 0;border-bottom:1px dashed #e5e7eb;color:#334155}#wpPop .log span{color:#64748b}#wpPop .log i{display:block;font-style:normal;color:#64748b;font-size:11.5px}
-#wpPop .ft{padding:12px 20px;border-top:1px solid #eef0f2;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-#wpPop .ft .sp{flex:1}#wpPop .ft .nt{font-size:11.5px;color:#64748b}
-#wpPop .msg{margin:0 20px;padding:8px 12px;border-radius:8px;background:#fff1f2;color:#be123c;font-size:12.5px;font-weight:700}
+/* 가운데 편집 칸 (BUILD 223 · 예전 관리 창) */
+#wpEd .ph{padding:14px 20px;border-bottom:3px solid #FFB400;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#wpEd .ph b.t{font-size:16.5px;color:#0f172a}#wpEd .ph .mt{font-size:12px;color:#64748b}
+#wpEd .flow{display:flex;align-items:flex-start;padding:14px 20px;border-bottom:1px solid #eef0f2}
+#wpEd .flow .st{flex:1;text-align:center}
+#wpEd .flow .c{width:30px;height:30px;border-radius:50%;margin:0 auto 5px;display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff;background:#d1d5db}
+#wpEd .flow .t{font-size:12.5px;font-weight:700;color:#334155}#wpEd .flow .d{font-size:11px;color:#64748b;min-height:14px}
+#wpEd .flow .ln{height:3px;flex:.6;background:#e5e7eb;margin-top:14px}#wpEd .flow .ln.on{background:#c2410c}
+#wpEd .bd{display:grid;grid-template-columns:1fr 1fr 290px;gap:18px;padding:16px 20px}
+@media (max-width:900px){#wpEd .bd{grid-template-columns:1fr}}
+#wpEd .g h4{margin:0 0 10px;font-size:13.5px;border-left:4px solid #EA002C;padding-left:8px;color:#0f172a}
+#wpEd .f{margin-bottom:10px}#wpEd .f label{display:block;font-size:11.5px;color:#475569;font-weight:700;margin-bottom:3px}
+#wpEd .f input,#wpEd .f textarea{width:100%;box-sizing:border-box;border:1px solid #cbd5e1;border-radius:8px;padding:7px 10px;font-size:13px;font-family:inherit;background:#fff}
+#wpEd .f input:disabled{background:#f8fafc;color:#94a3b8}
+#wpEd .f .v{border:1px solid #e2e8f0;background:#f8fafc;border-radius:8px;padding:7px 10px;font-size:12.5px;color:#334155;line-height:1.5}
+#wpEd .f .req{color:#EA002C}
+#wpEd .dz{border:2px dashed #93c5fd;background:#eff6ff;border-radius:10px;padding:14px;text-align:center;color:#1d4ed8;font-weight:700;font-size:12.5px;cursor:pointer;line-height:1.6}
+#wpEd .dz.over{background:#dbeafe}
+#wpEd .dz small{display:block;font-weight:400;font-size:11px}
+#wpEd .af{border:1px solid #bbf7d0;background:#f0fdf4;border-radius:10px;padding:10px;font-size:12.5px;color:#166534;display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+#wpEd .af span{flex:1 1 100%;word-break:break-all}
+#wpEd .log div{font-size:12px;padding:6px 0;border-bottom:1px dashed #e5e7eb;color:#334155}#wpEd .log span{color:#64748b}#wpEd .log i{display:block;font-style:normal;color:#64748b;font-size:11.5px}
+#wpEd .ft{padding:12px 20px;border-top:1px solid #eef0f2;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+#wpEd .ft .sp{flex:1}#wpEd .ft .nt{font-size:11.5px;color:#64748b}
+#wpEd .msg{margin:0 20px;padding:8px 12px;border-radius:8px;background:#fff1f2;color:#be123c;font-size:12.5px;font-weight:700}
 /* 사업 고르기 */
 .wp-pk input{width:100%;box-sizing:border-box;border:1px solid #cbd5e1;border-radius:8px;padding:8px 10px;font-size:13px;font-family:inherit;margin-bottom:8px}
 .wp-pk .ls{max-height:52vh;overflow:auto;border:1px solid #e2e8f0;border-radius:10px}
@@ -1672,6 +1668,46 @@ tr.r.wzrow>td{background:#FFFBE6!important;border-top:1.5px solid #E53935;border
 .wp-pk .tg{font-size:10.5px;font-weight:800;border-radius:4px;padding:1px 5px;background:#f1f5f9;color:#475569;white-space:nowrap}
 /* 사업 카드 상태 배지 */
 .tcwpz.wpst{cursor:pointer}
+/* ===== BUILD 223 : 왼쪽 목록 + 가운데 편집 칸 ===== */
+#p-wp .wp-lay{display:grid;grid-template-columns:360px minmax(0,1fr);gap:16px;height:calc(100vh - 150px);min-height:560px}
+@media (max-width:900px){#p-wp .wp-lay{grid-template-columns:1fr;height:auto}}
+#p-wp .wp-l{background:#fff;border:1px solid #e2e8f0;border-radius:12px;display:flex;flex-direction:column;min-height:0;overflow:hidden}
+#p-wp .wp-lh{display:flex;align-items:center;gap:6px;padding:12px 12px 8px}
+#p-wp .wp-lh b{font-size:15px;color:#0f172a}#p-wp .wp-lh .n{font-size:12px;color:#64748b}#p-wp .wp-lh .sp{flex:1}
+#p-wp .wp-btn.sm{padding:5px 9px;font-size:12px}
+#p-wp .wp-btn .wpn{margin-left:3px;vertical-align:0}
+#p-wp .wp-l .wp-q{margin:0 12px 8px;width:auto}
+#p-wp .wp-chips{display:flex;flex-wrap:wrap;gap:4px;padding:0 12px 10px;border-bottom:1px solid #eef0f2}
+#p-wp .wp-chips .wp-f{padding:3px 8px;font-size:11.5px;border-radius:999px}
+#p-wp .wp-chips .wp-f.rk{border-color:#fecdd3;color:#be123c}#p-wp .wp-chips .wp-f.rk.on{background:#EA002C;color:#fff;border-color:#EA002C}
+#p-wp .wp-ls{flex:1;overflow:auto;padding:8px}
+#p-wp .wp-le{text-align:center;color:#64748b;padding:40px 10px;line-height:1.8;font-size:13px}#p-wp .wp-le small{color:#94a3b8}
+#p-wp .wp-li{display:flex;flex-direction:column;gap:3px;width:100%;text-align:left;font-family:inherit;background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:9px 10px;margin-bottom:6px;cursor:pointer}
+#p-wp .wp-li:hover{border-color:#fda4af}
+#p-wp .wp-li.risk{background:#FFFBE6;box-shadow:inset 4px 0 0 #EA002C}
+#p-wp .wp-li.sel{border-color:#EA002C;box-shadow:0 0 0 2px #EA002C inset}
+#p-wp .wp-li.sel.risk{box-shadow:0 0 0 2px #EA002C inset,inset 6px 0 0 #EA002C}
+#p-wp .wp-li .r1{display:flex;align-items:center;gap:6px}#p-wp .wp-li .dd{margin-left:auto;font-size:11.5px;color:#64748b;font-weight:700}#p-wp .wp-li .dd.red{color:#EA002C}
+#p-wp .wp-li .r2{font-size:12.5px;font-weight:700;color:#0f172a;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#p-wp .wp-li .r2 .tgwb,#p-wp .wp-li .r2 .wp-src{vertical-align:1px}
+#p-wp .wp-li .r3{font-size:11px;color:#64748b}
+#p-wp .wp-li .r4{font-size:11.5px;color:#be123c;font-weight:700}
+#p-wp .wp-r{background:#fff;border:1px solid #e2e8f0;border-radius:12px;overflow:auto;min-height:0}
+#wpEd .ph{position:sticky;top:0;background:#fff;z-index:2}
+#wpEd .wp-ee{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;height:100%;min-height:400px;color:#64748b;text-align:center}
+#wpEd .wp-ee b{font-size:16px;color:#0f172a}#wpEd .wp-ee .bt{display:flex;gap:8px;margin-top:6px}
+#wpEd .wp-sh{padding:4px 20px 20px}
+#wpEd .wp-shh{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;border-top:1px solid #eef0f2;padding-top:14px;margin-bottom:10px}
+#wpEd .wp-shh b{font-size:14px;color:#0f172a;border-left:4px solid #EA002C;padding-left:8px}#wpEd .wp-shh span{font-size:12px;color:#64748b}
+#wpEd .wp-shh .nx{margin-left:auto;color:#c2410c;font-weight:700}
+#wpEd .wp-shg{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
+#wpEd .wp-sc{display:flex;align-items:center;gap:8px;border:1px dashed #cbd5e1;border-radius:10px;padding:9px 10px;font-size:12.5px;color:#334155;background:#f8fafc}
+#wpEd .wp-sc .no{width:20px;height:20px;border-radius:50%;background:#e2e8f0;color:#475569;font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center;flex:none}
+#wpEd .wp-sc b{flex:1;font-weight:600}
+#wpEd .wp-sc .tg{font-size:10.5px;font-weight:800;color:var(--c);border:1px solid var(--c);border-radius:4px;padding:0 5px;white-space:nowrap;background:#fff}
+.wp-tgi{border:1px dashed #fda4af;background:#fff8f9;border-radius:10px;padding:10px;margin-bottom:8px}
+.wp-tgi b{font-size:13px;word-break:break-all}.wp-tgi .mt{font-size:11.5px;color:#64748b;margin-top:3px}.wp-tgi .bt{margin-top:8px}
+#wpTgBox>.mt{font-size:12.5px;color:#64748b;padding:10px 0}
 /* ===== BUILD 149 : 측량예정일 → 진행 단계 고르기 ===== */
 .tc2-grid .kv.jinpick{cursor:pointer;}
 .tc2-grid .kv.jinpick .v{color:#1d4ed8;text-decoration:underline dotted #93c5fd;text-underline-offset:3px;}
@@ -4019,7 +4055,7 @@ body.swc-drag,body.swc-drag *{cursor:col-resize!important;user-select:none!impor
    BUILD 140: 사업 공정관리 — 측량방법(전체·실시간·탐사)을 공정판 카드 안, 「전체 물량」 제목 앞으로
    BUILD 141: 진행 단계에 「정산진행중」 추가 (정위치DB 와 완료 사이) — 일은 끝났는데 정산상황이 정산완료가 아닌 건
    ======================================================================== */
-const BUILD_NO='222';
+const BUILD_NO='223';
 const LEAD=2;   /* 표 맨 앞 고정 칸 수 : 체크바 + 순번 */
 document.getElementById('buildTag').textContent='BUILD '+BUILD_NO;
 
@@ -11413,7 +11449,7 @@ async function wpaPut(d,file){if(!d||!file)return;if(file.size>20*1024*1024){toa
   try{const k='wpa:'+cUid(),buf=await file.arrayBuffer();const v={name:file.name,at:Date.now(),size:buf.byteLength,buf:buf,by:cMe()};await tplPut(k,v);
     if(!(await cFilePut(k,file.name,buf.byteLength,buf)))toast('공용 저장소에 못 올렸어요 — 이 PC에만 있어요. 연결을 확인해 주세요',true);
     d.row[cLabelIdx(WPA_LABEL)]=JSON.stringify({key:k,name:file.name,size:buf.byteLength,type:file.type||'',at:Date.now(),by:cMe()});markDirty();
-    {const _W=wpOf(d);if(_W&&_W.st!=='ok'){toast(_W.st==='sub'?'승인서를 올렸어요 — 승인번호를 넣고 「승인 처리」를 눌러 주세요':'승인서를 올렸어요 — 작업계획서 상태가 「'+WP_ST[_W.st].n+'」예요 · 제출한 뒤 승인 처리해 주세요');wpaAlarmClose();if(!WP_CUR)setTimeout(()=>wpManage(d._uid,'okNo'),300);}else{toast('작업계획서 승인서를 등록했어요 — 승인완료'+(document.getElementById('wpaAl')?' · 후측량 작업자 배치 「등록」을 다시 눌러 주세요':''));wpaAlarmClose();}}}
+    {const _W=wpOf(d);if(_W&&_W.st!=='ok'){toast(_W.st==='sub'?'승인서를 올렸어요 — 승인번호를 넣고 「승인 처리」를 눌러 주세요':'승인서를 올렸어요 — 작업계획서 상태가 「'+WP_ST[_W.st].n+'」예요 · 제출한 뒤 승인 처리해 주세요');wpaAlarmClose();if(_W.st==='sub'&&!(WP_SEL===d._uid&&document.getElementById('p-wp').classList.contains('on')))setTimeout(()=>wpManage(d._uid,'okNo'),300);}else{toast('작업계획서 승인서를 등록했어요 — 승인완료'+(document.getElementById('wpaAl')?' · 후측량 작업자 배치 「등록」을 다시 눌러 주세요':''));wpaAlarmClose();}}}
   catch(e){console.error(e);toast('승인서를 올리지 못했어요 · '+(e.message||e),true);}
   tgWzRefresh();wpaRe(d);}
 async function wpaView(d){const A=wpaOf(d);if(!A)return;let f=null;try{f=await cTplGet(A.key);}catch(e){}if(!f||!f.buf){toast('승인서 파일을 못 불러왔어요 — 공용 저장소 연결을 확인해 주세요',true);return;}
@@ -11715,7 +11751,8 @@ function bdRenderRun(){
 }
 document.getElementById('btnBulkDw').addEventListener('click',openBulkDw);
 
-/* ======================= BUILD 222 : 작업계획서 탭 =======================
+/* ======================= BUILD 222 · 223 : 작업계획서 탭 =======================
+   · 223 : 위 제목·상태 카드 · 오른쪽 칸을 빼고 「왼쪽 목록 + 가운데 편집 칸」으로 · 관리 창을 가운데 칸으로 옮김 · 탱고 대상은 가운데 창
    · 사업 1건 = 작업계획서 1건 · 숨김 칸 「작업계획서」 = {st,due,subAt,okNo,okAt,rejAt,rejWhy,memo,src,from,log[],at,by}
      st : draft 초안생성 · edit 편집중 · sub 제출(승인대기) · ok 승인 · rej 반려   (칸이 비면 「대상아님」)
    · 승인 = st 'ok' (작업계획서가 없는 예전 「작」 사업은 지금처럼 승인서 파일이 있으면 승인)
@@ -11725,6 +11762,7 @@ document.getElementById('btnBulkDw').addEventListener('click',openBulkDw);
 var WP_LABEL='작업계획서';
 var WP_ST={draft:{n:'초안생성',c:'#6d28d9',bg:'#ede9fe'},edit:{n:'편집중',c:'#1d4ed8',bg:'#dbeafe'},sub:{n:'승인대기',c:'#c2410c',bg:'#ffedd5'},ok:{n:'승인',c:'#15803d',bg:'#dcfce7'},rej:{n:'반려',c:'#fff',bg:'#EA002C'}};
 var WP_ORDER={rej:0,draft:1,edit:2,sub:3,ok:4};
+var WP_SHEETS=[['갑지','자동','#15803d'],['작업개요','자동 + 표준','#15803d'],['신호수 · 작업지휘자 · 시설물 수량','표준','#15803d'],['작업방법 · 절차','표준','#15803d'],['위험요인 (재해형태별)','확인','#c2410c'],['전체 계획도','탱고','#1d4ed8'],['작업계획도 1-1 … n','탱고','#1d4ed8'],['로드뷰 세부계획도 ①…','캡처','#EA002C'],['기계장비 제원 (SUV)','자동','#15803d'],['교육이수증','자동 첨부','#15803d'],['장비 서류','자동 첨부','#15803d']];
 var WPF='all',WPQ='',WP_SIG='',WP_TG=null,WP_TG_AT=0,WP_TG_BUSY=false,WP_PUB_T=null,WP_PUB_LAST='',WP_CUR=null,WP_MSG='';
 function wpOf(d){if(typeof DISP==='undefined'||!d||!d.row)return null;const c=DISP.find(x=>x.label===WP_LABEL);if(!c)return null;const v=d.row[c.idx];if(!v)return null;try{const o=typeof v==='string'?JSON.parse(v):v;return o&&o.st&&WP_ST[o.st]?o:null;}catch(e){return null;}}
 function wpOk(d){const W=wpOf(d);return W?W.st==='ok':!!wpaOf(d);}
@@ -11739,42 +11777,35 @@ function wpPill(st){const S=WP_ST[st]||{n:st,c:'#475569',bg:'#f1f5f9'};return '<
 function wpSave(d,o,logSt,memo,quiet){if(o){o.at=Date.now();o.by=cMe();if(logSt){o.log=Array.isArray(o.log)?o.log:[];o.log.unshift({s:logSt,at:Date.now(),by:cMe(),m:memo||''});if(o.log.length>60)o.log.length=60;}}
   const n0=DISP.length;d.row[cLabelIdx(WP_LABEL)]=o?JSON.stringify(o):'';if(DISP.length!==n0){try{repairCols();buildHead();buildColPanel();}catch(_){}}
   markDirty();wpAfter(quiet);}
-function wpAfter(quiet){WP_SIG=wpSig();try{tgWzRefresh();}catch(_){}wpNav();wpPubSoon();const p=document.getElementById('p-wp');if(p&&p.classList.contains('on'))wpRender();
-  if(WP_CUR&&document.getElementById('wpPop')&&!document.getElementById('wpPop').classList.contains('hide')){if(quiet){clearTimeout(window._wpDrT);window._wpDrT=setTimeout(()=>{const a=document.activeElement;if(a&&a.closest&&a.closest('#wpPop')&&a.tagName!=='BUTTON')return;wpManageDraw();},450);}else wpManageDraw();}}   /* quiet : 칸 고칠 때는 창을 바로 다시 그리지 않음(누르던 버튼이 사라지지 않게) */
+function wpAfter(quiet){WP_SIG=wpSig();try{tgWzRefresh();}catch(_){}wpNav();wpPubSoon();const p=document.getElementById('p-wp');if(!(p&&p.classList.contains('on')))return;wpListDraw();
+  if(quiet){clearTimeout(window._wpDrT);window._wpDrT=setTimeout(()=>{const a=document.activeElement;if(a&&a.closest&&a.closest('#wpEd')&&a.tagName!=='BUTTON')return;wpEdDraw();},450);}else wpEdDraw();}   /* quiet : 칸 고칠 때는 편집 칸을 바로 다시 그리지 않음(누르던 버튼이 사라지지 않게) */
 function wpNew(d,src,memo,extra){const W=Object.assign({st:'draft',src:src||'manual',due:'',memo:'',log:[]},extra||{});wpSave(d,W,'draft',memo||(src==='tango'?'탱고 승인구간에서 초안':'직접 등록'));return W;}
 function wpSig(){const c=(typeof DISP!=='undefined')&&DISP.find(x=>x.label===WP_LABEL),a=(typeof DISP!=='undefined')&&DISP.find(x=>x.label===WPA_LABEL);if(!c&&!a)return '';let s='';DATA.forEach(d=>{const v=c?d.row[c.idx]:'',w=a?d.row[a.idx]:'';if(v||w)s+=d._uid+'|'+(v||'')+'|'+(w?1:0)+'\n';});return s;}
 function wpNav(){const b=document.getElementById('wpNavN');if(!b)return;let n=0;wpRows().forEach(d=>{if(wpRisk(wpOf(d)))n++;});b.textContent=n;b.classList.toggle('hide',!n);b.title=n?'반려 · 일정 위험 '+n+'건':'';}
-/* ---------- 목록 ---------- */
+/* ---------- 화면 (BUILD 223) : 왼쪽 목록 + 가운데 작업계획서 편집 ---------- */
+var WP_SEL=(function(){try{return localStorage.getItem('gongjeong_wpsel_v1')||null;}catch(e){return null;}})();
+function wpSelSet(u){WP_SEL=u||null;try{if(u)localStorage.setItem('gongjeong_wpsel_v1',u);else localStorage.removeItem('gongjeong_wpsel_v1');}catch(e){}}
 function wpZoneTxt(d){let T=null;try{T=tgWzData(d);}catch(e){}if(T===null)return '<span class="mut">탱고 연동 안 됨</span>';if(T===undefined)return '<span class="mut">탱고 읽는 중…</span>';if(!T.zones)return '<span class="mut">승인구간 없음</span>';return T.zones+'구간 · 관로 '+T.zLen.toFixed(1)+'m';}
+function wpList(){const q=tgNz(WPQ);const L=wpRows().filter(d=>{const W=wpOf(d);if(WPF==='risk'?!wpRisk(W):(WPF!=='all'&&W.st!==WPF))return false;if(!q)return true;const Lk=tgLinkOf(d);return tgNz([d.work,wpNo(d),d.eng,Lk&&Lk.name,W.okNo].join(' ')).indexOf(q)>=0;});
+  L.sort((a,b)=>{const A=wpOf(a),B=wpOf(b),ra=wpRisk(A)?0:1,rb=wpRisk(B)?0:1;if(ra!==rb)return ra-rb;if(WP_ORDER[A.st]!==WP_ORDER[B.st])return WP_ORDER[A.st]-WP_ORDER[B.st];return String(A.due||'9999').localeCompare(String(B.due||'9999'));});return L;}
 function wpRender(){const R=document.getElementById('wpRoot');if(!R)return;
-  const rows=wpRows(),C={all:rows.length,draft:0,edit:0,sub:0,ok:0,rej:0,risk:0};let maxD=null;
-  rows.forEach(d=>{const W=wpOf(d);C[W.st]++;if(wpRisk(W))C.risk++;if(W.st==='sub'&&W.subAt){const n=-wpDays(W.subAt);if(n!=null&&(maxD==null||n>maxD))maxD=n;}});
-  const q=tgNz(WPQ);let L=rows.filter(d=>{const W=wpOf(d);if(WPF==='risk'?!wpRisk(W):(WPF!=='all'&&W.st!==WPF))return false;if(!q)return true;const Lk=tgLinkOf(d);return tgNz([d.work,wpNo(d),d.eng,Lk&&Lk.name,W.okNo].join(' ')).indexOf(q)>=0;});
-  L.sort((a,b)=>{const A=wpOf(a),B=wpOf(b),ra=wpRisk(A)?0:1,rb=wpRisk(B)?0:1;if(ra!==rb)return ra-rb;if(WP_ORDER[A.st]!==WP_ORDER[B.st])return WP_ORDER[A.st]-WP_ORDER[B.st];return String(A.due||'9999').localeCompare(String(B.due||'9999'));});
-  const cd=(k,l,n,dd,col,cls)=>'<button type="button" class="wp-cd'+(cls||'')+(WPF===k?' on':'')+'" data-wpf="'+k+'"><div class="l">'+l+'</div><div class="n"'+(col?' style="color:'+col+'"':'')+'>'+n+'</div><div class="d">'+dd+'</div></button>';
-  let h='<div class="wp-wrap"><section style="min-width:0">'
-   +'<div class="wp-h"><b>안쪽차선 측량 작업계획서</b><span>사업 1건 = 계획서 1건 · 공정관리에 저장(공용) · 승인된 사업만 후측량 작업자 배치가 돼요</span></div>'
-   +'<div class="wp-cards">'+cd('all','대상 사업',C.all,'작업계획서 있음')+cd('draft','초안생성',C.draft,'손대기 전','#6d28d9')+cd('edit','편집중',C.edit,'작성 중','#1d4ed8')+cd('sub','제출 · 승인대기',C.sub,maxD!=null?'최장 D+'+maxD:'—','#c2410c')+cd('ok','승인',C.ok,'후측량 배치 가능','#15803d')+cd('risk','반려 · 일정 위험',C.risk,'바로 처리','#EA002C',' r')+'</div>'
-   +'<div class="wp-bar">'+[['all','전체 '+C.all],['draft','초안 '+C.draft],['edit','편집중 '+C.edit],['sub','승인대기 '+C.sub],['ok','승인 '+C.ok],['rej','반려 '+C.rej],['risk','일정 위험 포함 '+C.risk]].map(x=>'<button type="button" class="wp-f'+(WPF===x[0]?' on':'')+'" data-wpf="'+x[0]+'">'+x[1]+'</button>').join('')
-   +'<input class="wp-q" id="wpQ" placeholder="사업명 · 관리번호 · Eng 번호 · 승인번호" value="'+esc(WPQ)+'"></div>';
-  if(!rows.length)h+='<div class="wp-empty"><b style="color:#0f172a;font-size:15px">아직 작업계획서가 없어요</b><br>오른쪽 「탱고에서 새로 들어온 대상」에서 초안을 만들거나, 「직접 등록」으로 사업을 골라 추가해요.</div>';
-  else if(!L.length)h+='<div class="wp-empty">맞는 작업계획서가 없어요</div>';
-  else{h+='<table class="wp-tbl"><thead><tr><th>상태</th><th>사업명</th><th>탱고 승인구간</th><th>2차측량 예정 <span style="color:#EA002C">(관리자)</span></th><th>제출 · 경과</th><th>승인번호</th><th></th></tr></thead><tbody>';
-    L.forEach(d=>{const W=wpOf(d),Lk=tgLinkOf(d),n=wpDays(W.due),risk=wpRisk(W);
-      let warn='';if(W.st==='rej')warn='반려 사유 : '+esc(W.rejWhy||'(사유 없음)');else if(risk)warn=n<0?'⚠ 2차측량 예정일이 '+(-n)+'일 지났어요 — 아직 '+WP_ST[W.st].n:'⚠ 2차측량까지 '+n+'일 — 승인 평균 10일, '+(n<=3?'바로':'서둘러')+' 제출 필요';
-      const sub=[wpNo(d)?'관리번호 '+esc(wpNo(d)):'',Lk?'탱고 연동 ✓':'<span style="color:#b45309">탱고 연동 안 됨</span>',W.src==='copy'&&W.fromName?'<b style="color:#1d4ed8">'+esc(W.fromName)+'에서 복사</b>':'',wpaOf(d)?'승인서 📎':''].filter(Boolean).join(' · ');
-      let sx='—';if(W.st==='sub'&&W.subAt){const k=-wpDays(W.subAt);sx=wpMd(W.subAt)+' 제출 · <b>D+'+k+'</b>';}else if(W.st==='ok')sx=(W.subAt?wpMd(W.subAt)+' 제출 · ':'')+(W.okAt?wpMd(W.okAt)+' 승인':'승인');else if(W.st==='rej')sx=(W.subAt?wpMd(W.subAt)+' 제출 · ':'')+(W.rejAt?wpMd(W.rejAt)+' 반려':'반려');
-      const no=W.st==='ok'?'<b>['+esc(W.okNo||'')+']</b>':(W.st==='sub'?'<button type="button" class="wp-in" data-wp-open="'+esc(d._uid)+'">승인 입력</button>':'—');
-      const due=W.due?(risk&&W.st!=='rej'?'<b style="color:#EA002C">'+wpMd(W.due)+'</b>':wpMd(W.due))+' <span class="mut" style="font-size:11px">'+(n==null?'':(n>=0?'D-'+n:'D+'+(-n)))+'</span>':'<button type="button" class="wp-in" data-wp-open="'+esc(d._uid)+'" data-wp-f="due">입력</button>';
-      h+='<tr class="'+(risk?'risk':'')+'"><td>'+wpPill(W.st)+'</td><td><div class="wp-nm">'+tgWz(d)+wpSrcB(d)+'<span>'+esc(d.work||'(사업명 없음)')+'</span></div><div class="wp-sub">'+sub+'</div>'+(warn?'<div class="wp-warn">'+warn+'</div>':'')+'</td><td>'+wpZoneTxt(d)+'</td><td>'+due+'</td><td>'+sx+'</td><td>'+no+'</td><td><button type="button" class="wp-btn'+(risk?(W.st==='rej'?' out':' pri'):'')+'" data-wp-open="'+esc(d._uid)+'">관리</button></td></tr>';});
-    h+='</tbody></table>';}
-  h+='<div class="wp-note">빨간 줄 = 반려, 또는 「2차측량 예정까지 10일 미만 + 초안생성·편집중」 · 2차측량 예정일이 비면 일정 위험을 따지지 않아요(「입력」)</div></section>'
-   +'<aside><div class="bx"><h3>탱고에서 새로 들어온 대상 <span class="wpn" id="wpTgN" style="display:none"></span></h3><div class="mt">탱고에 작업계획서 승인구간이 있는데 작업계획서가 아직 없는 사업 · 1분마다 탱고를 읽어요</div><div id="wpTgBox"><div class="mt" style="margin-top:10px">탱고에서 읽는 중…</div></div></div>'
-   +'<div class="bx"><h3>직접 등록</h3><div class="mt" style="margin-bottom:8px">탱고 전이거나 구간을 손으로 잡을 때</div><button type="button" class="wp-btn" data-wp-act="add">＋ 사업 골라 작업계획서 추가</button></div>'
-   +'<div class="bx info"><h3>승인과 연결된 것</h3>· 승인되면 사업명 앞 「작」이 초록이 돼요<br>· <b>후측량 작업자 배치</b>는 승인된 사업만 등록돼요<br>· 탱고 2차 측량 빨간불 해제(탱고 쪽 작업 · 상태 파일 <code>wps:all</code>)<br>· 편집 화면 · PPT 출력 · 로드뷰는 다음 빌드부터</div></aside></div>';
-  const fq=document.activeElement&&document.activeElement.id==='wpQ',sel=fq?document.activeElement.selectionStart:0;
-  R.innerHTML=h;if(fq){const i=document.getElementById('wpQ');if(i){i.focus();try{i.setSelectionRange(sel,sel);}catch(_){}}}
-  wpNav();wpTgDraw();wpTgLoad(false).then(wpTgDraw);}
+  if(!document.getElementById('wpL'))R.innerHTML='<div class="wp-lay"><aside class="wp-l" id="wpL"></aside><section class="wp-r" id="wpEd"></section></div>';
+  wpListDraw();wpEdDraw();wpNav();wpTgLoad(false).then(wpTgBtn);}
+function wpListDraw(){const P=document.getElementById('wpL');if(!P)return;
+  const rows=wpRows(),C={all:rows.length,draft:0,edit:0,sub:0,ok:0,rej:0,risk:0};rows.forEach(d=>{const W=wpOf(d);C[W.st]++;if(wpRisk(W))C.risk++;});
+  const L=wpList();if(WP_SEL&&!rows.some(d=>d._uid===WP_SEL))wpSelSet(null);if(!WP_SEL&&L.length)wpSelSet(L[0]._uid);
+  const old=document.getElementById('wpLs'),st=old?old.scrollTop:0,fq=document.activeElement&&document.activeElement.id==='wpQ',sel=fq?document.activeElement.selectionStart:0;
+  let h='<div class="wp-lh"><b>작업계획서</b><span class="n">'+rows.length+'건</span><span class="sp"></span><button type="button" class="wp-btn sm" data-wp-act="tg" title="탱고에 승인구간이 있는데 작업계획서가 없는 사업">탱고 대상 <i class="wpn hide" id="wpTgN"></i></button><button type="button" class="wp-btn sm pri" data-wp-act="add" title="사업을 골라 작업계획서 추가">＋ 추가</button></div>'
+   +'<input class="wp-q" id="wpQ" placeholder="사업명 · 관리번호 · Eng · 승인번호" value="'+esc(WPQ)+'">'
+   +'<div class="wp-chips">'+[['all','전체',C.all],['draft','초안',C.draft],['edit','편집중',C.edit],['sub','승인대기',C.sub],['ok','승인',C.ok],['rej','반려',C.rej],['risk','⚠ 위험',C.risk]].map(x=>'<button type="button" class="wp-f'+(WPF===x[0]?' on':'')+(x[0]==='risk'&&x[2]?' rk':'')+'" data-wpf="'+x[0]+'">'+x[1]+' '+x[2]+'</button>').join('')+'</div><div class="wp-ls" id="wpLs">';
+  if(!rows.length)h+='<div class="wp-le">아직 작업계획서가 없어요<br><small>「탱고 대상」에서 초안을 만들거나 「＋ 추가」로 사업을 골라요</small></div>';
+  else if(!L.length)h+='<div class="wp-le">맞는 작업계획서가 없어요</div>';
+  else L.forEach(d=>{const W=wpOf(d),n=wpDays(W.due),risk=wpRisk(W),Lk=tgLinkOf(d);
+    let warn='';if(W.st==='rej')warn='반려 · '+esc(W.rejWhy||'');else if(risk)warn=n<0?'⚠ 2차측량 '+(-n)+'일 지남':'⚠ 2차측량까지 '+n+'일 — 제출 서둘러요';
+    const dd=W.st==='sub'&&W.subAt?'제출 D+'+(-wpDays(W.subAt)):(W.st==='ok'?(W.okNo?'['+esc(W.okNo)+']':'승인'):(W.due?'2차 '+wpMd(W.due)+(n!=null?(n>=0?' D-'+n:' D+'+(-n)):''):'2차 예정일 없음'));
+    h+='<button type="button" class="wp-li'+(d._uid===WP_SEL?' sel':'')+(risk?' risk':'')+'" data-wp-sel="'+esc(d._uid)+'"><span class="r1">'+wpPill(W.st)+'<span class="dd'+(risk&&W.st!=='rej'?' red':'')+'">'+dd+'</span></span><span class="r2">'+tgWz(d)+wpSrcB(d)+esc(d.work||'(사업명 없음)')+'</span><span class="r3">'+[wpNo(d)?esc(wpNo(d)):'',Lk?'탱고 ✓':'탱고 안 이음',wpaOf(d)?'승인서 📎':''].filter(Boolean).join(' · ')+'</span>'+(warn?'<span class="r4">'+warn+'</span>':'')+'</button>';});
+  h+='</div>';P.innerHTML=h;const ls=document.getElementById('wpLs');if(ls)ls.scrollTop=st;
+  if(fq){const i=document.getElementById('wpQ');if(i){i.focus();try{i.setSelectionRange(sel,sel);}catch(_){}}}wpTgBtn();}
 /* ---------- 탱고 대상 ---------- */
 async function wpTgLoad(force){if(WP_TG_BUSY)return WP_TG;if(!force&&WP_TG&&Date.now()-WP_TG_AT<60000)return WP_TG;WP_TG_BUSY=true;
   try{let L=null;try{L=await tgGet('realtime_projects?select=id,name,updated_at,del:g_del,wz:g_wpz&g_wpz=gt.0&order=updated_at.desc',20000);}
@@ -11783,13 +11814,15 @@ async function wpTgLoad(force){if(WP_TG_BUSY)return WP_TG;if(!force&&WP_TG&&Date
   catch(e){WP_TG={err:String(e&&e.message||e)};}
   WP_TG_AT=Date.now();WP_TG_BUSY=false;return WP_TG;}
 function wpTgRowOf(id){return DATA.find(d=>{const L=tgLinkOf(d);return L&&String(L.id)===String(id);})||null;}
-function wpTgDraw(){const B=document.getElementById('wpTgBox');if(!B)return;const N=document.getElementById('wpTgN');
-  if(!WP_TG){B.innerHTML='<div class="mt" style="margin-top:10px">탱고에서 읽는 중…</div>';return;}
-  if(WP_TG.err){B.innerHTML='<div class="mt" style="margin-top:10px;color:#be123c">탱고를 못 읽었어요 — '+esc(WP_TG.err)+'</div><div class="bt" style="margin-top:8px"><button type="button" class="wp-btn" data-wp-act="tgre">다시 읽기</button></div>';return;}
-  const A=WP_TG.list.map(x=>({x,d:wpTgRowOf(x.id)})).filter(o=>!(o.d&&wpOf(o.d)));
-  if(N){N.textContent=A.length;N.style.display=A.length?'':'none';}
-  if(!A.length){B.innerHTML='<div class="mt" style="margin-top:10px">새로 들어온 대상이 없어요'+(WP_TG.list.length?' (탱고 승인구간 사업 '+WP_TG.list.length+'건 모두 작업계획서 있음)':'')+'</div>';return;}
-  B.innerHTML=A.slice(0,30).map(o=>{const x=o.x,d=o.d;return '<div class="it"><b>'+esc(x.name)+'</b><div class="mt" style="margin-top:3px">'+esc(tgMd(x.updated_at))+' · 승인구간 '+(+x.wz)+' · '+(d?'공정관리 <b>'+esc(wpNo(d))+' '+esc(String(d.work||'').slice(0,26))+'</b>와 이어짐':'<b style="color:#EA002C">공정관리 사업과 아직 안 이음</b>')+'</div><div class="bt">'+(d?'<button type="button" class="wp-btn pri" data-wp-act="tgnew" data-id="'+esc(x.id)+'">초안 만들기</button>':'<button type="button" class="wp-btn pri" data-wp-act="tglink" data-id="'+esc(x.id)+'">사업 고르고 이음 → 초안</button>')+'</div></div>';}).join('')+(A.length>30?'<div class="mt" style="margin-top:8px">… 외 '+(A.length-30)+'건</div>':'');}
+function wpTgTargets(){if(!WP_TG||!WP_TG.list)return [];return WP_TG.list.map(x=>({x,d:wpTgRowOf(x.id)})).filter(o=>!(o.d&&wpOf(o.d)));}
+function wpTgBtn(){const N=document.getElementById('wpTgN');if(!N)return;const n=wpTgTargets().length;N.textContent=n;N.classList.toggle('hide',!n);}
+function wpTgOpen(){gwOpen('탱고에서 새로 들어온 대상','탱고에 작업계획서 승인구간이 있는데 작업계획서가 아직 없는 사업','<div id="wpTgBox"><div class="mt">탱고에서 읽는 중…</div></div>',[{t:'다시 읽기',fn:()=>{wpTgLoad(true).then(()=>{wpTgDraw();wpTgBtn();});}},{t:'닫기',cls:'btn-primary',fn:gwClose}],{sm:true});wpTgLoad(false).then(()=>{wpTgDraw();wpTgBtn();});}
+function wpTgDraw(){const B=document.getElementById('wpTgBox');if(!B)return;
+  if(!WP_TG){B.innerHTML='<div class="mt">탱고에서 읽는 중…</div>';return;}
+  if(WP_TG.err){B.innerHTML='<div class="mt" style="color:#be123c">탱고를 못 읽었어요 — '+esc(WP_TG.err)+'</div>';return;}
+  const A=wpTgTargets();
+  if(!A.length){B.innerHTML='<div class="mt">새로 들어온 대상이 없어요'+(WP_TG.list.length?' (탱고 승인구간 사업 '+WP_TG.list.length+'건 모두 작업계획서 있음)':'')+'</div>';return;}
+  B.innerHTML=A.slice(0,40).map(o=>{const x=o.x,d=o.d;return '<div class="wp-tgi"><b>'+esc(x.name)+'</b><div class="mt">'+esc(tgMd(x.updated_at))+' · 승인구간 '+(+x.wz)+' · '+(d?'공정관리 <b>'+esc(wpNo(d))+' '+esc(String(d.work||'').slice(0,30))+'</b>와 이어짐':'<b style="color:#EA002C">공정관리 사업과 아직 안 이음</b>')+'</div><div class="bt">'+(d?'<button type="button" class="wp-btn pri" data-wp-act="tgnew" data-id="'+esc(x.id)+'">초안 만들기</button>':'<button type="button" class="wp-btn pri" data-wp-act="tglink" data-id="'+esc(x.id)+'">사업 고르고 이음 → 초안</button>')+'</div></div>';}).join('')+(A.length>40?'<div class="mt">… 외 '+(A.length-40)+'건</div>':'');}
 /* ---------- 사업 고르기 (가운데 창) ---------- */
 function wpPick(title,sub,cands,onPick,opt){opt=opt||{};let q='';
   gwOpen(title,sub,'<div class="wp-pk"><input id="wpPkQ" placeholder="사업명 · 관리번호 · Eng 번호로 찾기"><div class="ls" id="wpPkL"></div></div>',[{t:'닫기',fn:gwClose}],{});
@@ -11807,20 +11840,17 @@ function wpTgLink(id){const x=WP_TG&&WP_TG.list&&WP_TG.list.find(y=>String(y.id)
     const go=()=>{if(other&&other!==d)tgLinkSet(other,null);tgLinkSet(d,{id:x.id,name:x.name,at:Date.now(),by:cMe(),from:'wp'});try{delete TG_C[x.id];delete TG_C['_q'+x.id];}catch(_){}
       if(!wpOf(d))wpNew(d,'tango','탱고 승인구간에서 초안 · '+x.name);else wpAfter();toast('탱고 사업과 이었어요 — 작업계획서 초안생성');wpManage(d._uid);};
     askConfirm('「'+(d.work||'')+'」\n← 탱고 「'+x.name+'」\n\n이 둘을 이어서 작업계획서 초안을 만들까요?'+(msgs.length?'\n\n'+msgs.join('\n'):''),go,{title:'탱고 사업과 잇기',ok:'이음 → 초안'});});}
-/* ---------- 관리 창 ---------- */
-function wpPopEl(){let p=document.getElementById('wpPop');if(p)return p;p=document.createElement('div');p.id='wpPop';p.className='hide';p.setAttribute('role','dialog');p.setAttribute('aria-modal','true');p.innerHTML='<div class="pp" id="wpPP"></div>';document.body.appendChild(p);
-  p.addEventListener('mousedown',e=>{if(e.target===p)p._down=true;});p.addEventListener('click',e=>{if(e.target===p&&p._down)wpClose();p._down=false;});
-  p.addEventListener('change',wpField);p.addEventListener('click',wpPopClick);
-  p.addEventListener('dragover',e=>{const z=e.target.closest&&e.target.closest('.dz');if(z){e.preventDefault();z.classList.add('over');}});
-  p.addEventListener('dragleave',e=>{const z=e.target.closest&&e.target.closest('.dz');if(z)z.classList.remove('over');});
-  p.addEventListener('drop',e=>{const z=e.target.closest&&e.target.closest('.dz');if(!z)return;e.preventDefault();z.classList.remove('over');const f=e.dataTransfer.files&&e.dataTransfer.files[0];const d=wpCurD();if(f&&d)wpaPut(d,f).then(wpManageDraw);});
-  return p;}
-function wpCurD(){return WP_CUR?DATA.find(x=>x._uid===WP_CUR)||null:null;}
-function wpClose(){const p=document.getElementById('wpPop');if(p)p.classList.add('hide');WP_CUR=null;WP_MSG='';}
-function wpManage(uid,focus){const d=DATA.find(x=>x._uid===uid);if(!d)return;if(!wpOf(d)){toast('작업계획서가 없는 사업이에요',true);return;}WP_CUR=uid;WP_MSG='';const p=wpPopEl();p.classList.remove('hide');wpManageDraw();
-  if(focus){setTimeout(()=>{const i=p.querySelector('[data-wpf2="'+focus+'"]');if(i)i.focus();},50);}}
+/* ---------- 가운데 : 작업계획서 편집 칸 (BUILD 223 · 예전 관리 창) ---------- */
+var WP_CUR=null;   /* 예전 관리 창 호환 (항상 null) */
+function wpCurD(){return WP_SEL?DATA.find(x=>x._uid===WP_SEL)||null:null;}
+function wpManage(uid,focus){const d=DATA.find(x=>x._uid===uid);if(!d)return;if(!wpOf(d)){toast('작업계획서가 없는 사업이에요',true);return;}WP_MSG='';wpSelSet(uid);
+  try{const cp=document.getElementById('cardPop');if(cp&&!cp.classList.contains('hide'))closeCard();}catch(_){}try{gwClose();}catch(_){}
+  goTab('wp');if(WPF!=='all'&&!wpList().some(x=>x._uid===uid)){WPF='all';wpRender();}
+  setTimeout(()=>{const it=document.querySelector('#wpLs .wp-li.sel');if(it)it.scrollIntoView({block:'nearest'});const e=document.getElementById('wpEd');if(e)e.scrollTop=0;if(focus){const i=document.querySelector('#wpEd [data-wpf2="'+focus+'"]');if(i)i.focus();}},60);}
 function wpLogAt(W,s){const x=(W.log||[]).find(l=>l.s===s);return x?x:null;}
-function wpManageDraw(){const P=document.getElementById('wpPP'),d=wpCurD();if(!P)return;if(!d){wpClose();return;}const W=wpOf(d);if(!W){wpClose();return;}
+function wpManageDraw(){wpEdDraw();}
+function wpEdDraw(){const P=document.getElementById('wpEd');if(!P)return;const d=wpCurD(),W=d&&wpOf(d);
+  if(!W){P.innerHTML='<div class="wp-ee"><b>왼쪽 목록에서 사업을 고르세요</b><span>고른 사업의 작업계획서를 여기에서 관리하고 편집해요</span><div class="bt"><button type="button" class="wp-btn" data-wp-act="tg">탱고 대상 보기</button><button type="button" class="wp-btn pri" data-wp-act="add">＋ 사업 골라 추가</button></div></div>';return;}
   const st=W.st,Lk=tgLinkOf(d),A=wpaOf(d),stp=['draft','edit','sub','ok'],ci=st==='rej'?2:stp.indexOf(st);
   const lg=s=>{const x=wpLogAt(W,s);return x?(tgMd(x.at)+' '+esc(x.by||'')):'';};
   const flow=stp.map((s,i)=>{const done=i<ci||(st==='ok'&&i===3),cur=i===ci&&st!=='rej'&&st!=='ok';const c=done?WP_ST[s].c:(cur?WP_ST[s].c:'#d1d5db');
@@ -11829,7 +11859,7 @@ function wpManageDraw(){const P=document.getElementById('wpPP'),d=wpCurD();if(!P
    +'<div style="width:14px"></div><div class="st" style="flex:.8"><div class="c" style="background:'+(st==='rej'?'#EA002C':'#fecdd3')+';color:'+(st==='rej'?'#fff':'#be123c')+(st==='rej'?';box-shadow:0 0 0 5px #fee2e2':'')+'">✕</div><div class="t" style="color:#be123c">반려</div><div class="d">'+(st==='rej'&&W.rejAt?wpMd(W.rejAt)+' 반려':'사유 넣고 보완')+'</div></div>';
   const n=wpDays(W.due),zone=wpZoneTxt(d);
   const inp=(k,lab,type,ph,dis,req)=>'<div class="f"><label>'+lab+(req?' <span class="req">*</span>':'')+'</label>'+(type==='ta'?'<textarea rows="3" data-wpf2="'+k+'" placeholder="'+esc(ph||'')+'"'+(dis?' disabled':'')+'>'+esc(W[k]||'')+'</textarea>':'<input type="'+type+'" data-wpf2="'+k+'" value="'+esc(W[k]||'')+'" placeholder="'+esc(ph||'')+'"'+(dis?' disabled':'')+'>')+'</div>';
-  let h='<div class="ph">'+tgWz(d)+wpSrcB(d)+'<b class="t">'+esc(d.work||'(사업명 없음)')+'</b>'+wpPill(st)+(st==='sub'&&W.subAt?'<span class="wp-pill" style="background:#fff7ed;color:#c2410c">D+'+(-wpDays(W.subAt))+'</span>':'')+'<span class="mt">'+[wpNo(d)?'관리번호 '+esc(wpNo(d)):'',esc(d._src||d.baal||''),Lk?'탱고 연동 ✓':'탱고 연동 안 됨',W.src==='tango'?'탱고에서 초안':(W.src==='copy'?'복사':'직접 등록')].filter(Boolean).join(' · ')+'</span><button type="button" class="wp-btn" data-wpa2="card" style="margin-left:auto">사업 카드 열기</button><button type="button" class="x" data-wpa2="close" title="닫기 (Esc)">✕</button></div>'
+  let h='<div class="ph">'+tgWz(d)+wpSrcB(d)+'<b class="t">'+esc(d.work||'(사업명 없음)')+'</b>'+wpPill(st)+(st==='sub'&&W.subAt?'<span class="wp-pill" style="background:#fff7ed;color:#c2410c">D+'+(-wpDays(W.subAt))+'</span>':'')+'<span class="mt">'+[wpNo(d)?'관리번호 '+esc(wpNo(d)):'',esc(d._src||d.baal||''),Lk?'탱고 연동 ✓':'탱고 연동 안 됨',W.src==='tango'?'탱고에서 초안':(W.src==='copy'?'복사':'직접 등록')].filter(Boolean).join(' · ')+'</span><button type="button" class="wp-btn" data-wpa2="card" style="margin-left:auto">사업 카드 열기</button></div>'
    +'<div class="flow">'+flow+'</div>'+(WP_MSG?'<div class="msg" style="margin-top:10px">'+esc(WP_MSG)+'</div>':'')
    +'<div class="bd"><div class="g"><h4>일정 · 제출</h4>'
    +'<div class="f"><label>2차측량 예정일 (관리자 입력)'+(n!=null?' · <span style="color:'+(n<10&&(st==='draft'||st==='edit')?'#EA002C':'#64748b')+'">'+(n>=0?'D-'+n:n+'일 지남')+'</span>':'')+'</label><input type="date" data-wpf2="due" value="'+esc(W.due||'')+'"></div>'
@@ -11850,18 +11880,18 @@ function wpManageDraw(){const P=document.getElementById('wpPP'),d=wpCurD();if(!P
   if(st==='rej')B.push(['edit','보완 시작 → 편집중','']);
   const R=[];if(st==='draft'||st==='edit'||st==='rej')R.push(['sub',st==='rej'?'다시 제출':'제출 처리','pri']);if(st==='sub')R.push(['ok','승인 처리','pri']);
   h+='<div class="ft"><button type="button" class="wp-btn" data-wpa2="del" style="color:#be123c">작업계획서 빼기</button>'+B.map(b=>'<button type="button" class="wp-btn '+b[2]+'" data-wpa2="'+b[0]+'">'+b[1]+'</button>').join('')+'<span class="sp"></span><span class="nt">'+(st==='ok'?'승인됨 · 「작」 초록 · 후측량 작업자 배치 가능 · 탱고 빨간불 해제':'승인하면 「작」 초록 · 후측량 작업자 배치 가능 · 탱고 빨간불 해제')+'</span>'+R.map(b=>'<button type="button" class="wp-btn '+b[2]+'" data-wpa2="'+b[0]+'">'+b[1]+'</button>').join('')+'</div>';
+  h+='<div class="wp-sh"><div class="wp-shh"><b>장표 편집</b><span>SK 「작업계획서 작성 Guide」 #2 순서 · 세로 A4</span><span class="nx">장표 내용 편집은 다음 빌드부터 여기에서 해요</span></div><div class="wp-shg">'+WP_SHEETS.map((x,i)=>'<div class="wp-sc"><span class="no">'+(i+1)+'</span><b>'+x[0]+'</b><span class="tg" style="--c:'+x[2]+'">'+x[1]+'</span></div>').join('')+'</div></div>';
   const fa=document.activeElement,fk=fa&&fa.dataset&&fa.dataset.wpf2;P.innerHTML=h;if(fk){const i=P.querySelector('[data-wpf2="'+fk+'"]');if(i&&!i.disabled)i.focus();}}
 function wpField(e){const k=e.target&&e.target.dataset&&e.target.dataset.wpf2;const d=wpCurD();if(!k||!d)return;const W=wpOf(d);if(!W)return;const v=String(e.target.value||'').trim();if((W[k]||'')===v)return;W[k]=v;WP_MSG='';wpSave(d,W,null,null,true);}
 function wpGo(d,W,to,memo){const from=W.st;W.st=to;wpSave(d,W,to,memo||(WP_ST[from]?WP_ST[from].n+' → '+WP_ST[to].n:''));}
 function wpPopClick(e){const b=e.target.closest&&e.target.closest('[data-wpa2]');if(!b)return;const a=b.dataset.wpa2,d=wpCurD();if(!d)return;const W=wpOf(d);
-  const val=k=>{const i=document.querySelector('#wpPop [data-wpf2="'+k+'"]');return i?String(i.value||'').trim():'';};
-  const need=(k,msg)=>{WP_MSG=msg;wpManageDraw();const i=document.querySelector('#wpPop [data-wpf2="'+k+'"]');if(i)i.focus();};
-  if(a==='close'){wpClose();return;}
-  if(a==='card'){wpClose();try{openCard(d._id);}catch(_){}return;}
-  if(a==='apick'){const f=document.getElementById('wpAF');if(f){f.onchange=()=>{const x=f.files&&f.files[0];f.value='';if(x)wpaPut(d,x).then(wpManageDraw);};f.click();}return;}
+  const val=k=>{const i=document.querySelector('#wpEd [data-wpf2="'+k+'"]');return i?String(i.value||'').trim():'';};
+  const need=(k,msg)=>{WP_MSG=msg;wpManageDraw();const i=document.querySelector('#wpEd [data-wpf2="'+k+'"]');if(i)i.focus();};
+    if(a==='card'){try{openCard(d._id);}catch(_){}return;}
+  if(a==='apick'){const f=document.getElementById('wpAF');if(f){f.onchange=()=>{const x=f.files&&f.files[0];f.value='';if(x)wpaPut(d,x).then(wpEdDraw);};f.click();}return;}
   if(a==='aview'){wpaView(d);return;}
   if(!W)return;
-  ['due','subAt','memo','okNo','okAt','rejWhy'].forEach(k=>{const v=val(k);if(document.querySelector('#wpPop [data-wpf2="'+k+'"]')&&!document.querySelector('#wpPop [data-wpf2="'+k+'"]').disabled)W[k]=v;});
+  ['due','subAt','memo','okNo','okAt','rejWhy'].forEach(k=>{const v=val(k);if(document.querySelector('#wpEd [data-wpf2="'+k+'"]')&&!document.querySelector('#wpEd [data-wpf2="'+k+'"]').disabled)W[k]=v;});
   WP_MSG='';
   if(a==='edit'){wpGo(d,W,'edit');return;}
   if(a==='draft'){wpGo(d,W,'draft');return;}
@@ -11871,7 +11901,7 @@ function wpPopClick(e){const b=e.target.closest&&e.target.closest('[data-wpa2]')
     const go=()=>{wpGo(d,W,'ok','승인번호 '+W.okNo+' · '+W.okAt);toast('승인 처리했어요 — 후측량 작업자 배치 가능');};
     if(!wpaOf(d))askConfirm('승인서 파일이 아직 없어요.\n\n승인번호 '+W.okNo+'만으로 승인 처리할까요?\n(승인서는 나중에 올려도 돼요)',go,{title:'승인 처리',ok:'승인 처리'});else go();return;}
   if(a==='unok'){askConfirm('승인을 취소할까요?\n\n승인대기로 돌아가고, 후측량 작업자 배치가 다시 막혀요.',()=>{wpGo(d,W,'sub','승인 취소');toast('승인을 취소했어요 — 승인대기');},{title:'승인 취소',ok:'승인 취소',danger:true});return;}
-  if(a==='del'){askConfirm('이 사업의 작업계획서를 뺄까요?\n\n「'+(d.work||'')+'」\n\n상태 · 날짜 · 승인번호 · 이력이 같이 없어지고 되돌릴 수 없어요.\n(승인서 파일과 탱고 연동은 그대로 남아요)',()=>{wpClose();wpSave(d,null);toast('작업계획서를 뺐어요');},{title:'작업계획서 빼기',ok:'빼기',danger:true});return;}}
+  if(a==='del'){askConfirm('이 사업의 작업계획서를 뺄까요?\n\n「'+(d.work||'')+'」\n\n상태 · 날짜 · 승인번호 · 이력이 같이 없어지고 되돌릴 수 없어요.\n(승인서 파일과 탱고 연동은 그대로 남아요)',()=>{wpSelSet(null);wpSave(d,null);toast('작업계획서를 뺐어요');},{title:'작업계획서 빼기',ok:'빼기',danger:true});return;}}
 /* ---------- 탱고용 상태 파일 wps:all ---------- */
 function wpPubSoon(){if(typeof IS_SUBWIN!=='undefined'&&IS_SUBWIN)return;clearTimeout(WP_PUB_T);WP_PUB_T=setTimeout(wpPub,2500);}
 async function wpPub(){try{if(!cCloudReady())return;const list=[];
@@ -11886,16 +11916,23 @@ function wpCardBadge(d,W){setTimeout(()=>{try{wpaFit();}catch(_){}},0);let T=nul
   return '<span class="tcwpz wpst" id="tcWpz" data-wp-open="'+esc(d._uid)+'" title="눌러서 작업계획서 관리"><b>⚠ 작업계획서 승인 필요 · '+esc(WP_ST[W.st].n)+'</b><small>'+esc(sx+(W.due?' · 2차측량 '+wpMd(W.due)+(n!=null?(n>=0?' (D-'+n+')':' ('+(-n)+'일 지남)'):''):''))+'</small>'+(zs?'<small>'+esc(zs)+'</small>':'')+'</span>';}
 /* ---------- 연결 ---------- */
 document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('[data-wp-open]');if(t){e.preventDefault();e.stopPropagation();wpManage(t.dataset.wpOpen,t.dataset.wpF||'');return;}
+  const a=e.target.closest&&e.target.closest('[data-wp-act]');
+  if(a&&(e.target.closest('#wpRoot')||e.target.closest('#gwPop'))){const k=a.dataset.wpAct;
+    if(k==='add')wpAddManual();else if(k==='tg')wpTgOpen();else if(k==='tglink')wpTgLink(a.dataset.id);
+    else if(k==='tgnew'){const d=wpTgRowOf(a.dataset.id);if(d&&!wpOf(d)){gwClose();wpNew(d,'tango','탱고 승인구간에서 초안 · '+((tgLinkOf(d)||{}).name||''));toast('작업계획서 초안을 만들었어요');wpManage(d._uid);}}return;}
   const r=document.getElementById('wpRoot');if(!r||!r.contains(e.target))return;
-  const f=e.target.closest('[data-wpf]');if(f){WPF=WPF===f.dataset.wpf&&f.dataset.wpf!=='all'?'all':f.dataset.wpf;wpRender();return;}
-  const a=e.target.closest('[data-wp-act]');if(!a)return;const k=a.dataset.wpAct;
-  if(k==='add')wpAddManual();else if(k==='tgre'){wpTgLoad(true).then(wpTgDraw);}else if(k==='tglink')wpTgLink(a.dataset.id);
-  else if(k==='tgnew'){const d=wpTgRowOf(a.dataset.id);if(d&&!wpOf(d)){wpNew(d,'tango','탱고 승인구간에서 초안 · '+((tgLinkOf(d)||{}).name||''));toast('작업계획서 초안을 만들었어요');wpManage(d._uid);}}},true);
-document.addEventListener('input',e=>{if(e.target&&e.target.id==='wpQ'){WPQ=e.target.value;clearTimeout(window._wpQT);window._wpQT=setTimeout(wpRender,200);}});
-document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;const p=document.getElementById('wpPop');if(!p||p.classList.contains('hide'))return;const a=document.getElementById('askPop'),g=document.getElementById('gwPop');if((a&&!a.classList.contains('hide'))||(g&&!g.classList.contains('hide'))||document.getElementById('wpaAl'))return;e.preventDefault();wpClose();});
+  const f=e.target.closest('[data-wpf]');if(f){WPF=WPF===f.dataset.wpf&&f.dataset.wpf!=='all'?'all':f.dataset.wpf;wpListDraw();return;}
+  const sl=e.target.closest('[data-wp-sel]');if(sl){if(sl.dataset.wpSel!==WP_SEL){WP_MSG='';wpSelSet(sl.dataset.wpSel);wpListDraw();wpEdDraw();const ed=document.getElementById('wpEd');if(ed)ed.scrollTop=0;}return;}
+  if(e.target.closest('#wpEd'))wpPopClick(e);},true);
+document.addEventListener('input',e=>{if(e.target&&e.target.id==='wpQ'){WPQ=e.target.value;clearTimeout(window._wpQT);window._wpQT=setTimeout(wpListDraw,200);}});
+(function(){const R=document.getElementById('wpRoot');if(!R)return;
+  R.addEventListener('change',e=>{if(e.target.closest('#wpEd'))wpField(e);});
+  R.addEventListener('dragover',e=>{const z=e.target.closest&&e.target.closest('#wpEd .dz');if(z){e.preventDefault();z.classList.add('over');}});
+  R.addEventListener('dragleave',e=>{const z=e.target.closest&&e.target.closest('#wpEd .dz');if(z)z.classList.remove('over');});
+  R.addEventListener('drop',e=>{const z=e.target.closest&&e.target.closest('#wpEd .dz');if(!z)return;e.preventDefault();z.classList.remove('over');const f=e.dataTransfer.files&&e.dataTransfer.files[0];const d=wpCurD();if(f&&d)wpaPut(d,f).then(wpEdDraw);});})();
 /* 공용 저장소에서 바뀐 것이 들어오면 다시 그림 (4초마다 비교) */
-setInterval(()=>{try{if(!DATA.length)return;const s=wpSig();if(s===WP_SIG)return;WP_SIG=s;wpNav();const p=document.getElementById('p-wp');if(p&&p.classList.contains('on'))wpRender();if(WP_CUR)wpManageDraw();try{tgWzRefresh();}catch(_){}}catch(_){}},4000);
-setInterval(()=>{const p=document.getElementById('p-wp');if(p&&p.classList.contains('on')&&!document.hidden)wpTgLoad(false).then(wpTgDraw);},60000);
+setInterval(()=>{try{if(!DATA.length)return;const s=wpSig();if(s===WP_SIG)return;WP_SIG=s;wpNav();const p=document.getElementById('p-wp');if(p&&p.classList.contains('on')){const a=document.activeElement;wpListDraw();if(!(a&&a.closest&&a.closest('#wpEd')&&a.tagName!=='BUTTON'))wpEdDraw();}try{tgWzRefresh();}catch(_){}}catch(_){}},4000);
+setInterval(()=>{const p=document.getElementById('p-wp');if(p&&p.classList.contains('on')&&!document.hidden)wpTgLoad(false).then(()=>{wpTgBtn();wpTgDraw();});},60000);
 setTimeout(()=>{try{WP_SIG=wpSig();wpNav();if(wpRows().length)wpPubSoon();}catch(_){}},3000);
 </script>
 </body>
