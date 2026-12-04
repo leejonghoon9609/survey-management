@@ -1813,7 +1813,7 @@ tr.r.wzrow>td{background:#FFFBE6!important;border-top:1.5px solid #E53935;border
 /* ===== BUILD 235 : 작업개요 구간 지도 ===== */
 #wpEd .wq-bb.wg-on{display:flex;flex-direction:column}
 #wpEd .wq-bb.wg-on>.wq-ebox{flex:none}
-#wpEd .wg{flex:1;min-height:340px;display:grid;grid-template-columns:minmax(300px,1fr) auto;gap:10px;margin-top:4px}
+#wpEd .wg{flex:1;min-height:600px;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(460px,1fr) auto;gap:10px;margin-top:4px}
 #wpEd .wg-m{display:flex;flex-direction:column;border:2px solid #1d4ed8;border-radius:10px;overflow:hidden;min-height:0}
 #wpEd .wg-bar{display:flex;align-items:center;gap:5px;padding:6px 8px;border-bottom:1px solid #e2e8f0;flex-wrap:wrap;background:#fff}
 #wpEd .wg-bar .wp-btn{padding:4px 10px;font-size:12px}
@@ -1847,7 +1847,8 @@ tr.r.wzrow>td{background:#FFFBE6!important;border-top:1.5px solid #E53935;border
 #wpEd table.wg-tbl td.mh{font-size:10.5px}
 #wpEd .wg-x{border:0;background:none;color:#94a3b8;font-weight:800;cursor:pointer;padding:0 2px}
 #wpEd .wg-x:hover{color:#EA002C}
-@media (max-width:1500px){#wpEd .wg{grid-template-columns:1fr;grid-template-rows:minmax(320px,1fr) auto}}
+#wpEd .wg.big{position:fixed;inset:20px;z-index:9000;background:#fff;padding:10px;border-radius:14px;box-shadow:0 20px 60px rgba(0,0,0,.35);grid-template-columns:minmax(0,1fr) auto;grid-template-rows:minmax(0,1fr);min-height:0}
+#wpEd .wg-bar .wg-bg{margin-left:4px}
 
 /* ===== BUILD 149 : 측량예정일 → 진행 단계 고르기 ===== */
 .tc2-grid .kv.jinpick{cursor:pointer;}
@@ -4196,7 +4197,7 @@ body.swc-drag,body.swc-drag *{cursor:col-resize!important;user-select:none!impor
    BUILD 140: 사업 공정관리 — 측량방법(전체·실시간·탐사)을 공정판 카드 안, 「전체 물량」 제목 앞으로
    BUILD 141: 진행 단계에 「정산진행중」 추가 (정위치DB 와 완료 사이) — 일은 끝났는데 정산상황이 정산완료가 아닌 건
    ======================================================================== */
-const BUILD_NO='237';
+const BUILD_NO='238';
 const LEAD=2;   /* 표 맨 앞 고정 칸 수 : 체크바 + 순번 */
 document.getElementById('buildTag').textContent='BUILD '+BUILD_NO;
 
@@ -12353,6 +12354,8 @@ window.addEventListener('resize',()=>{try{wqFit();}catch(_){}});
    · 저장 = 「작업계획서」 JSON sh.seg = [{li,a,b,loc,lane}] (a,b = 관로선 따라 m) · 없으면 승인구간 자동
    · 작업개요 장 「작업위치」 표 줄 수 · 값이 구간을 따라감 */
 var WG_KEY='6B2906FE-C61F-4E10-88C7-3A9B534BEDBB',WG_G={},WG_VB=null,WG_UID=null,WG_MODE=false,WG_ST=null,WG_HOV=null,WG_SEL=-1,WG_HIST=[],WG_DRAG=null,WG_TILE={},WG_TT=0;
+var WG_UW=0,WG_BIG=false;
+function wgResize(){const sv=document.getElementById('wgSvg');if(!sv||!WG_VB||!sv.clientWidth||!sv.clientHeight)return;const c=[WG_VB[0]+WG_VB[2]/2,WG_VB[1]+WG_VB[3]/2],k0=WG_VB[2]/Math.max(1,WG_UW||sv.clientWidth);WG_VB=[c[0]-sv.clientWidth*k0/2,c[1]-sv.clientHeight*k0/2,sv.clientWidth*k0,sv.clientHeight*k0];WG_UW=sv.clientWidth;wgDraw();}
 var WG_COL=['#3b82f6','#fbbf24','#c084fc','#34d399','#f472b6','#22d3ee','#a3e635','#fb923c'];
 async function wgProj(){if(window.proj4)return window.proj4;await new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/proj4js/2.9.0/proj4.js';s.onload=res;s.onerror=()=>rej(new Error('좌표 변환 도구를 못 불러왔어요'));document.head.appendChild(s);});
   [['5185',125],['5186',127],['5187',129],['5188',131]].forEach(([c,l])=>proj4.defs('KTM'+c,'+proj=tmerc +lat_0=38 +lon_0='+l+' +k=1 +x_0=200000 +y_0=600000 +ellps=GRS80 +units=m +no_defs'));return window.proj4;}
@@ -12383,14 +12386,15 @@ function wgFill(root,d,W){const R=wgRows(d,W);if(!R)return;const sumTd=root.quer
     for(let c=0;c<5;c++){const td=cell(r,c);if(!td)continue;wqSet(td,row[c]);td.classList.remove('wq-n','wq-d');td.classList.add('wq-a');if(c===0||c===1||c===4)td.dataset.wg=String(r-1);}}
   for(let c=0;c<5;c++){const td=cell(4,c);if(!td)continue;wqSet(td,R.sum[c]);td.classList.remove('wq-n','wq-d');if(c)td.classList.add('wq-a');}}
 /* ---------- 지도 ---------- */
-function wgHtml(){return '<div class="wg" id="wg"><div class="wg-m"><div class="wg-bar"><button type="button" class="wp-btn wg-auto" data-wg="auto">승인구간마다 자동</button><button type="button" class="wp-btn" data-wg="draw" id="wgDraw">✎ 직접 찍기</button><button type="button" class="wp-btn" data-wg="undo" id="wgUndo">되돌리기</button><button type="button" class="wp-btn" data-wg="clr">모두 지우기</button><span class="sp"></span><span class="wg-hint" id="wgHint"></span></div>'
+function wgHtml(){return '<div class="wg'+(WG_BIG?' big':'')+'" id="wg"><div class="wg-m"><div class="wg-bar"><button type="button" class="wp-btn wg-auto" data-wg="auto">승인구간마다 자동</button><button type="button" class="wp-btn" data-wg="draw" id="wgDraw">✎ 직접 찍기</button><button type="button" class="wp-btn" data-wg="undo" id="wgUndo">되돌리기</button><button type="button" class="wp-btn" data-wg="clr">모두 지우기</button><button type="button" class="wp-btn wg-bg" data-wg="big" id="wgBig">'+(WG_BIG?'✕ 작게':'⛶ 크게 보기')+'</button><span class="sp"></span><span class="wg-hint" id="wgHint"></span></div>'
   +'<div class="wg-map" id="wgMap"><svg id="wgTsv"></svg><svg id="wgSvg"></svg><div class="wg-z"><button type="button" data-wg="zi">＋</button><button type="button" data-wg="zo">−</button><button type="button" data-wg="fit" title="승인구간에 맞춤">⤢</button></div><div class="wg-src">© 브이월드 정사영상 · 탱고 관로</div></div></div>'
   +'<div class="wg-t"><div class="wg-th">구간 표 <small>장표 「작업위치」에 그대로 들어가요</small></div><div id="wgTb"></div></div></div>';}
 function wgMount(){const d=wpCurD(),W=d&&wqW(d);const box=document.getElementById('wg');if(!box||!W)return;const G=wgGeo(d),mp=document.getElementById('wgMap');
   if(G===null){mp.innerHTML='<div class="wg-msg">탱고 사업과 이어져 있지 않아 지도를 그릴 수 없어요</div>';wgTable(d,W);return;}
   if(G===undefined){mp.querySelector('svg').innerHTML='';if(!mp.querySelector('.wg-msg'))mp.insertAdjacentHTML('beforeend','<div class="wg-msg ld">탱고 관로 읽는 중…</div>');wgTable(d,W);return;}
   const msg=mp.querySelector('.wg-msg');if(msg)msg.remove();if(G.err){mp.insertAdjacentHTML('beforeend','<div class="wg-msg">'+esc(G.err)+'</div>');return;}
-  if(WG_UID!==d._uid||!WG_VB){WG_UID=d._uid;WG_TILE={};WG_TVB='';WG_SEL=-1;WG_MODE=false;WG_ST=null;WG_HIST=[];wgFit(G);}wgDraw();wgTable(d,W);}
+  if(window.ResizeObserver&&!mp._ro){mp._ro=new ResizeObserver(()=>{try{wgResize();}catch(_){}});mp._ro.observe(mp);}
+  if(WG_UID!==d._uid||!WG_VB){WG_UID=d._uid;WG_BIG=false;box.classList.remove('big');WG_TILE={};WG_TVB='';WG_SEL=-1;WG_MODE=false;WG_ST=null;WG_HIST=[];wgFit(G);WG_UW=(document.getElementById('wgSvg')||{}).clientWidth||0;}wgDraw();wgTable(d,W);}
 function wgFit(G){const sv=document.getElementById('wgSvg');if(!sv||!G)return;let x0=1e18,y0=1e18,x1=-1e18,y1=-1e18;const add=(x,y)=>{x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y);};
   if(G.Z.length)G.Z.forEach(z=>{add(z.x0,z.y0);add(z.x1,z.y1);});else G.lines.forEach(l=>l.P.forEach(p=>add(p[0],p[1])));if(x0>x1)return;
   G.O=G.O||[x0,y1];const pad=Math.max(25,(x1-x0)*.35,(y1-y0)*.35);let w=x1-x0+pad*2,h=y1-y0+pad*2;const r=Math.max(.3,(sv.clientWidth||600)/(sv.clientHeight||400));if(w/h<r)w=h*r;else h=w/r;
@@ -12448,6 +12452,7 @@ function wgAfter(){wqPage();wqThumb(1);wgDraw();const d=wpCurD();if(d)wgTable(d,
 document.addEventListener('click',e=>{const box=e.target.closest&&e.target.closest('#wg');if(!box)return;const d=wpCurD();if(!d)return;const W=wqW(d),G=wgGeo(d);
   const b=e.target.closest('[data-wg]');if(b){const a=b.dataset.wg;
     if(a==='zi'||a==='zo'){const f=a==='zi'?1/1.4:1.4,c=[WG_VB[0]+WG_VB[2]/2,WG_VB[1]+WG_VB[3]/2];WG_VB=[c[0]-WG_VB[2]*f/2,c[1]-WG_VB[3]*f/2,WG_VB[2]*f,WG_VB[3]*f];wgDraw();return;}
+    if(a==='big'){const w=document.getElementById('wg');const on=!w.classList.contains('big');WG_BIG=on;w.classList.toggle('big',on);b.textContent=on?'✕ 작게':'⛶ 크게 보기';setTimeout(wgResize,30);return;}
     if(a==='fit'){if(G&&!G.err){wgFit(G);wgDraw();}return;}
     if(a==='draw'){WG_MODE=!WG_MODE;WG_ST=null;WG_HOV=null;wgDraw();return;}
     if(a==='auto'){if(!G||G.err)return;const A=wgAuto(G);if(!A.length){toast('승인구간 안에 관로선이 없어요',true);return;}wgSet(d,()=>A);WG_SEL=0;WG_MODE=false;wgAfter();toast('승인구간마다 구간을 나눴어요 — '+A.length+'구간');return;}
@@ -12468,7 +12473,7 @@ document.addEventListener('pointerup',e=>{const D=WG_DRAG;WG_DRAG=null;const mp=
   wgSet(d,Lx=>{const keep=Array.isArray(wqSh(W).seg)&&wqSh(W).seg.length?Lx:[];keep.push({li,a,b,loc:'',lane:'안쪽 차로'});return keep;});
   const O=wgOrder((wgSegs(d,wqW(d))||[]).slice());WG_SEL=O.findIndex(x=>x.li===li&&Math.abs(x.a-a)<1e-6);wgAfter();});
 document.addEventListener('wheel',e=>{const mp=e.target.closest&&e.target.closest('#wgMap');if(!mp||!WG_VB)return;e.preventDefault();const s=wgPt(e),f=e.deltaY>0?1.18:1/1.18;WG_VB=[s[0]-(s[0]-WG_VB[0])*f,s[1]-(s[1]-WG_VB[1])*f,WG_VB[2]*f,WG_VB[3]*f];wgDraw();},{passive:false});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&WG_MODE&&document.getElementById('wg')){if(WG_ST){WG_ST=null;}else WG_MODE=false;wgDraw();}},true);
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!WG_MODE){const w=document.getElementById('wg');if(w&&w.classList.contains('big')){const b=document.getElementById('wgBig');if(b)b.click();e.stopPropagation();return;}}if(e.key==='Escape'&&WG_MODE&&document.getElementById('wg')){if(WG_ST){WG_ST=null;}else WG_MODE=false;wgDraw();}},true);
 window.addEventListener('resize',()=>{try{if(document.getElementById('wgSvg')&&WG_VB){const sv=document.getElementById('wgSvg');WG_VB[3]=WG_VB[2]/Math.max(.3,sv.clientWidth/Math.max(1,sv.clientHeight));wgDraw();}}catch(_){}});
 
 </script>
