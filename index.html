@@ -1711,6 +1711,91 @@ tr.r.wzrow>td{background:#FFFBE6!important;border-top:1.5px solid #E53935;border
 .wp-tgi{border:1px dashed #fda4af;background:#fff8f9;border-radius:10px;padding:10px;margin-bottom:8px}
 .wp-tgi b{font-size:13px;word-break:break-all}.wp-tgi .mt{font-size:11.5px;color:#64748b;margin-top:3px}.wp-tgi .bt{margin-top:8px}
 #wpTgBox>.mt{font-size:12.5px;color:#64748b;padding:10px 0}
+/* ===== BUILD 225 : 작업계획서 장표 편집 ===== */
+#wpEd.wq-on{display:flex;flex-direction:column;overflow:hidden}
+#wpEd .wq-bar{padding:6px 16px;border-top:0;border-bottom:1px solid #eef0f2;gap:6px}
+#wpEd .wq-left{font-size:12.5px;font-weight:800;color:#EA002C;white-space:nowrap}
+#wpEd .wq-left.ok{color:#15803d}
+#wpEd .wq-sx{flex:1;min-height:560px;display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,380px) 178px;border-top:0}
+#wpEd .wq-sx>section{min-height:0;display:flex;flex-direction:column;overflow:hidden}
+#wpEd .wq-g{border-right:1px solid #e2e8f0}
+#wpEd .wq-b{border-right:1px solid #e2e8f0;background:#fff}
+#wpEd .wq-h{display:flex;align-items:center;gap:8px;padding:7px 12px;border-bottom:1px solid #eef0f2;font-size:13px;min-height:42px;flex-wrap:wrap}
+#wpEd .wq-h b{font-size:13.5px;color:#0f172a}
+#wpEd .wq-h small{font-size:11.5px;color:#64748b}
+#wpEd .wq-h .sp{flex:1}
+#wpEd .wq-h .wp-btn{padding:4px 10px;font-size:12px}
+#wpEd .wq-tg{font-size:10.5px;font-weight:800;border-radius:4px;padding:0 6px;border:1px solid #15803d;color:#15803d;white-space:nowrap}
+#wpEd .wq-tg.t{border-color:#1d4ed8;color:#1d4ed8}
+#wpEd .wq-tg.c{border-color:#EA002C;color:#EA002C}
+#wpEd .wq-tg.k{border-color:#c2410c;color:#c2410c}
+#wpEd .wq-stage{flex:1;position:relative;background:#e9edf2;overflow:hidden;min-height:0}
+#wpEd .wq-box{position:absolute;left:50%;top:50%;transform-origin:center}
+#wpEd .wq-note{position:absolute;left:10px;top:8px;z-index:2;background:#eff6ff;border:1px solid #bfdbfe;color:#1d4ed8;border-radius:8px;padding:3px 10px;font-size:11.5px;font-weight:700}
+#wpEd .wq-up{position:absolute;inset:24px;border:2px dashed #93c5fd;background:#eff6ff;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;color:#1d4ed8;line-height:1.7;padding:20px}
+#wpEd .wq-up[data-wq]{cursor:pointer}
+#wpEd .wq-up.over{background:#dbeafe}
+#wpEd .wq-up.ld{opacity:.7;pointer-events:none}
+#wpEd .wq-up b{font-size:15px;color:#0f172a}
+#wpEd .wq-up span{font-size:12.5px}
+/* 장표 (샘플 PPT 그대로 · 화면 전체 표 모양이 새지 않게 막음) */
+#p-wp .wq-pg{position:relative;background:#fff;overflow:hidden;font-family:"Malgun Gothic","맑은 고딕","Apple SD Gothic Neo","Noto Sans KR",sans-serif;color:#000;box-shadow:0 2px 10px rgba(15,23,42,.18);text-align:left;line-height:normal}
+#p-wp .wq-pg .wq-s{position:absolute;box-sizing:border-box;margin:0}
+#p-wp .wq-pg img.wq-s{max-width:none;max-height:none}
+#p-wp .wq-pg .wq-x{position:absolute;inset:0;display:flex;flex-direction:column;overflow:visible;box-sizing:border-box}
+#p-wp .wq-pg p{margin:0;padding:0;line-height:1.2;white-space:pre-wrap;word-break:keep-all;overflow-wrap:anywhere;color:inherit}
+#p-wp .wq-pg table.wq-t{border-collapse:collapse;table-layout:fixed;min-width:0;max-width:none;font-size:inherit;margin:0;background:transparent}
+#p-wp .wq-pg table.wq-t td,#p-wp .wq-pg table.wq-t th{box-sizing:border-box;overflow:hidden;border:0;padding:0;text-align:left;white-space:normal;max-width:none;text-overflow:clip;font-size:inherit;font-weight:inherit;color:inherit;background:transparent;position:static;height:auto;line-height:normal;box-shadow:none}
+#p-wp .wq-pg table.wq-t tr:hover td{background:inherit}
+#wpEd .wq-box .wq-pg td[data-c],#wpEd .wq-box .wq-pg .wq-s[data-s]{cursor:pointer}
+#wpEd .wq-box .wq-pg td[data-c]:hover,#wpEd .wq-box .wq-pg .wq-s[data-s]:hover{outline:1.5px solid #93c5fd;outline-offset:-1.5px}
+#p-wp .wq-pg .wq-n{background-color:rgba(234,0,44,.14)!important;outline:1.5px dashed #EA002C;outline-offset:-1.5px}
+#p-wp .wq-pg .wq-n span{color:#EA002C!important;font-weight:700!important}
+#p-wp .wq-pg .wq-a{box-shadow:inset 0 0 0 999px rgba(37,99,235,.09)}
+#p-wp .wq-pg .wq-on{outline:2.5px solid #1d4ed8!important;outline-offset:-2.5px}
+/* 편집 (파랑) */
+#wpEd .wq-tabs{display:flex;border-bottom:1px solid #e2e8f0;flex:none}
+#wpEd .wq-tabs button{flex:1;border:0;background:#fff;padding:10px 4px 8px;font-weight:700;color:#64748b;border-bottom:3px solid transparent;font-size:13px;cursor:pointer;font-family:inherit}
+#wpEd .wq-tabs button.on{color:#1d4ed8;border-bottom-color:#1d4ed8}
+#wpEd .wq-bb{flex:1;overflow:auto;padding:12px 14px 18px}
+#wpEd .wq-et{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+#wpEd .wq-et b{font-size:15px;color:#0f172a}
+#wpEd .wq-ebox{border:1px solid #e2e8f0;border-radius:10px;padding:10px;margin-bottom:10px;background:#fbfdff}
+#wpEd .wq-ebox .lb{display:flex;justify-content:space-between;gap:6px;font-weight:800;font-size:13px;margin-bottom:8px;color:#0f172a}
+#wpEd .wq-ebox .lb em{font-style:normal;font-size:11.5px;color:#EA002C;white-space:nowrap}
+#wpEd .wq-ebox .lb em.a{color:#2563eb}
+#wpEd .wq-tools{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px}
+#wpEd .wq-tools .wp-btn{padding:4px 8px;font-size:12px}
+#wpEd .wq-ebox textarea{width:100%;box-sizing:border-box;border:1px solid #93c5fd;border-radius:8px;padding:8px 10px;font-family:inherit;font-size:13.5px;line-height:1.5;resize:vertical;background:#fff}
+#wpEd .wq-row{display:flex;gap:6px;margin-top:8px}
+#wpEd .wq-row .sp{flex:1}
+#wpEd .wq-nt{font-size:12px;color:#64748b;line-height:1.7;margin-bottom:6px}
+#wpEd .wq-sub{font-size:12px;font-weight:800;color:#475569;margin:12px 0 6px}
+#wpEd .wq-chips{display:flex;flex-wrap:wrap;gap:5px}
+#wpEd .wq-chip{border-radius:999px;padding:3px 10px;font-size:12px;font-weight:700;border:1px solid;cursor:pointer;font-family:inherit}
+#wpEd .wq-chip.n{background:#fff1f2;border-color:#fda4af;color:#be123c}
+#wpEd .wq-chip.d{background:#f0fdf4;border-color:#86efac;color:#15803d}
+#wpEd .wq-chip.a{background:#eff6ff;border-color:#bfdbfe;color:#1d4ed8}
+#wpEd .wq-chip.on{box-shadow:0 0 0 2px #1d4ed8}
+#wpEd .wq-bd{display:block;padding:0}
+#wpEd .wq-bd .g{margin-bottom:16px}
+/* 장표 목록 (노랑) */
+#wpEd .wq-l{background:#fff}
+#wpEd .wq-l .wq-h .wq-tb{margin-left:auto;padding:2px 8px;font-size:11px}
+#wpEd .wq-ls{flex:1;overflow:auto;padding:8px 7px;display:flex;flex-direction:column;gap:8px}
+#wpEd .wq-th{border:2px solid transparent;border-radius:9px;padding:5px;background:#fff;display:block;width:100%;cursor:pointer;font-family:inherit;text-align:left}
+#wpEd .wq-th:hover{border-color:#fde68a}
+#wpEd .wq-th.on{border-color:#FFB400;background:#fffbeb}
+#wpEd .wq-th .mini{width:144px;overflow:hidden;margin:0 auto;border:1px solid #e5e7eb;position:relative;background:#fff;pointer-events:none}
+#wpEd .wq-th .mini .wq-pg{transform:scale(.24);transform-origin:0 0;position:absolute;left:0;top:0;box-shadow:none}
+#wpEd .wq-th .cap{display:flex;align-items:center;gap:4px;margin-top:5px;font-size:11.5px;font-weight:700;color:#1e293b}
+#wpEd .wq-th .cap .wq-nn{width:18px;height:18px;border-radius:50%;background:#e2e8f0;font-size:10px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+#wpEd .wq-th.on .cap .wq-nn{background:#FFB400}
+#wpEd .wq-th .cap .wq-tt{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+#wpEd .wq-th .cap .wq-c{margin-left:auto;font-size:10.5px;border-radius:9px;padding:0 6px;background:#fee2e2;color:#EA002C;white-space:nowrap}
+#wpEd .wq-th .cap .wq-c.ok{background:#dcfce7;color:#15803d}
+@media (max-width:1400px){#wpEd .wq-sx{grid-template-columns:minmax(0,1fr) minmax(280px,330px) 160px}#wpEd .wq-th .mini{width:128px}#wpEd .wq-th .mini .wq-pg{transform:scale(.2133)}}
+
 /* ===== BUILD 149 : 측량예정일 → 진행 단계 고르기 ===== */
 .tc2-grid .kv.jinpick{cursor:pointer;}
 .tc2-grid .kv.jinpick .v{color:#1d4ed8;text-decoration:underline dotted #93c5fd;text-underline-offset:3px;}
@@ -4058,7 +4143,7 @@ body.swc-drag,body.swc-drag *{cursor:col-resize!important;user-select:none!impor
    BUILD 140: 사업 공정관리 — 측량방법(전체·실시간·탐사)을 공정판 카드 안, 「전체 물량」 제목 앞으로
    BUILD 141: 진행 단계에 「정산진행중」 추가 (정위치DB 와 완료 사이) — 일은 끝났는데 정산상황이 정산완료가 아닌 건
    ======================================================================== */
-const BUILD_NO='224';
+const BUILD_NO='225';
 const LEAD=2;   /* 표 맨 앞 고정 칸 수 : 체크바 + 순번 */
 document.getElementById('buildTag').textContent='BUILD '+BUILD_NO;
 
@@ -11846,13 +11931,13 @@ function wpTgLink(id){const x=WP_TG&&WP_TG.list&&WP_TG.list.find(y=>String(y.id)
 /* ---------- 가운데 : 작업계획서 편집 칸 (BUILD 223 · 예전 관리 창) ---------- */
 var WP_CUR=null;   /* 예전 관리 창 호환 (항상 null) */
 function wpCurD(){return WP_SEL?DATA.find(x=>x._uid===WP_SEL)||null:null;}
-function wpManage(uid,focus){const d=DATA.find(x=>x._uid===uid);if(!d)return;if(!wpOf(d)){toast('작업계획서가 없는 사업이에요',true);return;}WP_MSG='';wpSelSet(uid);
+function wpManage(uid,focus){const d=DATA.find(x=>x._uid===uid);if(!d)return;if(!wpOf(d)){toast('작업계획서가 없는 사업이에요',true);return;}WP_MSG='';if(focus){WQ_FORCE='ap';WQ_TAB='ap';}wpSelSet(uid);
   try{const cp=document.getElementById('cardPop');if(cp&&!cp.classList.contains('hide'))closeCard();}catch(_){}try{gwClose();}catch(_){}
   goTab('wp');if(WPF!=='all'&&!wpList().some(x=>x._uid===uid)){WPF='all';wpRender();}
   setTimeout(()=>{const it=document.querySelector('#wpLs .wp-li.sel');if(it)it.scrollIntoView({block:'nearest'});const e=document.getElementById('wpEd');if(e)e.scrollTop=0;if(focus){const i=document.querySelector('#wpEd [data-wpf2="'+focus+'"]');if(i)i.focus();}},60);}
 function wpLogAt(W,s){const x=(W.log||[]).find(l=>l.s===s);return x?x:null;}
 function wpManageDraw(){wpEdDraw();}
-function wpEdDraw(){const P=document.getElementById('wpEd');if(!P)return;const d=wpCurD(),W=d&&wpOf(d);
+function wpEdDraw224(){/* BUILD 225부터 안 씀 — js225 wpEdDraw */const P=document.getElementById('wpEd');if(!P)return;const d=wpCurD(),W=d&&wpOf(d);
   if(!W){P.innerHTML='<div class="wp-ee"><b>왼쪽 목록에서 사업을 고르세요</b><span>고른 사업의 작업계획서를 여기에서 관리하고 편집해요</span><div class="bt"><button type="button" class="wp-btn" data-wp-act="tg">탱고 대상 보기</button><button type="button" class="wp-btn pri" data-wp-act="add">＋ 사업 골라 추가</button></div></div>';return;}
   const st=W.st,Lk=tgLinkOf(d),A=wpaOf(d),stp=['draft','edit','sub','ok'],ci=st==='rej'?2:stp.indexOf(st);
   const lg=s=>{const x=wpLogAt(W,s);return x?(tgMd(x.at)+' '+esc(x.by||'')):'';};
@@ -11884,11 +11969,11 @@ function wpEdDraw(){const P=document.getElementById('wpEd');if(!P)return;const d
   h+='<div class="ft"><button type="button" class="wp-btn" data-wpa2="del" style="color:#be123c">작업계획서 빼기</button>'+B.map(b=>'<button type="button" class="wp-btn '+b[2]+'" data-wpa2="'+b[0]+'">'+b[1]+'</button>').join('')+'<span class="sp"></span><span class="nt">'+(st==='ok'?'승인됨 · 「작」 초록 · 후측량 작업자 배치 가능 · 탱고 빨간불 해제':'승인하면 「작」 초록 · 후측량 작업자 배치 가능 · 탱고 빨간불 해제')+'</span>'+R.map(b=>'<button type="button" class="wp-btn '+b[2]+'" data-wpa2="'+b[0]+'">'+b[1]+'</button>').join('')+'</div>';
   h+='<div class="wp-sh"><div class="wp-shh"><b>장표 편집</b><span>SK 「작업계획서 작성 Guide」 #2 순서 · 세로 A4</span><span class="nx">장표 내용 편집은 다음 빌드부터 여기에서 해요</span></div><div class="wp-shg">'+WP_SHEETS.map((x,i)=>'<div class="wp-sc"><span class="no">'+(i+1)+'</span><b>'+x[0]+'</b><span class="tg" style="--c:'+x[2]+'">'+x[1]+'</span></div>').join('')+'</div></div>';
   const fa=document.activeElement,fk=fa&&fa.dataset&&fa.dataset.wpf2;P.innerHTML=h;if(fk){const i=P.querySelector('[data-wpf2="'+fk+'"]');if(i&&!i.disabled)i.focus();}}
-function wpField(e){const k=e.target&&e.target.dataset&&e.target.dataset.wpf2;const d=wpCurD();if(!k||!d)return;const W=wpOf(d);if(!W)return;const v=String(e.target.value||'').trim();if((W[k]||'')===v)return;W[k]=v;WP_MSG='';wpSave(d,W,null,null,true);}
+function wpField(e){try{wqFlush();}catch(_){}const k=e.target&&e.target.dataset&&e.target.dataset.wpf2;const d=wpCurD();if(!k||!d)return;const W=wpOf(d);if(!W)return;const v=String(e.target.value||'').trim();if((W[k]||'')===v)return;W[k]=v;WP_MSG='';wpSave(d,W,null,null,true);}
 function wpGo(d,W,to,memo){const from=W.st;W.st=to;wpSave(d,W,to,memo||(WP_ST[from]?WP_ST[from].n+' → '+WP_ST[to].n:''));}
-function wpPopClick(e){const b=e.target.closest&&e.target.closest('[data-wpa2]');if(!b)return;const a=b.dataset.wpa2,d=wpCurD();if(!d)return;const W=wpOf(d);
+function wpPopClick(e){const b=e.target.closest&&e.target.closest('[data-wpa2]');if(!b)return;try{wqFlush();}catch(_){}const a=b.dataset.wpa2,d=wpCurD();if(!d)return;const W=wpOf(d);
   const val=k=>{const i=document.querySelector('#wpEd [data-wpf2="'+k+'"]');return i?String(i.value||'').trim():'';};
-  const need=(k,msg)=>{WP_MSG=msg;wpManageDraw();const i=document.querySelector('#wpEd [data-wpf2="'+k+'"]');if(i)i.focus();};
+  const need=(k,msg)=>{WP_MSG=msg;WQ_TAB='ap';wpManageDraw();const i=document.querySelector('#wpEd [data-wpf2="'+k+'"]');if(i)i.focus();};
     if(a==='card'){try{openCard(d._id);}catch(_){}return;}
   if(a==='apick'){const f=document.getElementById('wpAF');if(f){f.onchange=()=>{const x=f.files&&f.files[0];f.value='';if(x)wpaPut(d,x).then(wpEdDraw);};f.click();}return;}
   if(a==='aview'){wpaView(d);return;}
@@ -11897,7 +11982,8 @@ function wpPopClick(e){const b=e.target.closest&&e.target.closest('[data-wpa2]')
   WP_MSG='';
   if(a==='edit'){wpGo(d,W,'edit');return;}
   if(a==='draft'){wpGo(d,W,'draft');return;}
-  if(a==='sub'){if(!W.subAt)W.subAt=wpToday();wpGo(d,W,'sub',(W.st==='rej'?'보완 후 다시 제출':'제출')+' · '+W.subAt);toast('제출 처리했어요 — 승인대기');return;}
+  if(a==='sub'){const go=()=>{if(!W.subAt)W.subAt=wpToday();wpGo(d,W,'sub',(W.st==='rej'?'보완 후 다시 제출':'제출')+' · '+W.subAt);toast('제출 처리했어요 — 승인대기');};
+    let nl=0;try{nl=wqLeft(d);}catch(_){}if(nl>0){askConfirm('장표에 아직 채우지 않은 곳이 '+nl+'곳 있어요.\n\n그래도 제출 처리할까요?',go,{title:'제출 처리',ok:'그래도 제출'});return;}go();return;}
   if(a==='rej'){if(!W.rejWhy)return need('rejWhy','반려 사유를 넣어 주세요');W.rejAt=wpToday();wpGo(d,W,'rej',W.rejWhy);toast('반려 처리했어요');return;}
   if(a==='ok'){if(!W.okNo)return need('okNo','승인번호를 넣어 주세요');if(!W.okAt)W.okAt=wpToday();
     const go=()=>{wpGo(d,W,'ok','승인번호 '+W.okNo+' · '+W.okAt);toast('승인 처리했어요 — 후측량 작업자 배치 가능');};
@@ -11925,7 +12011,7 @@ document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest
   const r=document.getElementById('wpRoot');if(!r||!r.contains(e.target))return;
   const f=e.target.closest('[data-wpf]');if(f){WPF=WPF===f.dataset.wpf&&f.dataset.wpf!=='all'?'all':f.dataset.wpf;wpListDraw();return;}
   const co=e.target.closest('[data-wp-card]');if(co){e.preventDefault();const d=DATA.find(x=>x._uid===co.dataset.wpCard);if(d){try{openCard(d._id);}catch(_){}}return;}/* [BUILD 224] */
-  const sl=e.target.closest('[data-wp-sel]');if(sl){if(sl.dataset.wpSel!==WP_SEL){WP_MSG='';wpSelSet(sl.dataset.wpSel);wpListDraw();wpEdDraw();const ed=document.getElementById('wpEd');if(ed)ed.scrollTop=0;}return;}
+  const sl=e.target.closest('[data-wp-sel]');if(sl){if(sl.dataset.wpSel!==WP_SEL){try{wqFlush();}catch(_){}WP_MSG='';wpSelSet(sl.dataset.wpSel);wpListDraw();wpEdDraw();const ed=document.getElementById('wpEd');if(ed)ed.scrollTop=0;}return;}
   if(e.target.closest('#wpEd'))wpPopClick(e);},true);
 document.addEventListener('input',e=>{if(e.target&&e.target.id==='wpQ'){WPQ=e.target.value;clearTimeout(window._wpQT);window._wpQT=setTimeout(wpListDraw,200);}});
 (function(){const R=document.getElementById('wpRoot');if(!R)return;
@@ -11937,6 +12023,230 @@ document.addEventListener('input',e=>{if(e.target&&e.target.id==='wpQ'){WPQ=e.ta
 setInterval(()=>{try{if(!DATA.length)return;const s=wpSig();if(s===WP_SIG)return;WP_SIG=s;wpNav();const p=document.getElementById('p-wp');if(p&&p.classList.contains('on')){const a=document.activeElement;wpListDraw();if(!(a&&a.closest&&a.closest('#wpEd')&&a.tagName!=='BUTTON'))wpEdDraw();}try{tgWzRefresh();}catch(_){}}catch(_){}},4000);
 setInterval(()=>{const p=document.getElementById('p-wp');if(p&&p.classList.contains('on')&&!document.hidden)wpTgLoad(false).then(()=>{wpTgBtn();wpTgDraw();});},60000);
 setTimeout(()=>{try{WP_SIG=wpSig();wpNav();if(wpRows().length)wpPubSoon();}catch(_){}},3000);
+
+/* ======================= BUILD 225 : 작업계획서 장표 편집 (샘플 양식 그대로) =======================
+   · 양식 = 「통합 작업계획서」 샘플 PPTX를 브라우저에서 읽어 장표 HTML로 바꿔 공용 파일 'wpt:tpl'에 저장 (모든 PC가 같이 씀)
+   · 화면 (가운데 편집 칸) : 단계 · 버튼 줄 / [장표 한 장(빨강 = 채울 곳, 파랑 = 자동)] [편집 · 일정·승인 · 이력] [장표 목록(세로 미리보기)]
+   · 사업별 내용 = 숨김 칸 「작업계획서」 JSON 의 sh = {e:{'장|칸':글}, y:{'장|칸':{d,b,al,c}}, p:{'장|칸':'wpp:…'}}
+   · 사진 = 공용 파일 'wpp:<id>' (긴 변 1600px JPG)
+   · 렌더에서 부르는 전역은 var (BUILD 210 교훈) */
+var WQ_FORCE=null,WQ_K='wpt:tpl',WQ=null,WQ_AT=0,WQ_URL=[],WQ_BUSY=false,WQ_ERR='',WQ_CUR=0,WQ_SEL=null,WQ_TAB='ed',WQ_PW=null,WQ_ST=null,WQ_PIC={},WQ_UID=null;
+var WQ_META=[['통합 작업계획서 (갑지)','자동',''],['작업개요','자동 + 표준',''],['신호수 · 작업지휘자 지정','표준',''],['작업방법 · 절차','표준',''],['위험요인 선정 · 예방대책','확인','k'],['작업계획도 (전체)','탱고','t'],['작업계획도 (전체) 로드뷰','캡처','c'],['작업계획도 1-1','탱고','t'],['1-1 로드뷰','캡처','c'],['작업계획도 1-2','탱고','t'],['1-2 로드뷰','캡처','c'],['작업계획도 1-3','탱고','t'],['1-3 로드뷰','캡처','c'],['이동측량 안전 배치 상세','표준',''],['특별안전보건교육 ①','자동 첨부',''],['특별안전보건교육 ②','자동 첨부',''],['특별안전보건교육 ③','자동 첨부',''],['특별안전보건교육 ④','자동 첨부',''],['특별안전보건교육 ⑤','자동 첨부',''],['특별안전보건교육 ⑥','자동 첨부','']];
+/* 채울 곳 (샘플 양식의 칸 번호 기준) — a: 자동 값 종류 / n: 꼭 채울 곳 / i: 사진 */
+var WQ_FL=(function(){const A=(p,s,l,a,v)=>({p,s,l,st:'auto',a,v}),N=(p,s,l)=>({p,s,l,st:'need'}),I=(p,s,l)=>({p,s,l,st:'need',img:1});return [
+  A(0,'c:2.17.5','현장명','work'),N(0,'c:2.18.5','고위험 작업명'),A(0,'c:2.7.0','건설기계 (방호차)','fix','방호차 (1대)'),A(0,'c:2.19.14','작성일자','date'),N(0,'c:2.19.23','위험등급'),A(0,'c:2.20.14','작성자','by'),N(0,'c:2.21.14','검토자 1 (도급사 관리감독자)'),N(0,'c:2.22.14','협조자 1 (도급사 안전관리자)'),N(0,'c:2.23.14','승인자 (지사장)'),
+  N(1,'c:2.2.1','국소명'),N(1,'c:2.4.1','작업 시작'),N(1,'c:2.4.3','작업 종료'),A(1,'c:3.1.1','1구간 위치','fix','승인구간 시점 ~ 종점'),A(1,'c:3.1.2','1구간 길이','zlen'),N(1,'c:3.1.3','1구간 맨홀'),A(1,'c:3.4.1','계 · 위치','area'),A(1,'c:3.4.2','계 · 길이','zlen'),A(1,'c:3.4.3','계 · 전체 관로','tlen'),A(1,'c:3.4.4','계 · 비율','rate'),N(1,'c:2.6.1','지장물'),N(1,'c:2.7.3','도로형태'),
+  N(2,'c:2.1.1','신호수 (전원 각각)'),N(2,'c:2.3.1','작업지휘자 (소속 · 성명 · 연락처)'),
+  N(3,'c:4.1.1','작업총괄'),N(3,'c:4.2.1','측량 (2명)'),N(3,'c:4.3.1','신호수 · 후방 (2명)'),N(3,'c:4.4.1','신호수 · 전방 (1명)'),
+  A(5,'c:18.1.1','1-1 범위','fix','승인구간 시점 ~ 종점'),A(5,'c:18.1.2','1-1 길이','zlen'),
+  I(6,'s:9','② 교차로 로드뷰'),I(6,'s:11','③ 종점 로드뷰'),I(8,'s:9','② 1-1 종점 로드뷰'),I(10,'s:7','① 동측 직진 진입'),I(10,'s:9','② 북측 교차도로 진입'),I(10,'s:11','③ 남측 교차도로 진입'),I(10,'s:13','④ 반대편 좌회전 진입'),I(12,'s:7','① 1-3 시점'),I(12,'s:9','② 1-3 종점')];})();
+var WQ_FM=(function(){const m={};WQ_FL.forEach(f=>{m[f.p+'|'+f.s]=f;});return m;})();
+function wqK(f){return f.p+'|'+f.s;}
+/* ---------- PPTX → 장표 HTML (BUILD 225 · 서버에서 쓰던 변환기를 옮김) ---------- */
+async function wqZip(){if(window.JSZip)return window.JSZip;await new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js';s.onload=res;s.onerror=()=>rej(new Error('PPT 읽기 도구(JSZip)를 못 불러왔어요 — 인터넷 연결을 확인해 주세요'));document.head.appendChild(s);});return window.JSZip;}
+function wqKid(el,n){if(!el)return null;for(const c of el.children)if(c.localName===n)return c;return null;}
+function wqKids(el,n){return el?[...el.children].filter(c=>c.localName===n):[];}
+function wqDes(el,n){if(!el)return null;return el.getElementsByTagNameNS('*',n)[0]||null;}
+async function wqConv(buf,prog){const JSZip=await wqZip();const zip=await JSZip.loadAsync(buf);const P=new DOMParser();
+  const xml=async p=>{const f=zip.file(p);if(!f)return null;return P.parseFromString(await f.async('string'),'application/xml');};
+  const rels=async p=>{const m={};const x=await xml(p);if(!x)return m;for(const r of x.getElementsByTagNameNS('*','Relationship'))m[r.getAttribute('Id')]=r.getAttribute('Target');return m;};
+  const pres=await xml('ppt/presentation.xml');if(!pres)throw new Error('PPTX 파일이 아니에요');
+  const sz=wqDes(pres,'sldSz'),CX=+sz.getAttribute('cx'),CY=+sz.getAttribute('cy');const PX=600/CX,PT=PX*12700,PH=Math.round(CY*PX);
+  const theme={};{const t=await xml('ppt/theme/theme1.xml');const cs=t&&wqDes(t,'clrScheme');if(cs)for(const el of cs.children){const c=el.children[0];if(c)theme[el.localName]=c.localName==='srgbClr'?c.getAttribute('val'):(c.getAttribute('lastClr')||'000000');}}
+  const AL={tx1:'dk1',bg1:'lt1',tx2:'dk2',bg2:'lt2'};
+  const mod=(hex,el)=>{let r=parseInt(hex.slice(0,2),16),g=parseInt(hex.slice(2,4),16),b=parseInt(hex.slice(4,6),16);for(const m of el.children){const v=(+(m.getAttribute('val')||100000))/100000;const n=m.localName;if(n==='lumMod'||n==='shade'){r*=v;g*=v;b*=v;}else if(n==='lumOff'){r+=255*v;g+=255*v;b+=255*v;}else if(n==='tint'){r=255-(255-r)*v;g=255-(255-g)*v;b=255-(255-b)*v;}}
+    const cl=x=>Math.max(0,Math.min(255,Math.round(x)));return [cl(r),cl(g),cl(b)];};
+  const clr=c=>{if(!c)return null;const n=c.localName;let base=null;if(n==='srgbClr')base=c.getAttribute('val');else if(n==='schemeClr'){const v=c.getAttribute('val');base=theme[AL[v]||v]||'000000';}else if(n==='sysClr')base=c.getAttribute('lastClr')||'000000';else if(n==='prstClr')base={black:'000000',white:'FFFFFF',red:'FF0000'}[c.getAttribute('val')]||'000000';else return null;
+    const [r,g,b]=mod(base,c);const a=wqKid(c,'alpha');return a?'rgba('+r+','+g+','+b+','+((+a.getAttribute('val'))/100000).toFixed(2)+')':'#'+[r,g,b].map(x=>x.toString(16).padStart(2,'0')).join('');};
+  const color=pa=>{if(!pa)return null;const s=wqKid(pa,'solidFill');if(!s)return wqKid(pa,'noFill')?'none':null;return clr(s.children[0]);};
+  const line=ln=>{if(!ln)return null;if(wqKid(ln,'noFill'))return 'none';const c=color(ln)||'#000';const w=Math.max(.6,(+(ln.getAttribute('w')||12700))*PX);const d=wqKid(ln,'prstDash');return w.toFixed(1)+'px '+(d&&d.getAttribute('val')&&d.getAttribute('val')!=='solid'?'dashed':'solid')+' '+c;};
+  const E=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+  const text=(tb,defsz,sc)=>{let o='';for(const p of wqKids(tb,'p')){const pPr=wqKid(p,'pPr');const al={ctr:'center',r:'right',just:'justify',dist:'justify'}[pPr&&pPr.getAttribute('algn')]||'left';let sp='';
+      if(pPr){const ls=wqDes(wqKid(pPr,'lnSpc'),'spcPct');if(ls)sp+='line-height:'+((+ls.getAttribute('val'))/100000*1.2).toFixed(2)+';';const sb=wqDes(wqKid(pPr,'spcBef'),'spcPts');if(sb)sp+='margin-top:'+((+sb.getAttribute('val'))/100*PT).toFixed(1)+'px;';if(pPr.getAttribute('marL'))sp+='padding-left:'+((+pPr.getAttribute('marL'))*PX).toFixed(1)+'px;';if(pPr.getAttribute('indent'))sp+='text-indent:'+((+pPr.getAttribute('indent'))*PX).toFixed(1)+'px;';}
+      let runs='',mx=0;for(const r of p.children){const n=r.localName;if(n==='br'){runs+='<br>';continue;}if(n!=='r'&&n!=='fld')continue;const rp=wqKid(r,'rPr'),t=wqKid(r,'t');const tx=t?t.textContent:'';
+        const z=(rp&&rp.getAttribute('sz')?(+rp.getAttribute('sz'))/100:defsz)*sc;mx=Math.max(mx,z);let st='font-size:'+(z*PT).toFixed(1)+'px;';
+        if(rp){if(rp.getAttribute('b')==='1')st+='font-weight:700;';if(rp.getAttribute('i')==='1')st+='font-style:italic;';const u=rp.getAttribute('u');if(u&&u!=='none')st+='text-decoration:underline;';const c=color(rp);if(c&&c!=='none')st+='color:'+c+';';const h=wqKid(rp,'highlight');if(h&&h.children[0]){const hc=clr(h.children[0]);if(hc)st+='background:'+hc+';';}}
+        runs+='<span style="'+st+'">'+E(tx).replace(/  /g,' &nbsp;')+'</span>';}
+      if(!mx){const ep=wqKid(p,'endParaRPr');mx=(ep&&ep.getAttribute('sz')?(+ep.getAttribute('sz'))/100:defsz)*sc;}
+      o+='<p style="text-align:'+al+';font-size:'+(mx*PT).toFixed(1)+'px;'+sp+'">'+(runs||'&nbsp;')+'</p>';}return o;};
+  const xf=el=>{const x=wqDes(el,'xfrm');const o=wqKid(x,'off'),e=wqKid(x,'ext');return {x:(+o.getAttribute('x'))*PX,y:(+o.getAttribute('y'))*PX,w:(+e.getAttribute('cx'))*PX,h:(+e.getAttribute('cy'))*PX,rot:(+(x.getAttribute('rot')||0))/60000,flip:x.getAttribute('flipH')==='1'};};
+  const f1=v=>(+v).toFixed(1);
+  const table=(gf,k)=>{const X=xf(gf),tbl=wqDes(gf,'tbl');const cols=wqKids(wqKid(tbl,'tblGrid'),'gridCol').map(c=>(+c.getAttribute('w'))*PX);const W=cols.reduce((a,b)=>a+b,0);
+    let o='<div class="wq-s" style="left:'+f1(X.x)+'px;top:'+f1(X.y)+'px;width:'+f1(W)+'px"><table class="wq-t" style="width:'+f1(W)+'px"><colgroup>'+cols.map(c=>'<col style="width:'+f1(c)+'px">').join('')+'</colgroup>';
+    wqKids(tbl,'tr').forEach((tr,ri)=>{o+='<tr style="height:'+f1((+tr.getAttribute('h'))*PX)+'px">';wqKids(tr,'tc').forEach((tc,ci)=>{if(tc.getAttribute('hMerge')==='1'||tc.getAttribute('vMerge')==='1')return;const pr=wqKid(tc,'tcPr');let st='',at='';
+        if(tc.getAttribute('gridSpan'))at+=' colspan="'+tc.getAttribute('gridSpan')+'"';if(tc.getAttribute('rowSpan'))at+=' rowspan="'+tc.getAttribute('rowSpan')+'"';
+        if(pr){[['left','lnL'],['right','lnR'],['top','lnT'],['bottom','lnB']].forEach(([sd,tg])=>{const l=line(wqKid(pr,tg));if(l)st+='border-'+sd+':'+l+';';});const f=color(pr);if(f&&f!=='none')st+='background:'+f+';';
+          st+='padding:'+f1((+(pr.getAttribute('marT')||45720))*PX)+'px '+f1((+(pr.getAttribute('marR')||91440))*PX)+'px '+f1((+(pr.getAttribute('marB')||45720))*PX)+'px '+f1((+(pr.getAttribute('marL')||91440))*PX)+'px;';st+='vertical-align:'+({ctr:'middle',b:'bottom'}[pr.getAttribute('anchor')]||'top')+';';}
+        o+='<td'+at+' data-c="'+k+'.'+ri+'.'+ci+'" style="'+st+'">'+text(wqKid(tc,'txBody'),18,1)+'</td>';});o+='</tr>';});return o+'</table></div>';};
+  const refc=r=>r&&r.children[0]?clr(r.children[0]):null;
+  const shape=(sp,k)=>{const X=xf(sp),spPr=wqKid(sp,'spPr');let st='left:'+f1(X.x)+'px;top:'+f1(X.y)+'px;width:'+f1(X.w)+'px;height:'+f1(X.h)+'px;';if(X.rot)st+='transform:rotate('+X.rot.toFixed(1)+'deg);';
+    const geo=wqKid(spPr,'prstGeom'),g=geo?geo.getAttribute('prst'):'rect';let inner='';const sty=wqKid(sp,'style');
+    if(g==='line'||g==='straightConnector1'){const l=(line(wqKid(spPr,'ln'))||'1px solid #000').split(' ');inner='<svg viewBox="0 0 '+f1(Math.max(X.w,1))+' '+f1(Math.max(X.h,1))+'" width="100%" height="100%" style="position:absolute;inset:0;overflow:visible"><line x1="0" y1="0" x2="'+f1(X.w)+'" y2="'+f1(X.h)+'" stroke="'+l[l.length-1]+'" stroke-width="'+parseFloat(l[0])+'"/></svg>';if(X.flip)st+='transform:scaleX(-1);';}
+    else if(/^(rightArrow|leftArrow|downArrow|upArrow|triangle|chevron)$/.test(g)){const PG={rightArrow:'0,25 60,25 60,0 100,50 60,100 60,75 0,75',leftArrow:'100,25 40,25 40,0 0,50 40,100 40,75 100,75',downArrow:'25,0 75,0 75,60 100,60 50,100 0,60 25,60',upArrow:'25,100 75,100 75,40 100,40 50,0 0,40 25,40',triangle:'50,0 100,100 0,100',chevron:'0,0 70,0 100,50 70,100 0,100 30,50'}[g];
+      let f=color(spPr);if(f==null&&sty)f=refc(wqKid(sty,'fillRef'));inner='<svg viewBox="0 0 100 100" preserveAspectRatio="none" width="100%" height="100%" style="position:absolute;inset:0"><polygon points="'+PG+'" fill="'+(f&&f!=='none'?f:'none')+'"/></svg>';}
+    else{let f=color(spPr);if(f==null&&sty){const fr=wqKid(sty,'fillRef');if(fr&&fr.getAttribute('idx')!=='0')f=refc(fr);}if(f&&f!=='none')st+='background:'+f+';';
+      let l=line(wqKid(spPr,'ln'));if(l==null&&sty){const lr=wqKid(sty,'lnRef');if(lr&&lr.getAttribute('idx')!=='0'&&refc(lr))l='0.8px solid '+refc(lr);}if(l&&l!=='none')st+='border:'+l+';';
+      st+=({ellipse:'border-radius:50%;',roundRect:'border-radius:8px;',flowChartAlternateProcess:'border-radius:6px;'}[g]||'');}
+    const tb=wqKid(sp,'txBody');let tx='';
+    if(tb&&tb.textContent.trim()){const bp=wqKid(tb,'bodyPr');let sc=1;const na=wqKid(bp,'normAutofit');if(na&&na.getAttribute('fontScale'))sc=(+na.getAttribute('fontScale'))/100000;
+      const ins=(a,d)=>f1((+(bp.getAttribute(a)||d))*PX);const va={ctr:'center',b:'flex-end'}[bp.getAttribute('anchor')]||'flex-start';const fc=sty?refc(wqKid(sty,'fontRef')):null;
+      tx='<div class="wq-x" style="padding:'+ins('tIns',45720)+'px '+ins('rIns',91440)+'px '+ins('bIns',45720)+'px '+ins('lIns',91440)+'px;justify-content:'+va+';'+(bp.getAttribute('wrap')==='none'?'white-space:nowrap;':'')+(fc?'color:'+fc+';':'')+'">'+text(tb,18,sc)+'</div>';}
+    return '<div class="wq-s" data-s="'+k+'" style="'+st+'">'+inner+tx+'</div>';};
+  const IMG=[],IMK={};
+  const pic=async(pe,k,base,rl)=>{const X=xf(pe);const bl=wqDes(pe,'blip');if(!bl)return '';const rid=bl.getAttributeNS('http://schemas.openxmlformats.org/officeDocument/2006/relationships','embed');const tg=rl[rid];if(!tg)return '';
+    const path=new URL(tg,'http://x/'+base).pathname.slice(1);const sr=wqDes(pe,'srcRect');const cr=sr?['l','t','r','b'].map(a=>(+(sr.getAttribute(a)||0))/100000):null;const key=path+'|'+(cr?cr.join(','):'');
+    if(!(key in IMK)){IMK[key]=-1;try{const f=zip.file(path);if(f){const bm=await createImageBitmap(await f.async('blob'));let sx=0,sy=0,sw=bm.width,sh=bm.height;if(cr&&cr.some(Boolean)){sx=bm.width*cr[0];sy=bm.height*cr[1];sw=bm.width*(1-cr[0]-cr[2]);sh=bm.height*(1-cr[1]-cr[3]);}
+          const tw=Math.max(40,Math.min(1300,Math.round(X.w*2.2))),w=Math.min(Math.round(sw),tw),h=Math.max(1,Math.round(sh*w/sw));const cv=document.createElement('canvas');cv.width=w;cv.height=h;const cx=cv.getContext('2d');cx.drawImage(bm,sx,sy,sw,sh,0,0,w,h);
+          let al=false;if(/\.png$/i.test(path)){const D=cx.getImageData(0,0,w,h).data;for(let i=3;i<D.length;i+=64)if(D[i]<250){al=true;break;}}IMK[key]=IMG.length;IMG.push(al?cv.toDataURL('image/png'):cv.toDataURL('image/jpeg',0.72));}}catch(e){}}
+    if(IMK[key]<0)return '';const tr=[];if(X.rot)tr.push('rotate('+X.rot.toFixed(1)+'deg)');if(X.flip)tr.push('scaleX(-1)');let st='left:'+f1(X.x)+'px;top:'+f1(X.y)+'px;width:'+f1(X.w)+'px;height:'+f1(X.h)+'px;'+(tr.length?'transform:'+tr.join(' ')+';':'');
+    const l=line(wqKid(wqKid(pe,'spPr'),'ln'));if(l&&l!=='none')st+='outline:'+l+';outline-offset:-'+l.split(' ')[0]+';';return '<img class="wq-s" style="'+st+'" src="IMG:'+IMK[key]+'" alt="">';};
+  const pr=await rels('ppt/_rels/presentation.xml.rels');const ids=wqKids(wqDes(pres,'sldIdLst'),'sldId').map(s=>s.getAttributeNS('http://schemas.openxmlformats.org/officeDocument/2006/relationships','id'));
+  const pages=[];for(let i=0;i<ids.length;i++){const base='ppt/'+pr[ids[i]];const sx=await xml(base);const nm=base.split('/').pop();const rl=await rels(base.replace(nm,'_rels/'+nm+'.rels'));const tree=wqDes(sx,'spTree');let o='';let k=0;
+    for(const el of tree.children){const n=el.localName;try{if(n==='graphicFrame'&&wqDes(el,'tbl'))o+=table(el,k);else if(n==='sp'||n==='cxnSp')o+=shape(el,k);else if(n==='pic')o+=await pic(el,k,base,rl);}catch(e){console.warn('장표 변환 건너뜀',i+1,k,n,e);}k++;}
+    pages.push(o);if(prog)prog(i+1,ids.length);}
+  return {v:1,w:600,h:PH,pages,imgs:IMG};}
+/* ---------- 양식 불러오기 · 올리기 ---------- */
+async function wqLoad(){if(WQ_BUSY)return WQ;WQ_BUSY=true;try{const v=await cTplGet(WQ_K);if(v&&v.buf&&v.cat!==WQ_AT){const o=JSON.parse(new TextDecoder().decode(v.buf));WQ_URL.forEach(u=>{try{URL.revokeObjectURL(u);}catch(_){}});
+      WQ_URL=o.imgs.map(u=>{try{const i=u.indexOf(',');const b=atob(u.slice(i+1)),a=new Uint8Array(b.length);for(let j=0;j<b.length;j++)a[j]=b.charCodeAt(j);return URL.createObjectURL(new Blob([a],{type:u.slice(5,u.indexOf(';'))}));}catch(e){return u;}});
+      o.name=v.name;o.by=v.by;o.at=v.cat;WQ=o;WQ_AT=v.cat;WQ_ERR='';}}catch(e){WQ_ERR='양식을 못 읽었어요 · '+(e.message||e);}WQ_BUSY=false;return WQ;}
+async function wqUpload(file){if(!file)return;if(!/\.pptx$/i.test(file.name)){toast('PPTX 파일만 양식으로 올릴 수 있어요',true);return;}
+  const box=document.getElementById('wqUp');const say=t=>{const b=document.getElementById('wqUpS');if(b)b.textContent=t;};if(box)box.classList.add('ld');say('PPT 읽는 중…');
+  try{const o=await wqConv(await file.arrayBuffer(),(i,n)=>say('장표 바꾸는 중 '+i+' / '+n));say('공용 저장소에 올리는 중…');const buf=new TextEncoder().encode(JSON.stringify(o)).buffer,at=Date.now();
+    await tplPut(WQ_K,{name:file.name,at,cat:at,size:buf.byteLength,buf,by:cMe()});const ok=await cFilePut(WQ_K,file.name,buf.byteLength,buf);WQ_AT=0;WQ=null;await wqLoad();WQ_CUR=0;WQ_SEL=null;
+    toast(ok?'작업계획서 양식을 올렸어요 — 장표 '+o.pages.length+'장 (모든 PC에서 같이 써요)':'양식을 이 PC에만 넣었어요 — 공용 저장소 연결을 확인해 주세요',!ok);}
+  catch(e){console.error(e);toast('양식을 못 바꿨어요 · '+(e.message||e),true);}
+  if(box)box.classList.remove('ld');const ed=document.getElementById('wpEd');if(ed)ed.innerHTML='';wpEdDraw();}
+function wqPickTpl(){const f=document.createElement('input');f.type='file';f.accept='.pptx';f.onchange=()=>{const x=f.files&&f.files[0];if(!x)return;if(WQ)askConfirm('작업계획서 양식을 「'+x.name+'」(으)로 바꿀까요?\n\n모든 PC의 장표 모양이 바뀌어요.\n칸 위치가 달라지면 사업마다 고친 글이 다른 칸에 보일 수 있어요.',()=>wqUpload(x),{title:'양식 바꾸기',ok:'바꾸기',danger:true});else wqUpload(x);};f.click();}
+/* ---------- 사업별 값 ---------- */
+function wqW(d){return WQ_PW&&WQ_PW.d===d?WQ_PW.W:wpOf(d);}
+function wqSh(W){W.sh=W.sh&&typeof W.sh==='object'?W.sh:{};['e','y','p'].forEach(k=>{if(!W.sh[k]||typeof W.sh[k]!=='object')W.sh[k]={};});return W.sh;}
+function wqFlush(){clearTimeout(WQ_ST);if(!WQ_PW)return;const x=WQ_PW;WQ_PW=null;wpSave(x.d,x.W,null,null,true);}
+function wqMod(d,fn){const W=wqW(d);if(!W)return;fn(wqSh(W));WQ_PW={d,W};clearTimeout(WQ_ST);WQ_ST=setTimeout(wqFlush,700);}
+function wqCol(d,lab){try{const c=DISP.find(x=>x.label===lab);return c?String(d.row[c.idx]==null?'':d.row[c.idx]).trim():'';}catch(e){return '';}}
+function wqAuto(d,W,f){let T=null;try{T=tgWzData(d);}catch(e){}const lg=(W.log||[])[(W.log||[]).length-1];
+  switch(f.a){case 'work':return d.work||'';case 'fix':return f.v;case 'by':return lg&&lg.by||cMe();
+    case 'date':{const t=new Date(lg&&lg.at||Date.now());return t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');}
+    case 'zlen':return T&&T.zones?'약 '+T.zLen.toFixed(1)+'m':'';case 'area':return wqCol(d,'행정구역');
+    case 'tlen':return T&&T.len?'전체 관로 약 '+Math.round(T.len).toLocaleString()+'m 중':'';case 'rate':return T&&T.len&&T.zLen?'약 '+Math.round(T.zLen/T.len*100)+'%':'';}return '';}
+function wqVal(d,W,k){const S=wqSh(W);if(k in S.e)return S.e[k];const f=WQ_FM[k];return f&&f.st==='auto'?wqAuto(d,W,f):null;}
+function wqMiss(d,W,f){const k=wqK(f);if(f.img)return !wqSh(W).p[k];return !String(wqVal(d,W,k)||'').trim();}
+function wqLeftP(d,W,p){if(!WQ)return 0;return WQ_FL.filter(f=>f.p===p&&p<WQ.pages.length&&wqMiss(d,W,f)).length;}
+function wqLeft(d){const W=wqW(d);if(!W||!WQ)return 0;let n=0;for(let p=0;p<WQ.pages.length;p++)n+=wqLeftP(d,W,p);return n;}
+/* ---------- 장표 그리기 ---------- */
+function wqQ(root,s){return root.querySelector(s.slice(0,2)==='c:'?'td[data-c="'+s.slice(2)+'"]':'.wq-s[data-s="'+s.slice(2)+'"]');}
+function wqLines(el){return [...el.querySelectorAll('p')].map(p=>p.textContent.replace(/ /g,' ')).join('\n');}
+function wqSet(el,t){const p=el.querySelector('p'),s=el.querySelector('p span');const ps=p?p.getAttribute('style'):'',ss=s?s.getAttribute('style'):'';const box=el.querySelector('.wq-x')||el;
+  box.innerHTML=String(t).split('\n').map(l=>'<p style="'+ps+'"><span style="'+ss+'">'+(l?esc(l):'&nbsp;')+'</span></p>').join('');}
+function wqPic(fk){if(WQ_PIC[fk])return WQ_PIC[fk];WQ_PIC[fk]='';cTplGet(fk).then(f=>{if(f&&f.buf){WQ_PIC[fk]=URL.createObjectURL(new Blob([f.buf],{type:'image/jpeg'}));wqPage();wqThumb(WQ_CUR);}}).catch(()=>{});return '';}
+function wqPaint(root,p,d,W,thumb){root.innerHTML=WQ.pages[p].replace(/IMG:(\d+)/g,(m,n)=>WQ_URL[n]||'');const S=wqSh(W),pre=p+'|';
+  const ks=new Set(WQ_FL.filter(f=>f.p===p).map(wqK));[S.e,S.y,S.p].forEach(o=>Object.keys(o).forEach(k=>{if(k.indexOf(pre)===0)ks.add(k);}));
+  ks.forEach(k=>{const el=wqQ(root,k.slice(pre.length));if(!el)return;const f=WQ_FM[k];
+    if(f&&f.img){const fk=S.p[k];if(fk){const u=wqPic(fk);if(u){el.style.background='center/cover no-repeat url('+u+')';const x=el.querySelector('.wq-x');if(x)x.innerHTML='';}}else el.classList.add('wq-n');if(!thumb&&WQ_SEL===k)el.classList.add('wq-on');return;}
+    const v=wqVal(d,W,k);if(v!=null&&String(v).trim())wqSet(el,v);else if(f){wqSet(el,'입력 필요');el.classList.add('wq-n');}
+    if(f&&f.st==='auto'&&!(k in S.e)&&String(v||'').trim())el.classList.add('wq-a');
+    const y=S.y[k];if(y){el.querySelectorAll('p').forEach(q=>{if(y.al)q.style.textAlign=y.al;});el.querySelectorAll('p span').forEach(sp=>{if(y.d)sp.style.fontSize=Math.max(5,(parseFloat(sp.style.fontSize)||12)+y.d)+'px';if(y.b!=null)sp.style.fontWeight=y.b?700:400;if(y.c)sp.style.color=y.c;});}
+    if(!thumb&&WQ_SEL===k)el.classList.add('wq-on');});}
+function wqFit(){const st=document.getElementById('wqStage'),b=document.getElementById('wqBox');if(!st||!b||!WQ)return;const k=Math.max(.2,Math.min((st.clientWidth-28)/WQ.w,(st.clientHeight-28)/WQ.h,1.8));b.style.width=WQ.w+'px';b.style.height=WQ.h+'px';b.style.transform='translate(-50%,-50%) scale('+k+')';}
+var WQ_RO=null;
+function wqShell(){return '<div class="wq-sx" id="wqSx"><section class="wq-g"><div class="wq-h" id="wqGH"></div><div class="wq-stage" id="wqStage"><div class="wq-note" id="wqNote" hidden>그림은 샘플이에요 · 이 사업 구간 그림은 탱고 연동 다음 빌드에서 바뀌어요</div><div class="wq-box" id="wqBox"><div class="wq-pg"></div></div></div></section>'
+  +'<section class="wq-b"><div class="wq-tabs">'+[['ed','장표 편집'],['ap','일정 · 승인'],['lg','이력']].map(t=>'<button type="button" data-wq-tab="'+t[0]+'">'+t[1]+'</button>').join('')+'</div><div class="wq-bb" id="wqBB"></div></section>'
+  +'<section class="wq-l"><div class="wq-h"><b>장표 목록</b><small id="wqLN"></small>'+(cIsAdmin()?'<button type="button" class="wp-btn wq-tb" data-wq="tpl" title="샘플 양식 PPTX 바꾸기 (관리자)">양식</button>':'')+'</div><div class="wq-ls" id="wqLs"></div></section></div>';}
+function wqNoTpl(){const ad=cIsAdmin();return '<div class="wq-up" id="wqUp"'+(ad?' data-wq="tpl"':'')+'><b>작업계획서 양식(샘플 PPTX)이 아직 없어요</b><span id="wqUpS">'+(WQ_ERR?esc(WQ_ERR):ad?'「통합 작업계획서」 샘플 PPTX를 여기에 끌어다 놓거나 눌러서 고르세요<br>한 번 올리면 모든 PC가 같이 써요 (장표 20장 · 약 10~30초)':'관리자가 양식을 올리면 여기에 장표가 보여요')+'</span></div>';}
+function wqDraw(){const d=wpCurD(),W=d&&wqW(d);if(!W)return;const sx=document.getElementById('wqSx');if(!sx)return;
+  if(!WQ){document.getElementById('wqStage').innerHTML=wqNoTpl();document.getElementById('wqGH').innerHTML='<b>장표</b>';document.getElementById('wqLs').innerHTML='';wqPanel();
+    wqLoad().then(o=>{if(o&&document.getElementById('wqSx')&&!document.getElementById('wqBox')){const s=document.getElementById('wqStage');s.innerHTML='<div class="wq-note" id="wqNote" hidden></div><div class="wq-box" id="wqBox"><div class="wq-pg"></div></div>';wqDraw();}else if(!o){const u=document.getElementById('wqUpS');if(u&&WQ_ERR)u.textContent=WQ_ERR;}});return;}
+  if(WQ_CUR>=WQ.pages.length)WQ_CUR=0;wqPage();wqThumbs();wqPanel();
+  if(!WQ_RO&&window.ResizeObserver){WQ_RO=new ResizeObserver(wqFit);}if(WQ_RO){WQ_RO.disconnect();const s=document.getElementById('wqStage');if(s)WQ_RO.observe(s);}}
+function wqPage(){const d=wpCurD(),W=d&&wqW(d),b=document.getElementById('wqBox');if(!W||!WQ||!b)return;const pg=b.firstElementChild;pg.style.width=WQ.w+'px';pg.style.height=WQ.h+'px';wqPaint(pg,WQ_CUR,d,W,false);
+  const n=wqLeftP(d,W,WQ_CUR),m=WQ_META[WQ_CUR]||['장표 '+(WQ_CUR+1),'',''];const gh=document.getElementById('wqGH');
+  if(gh)gh.innerHTML='<b>'+(WQ_CUR+1)+'. '+esc(m[0])+'</b>'+(m[1]?'<span class="wq-tg '+m[2]+'">'+esc(m[1])+'</span>':'')+'<small>'+(WQ_FL.some(f=>f.p===WQ_CUR)?(n?'채울 곳 '+n:'다 채움 ✓'):'샘플 양식 그대로')+'</small><span class="sp"></span><button type="button" class="wp-btn" data-wq-mv="-1">◀ 이전</button><button type="button" class="wp-btn" data-wq-mv="1">다음 ▶</button>';
+  const nt=document.getElementById('wqNote');if(nt)nt.hidden=m[2]!=='t';wqLeftShow();wqFit();}
+function wqThumbs(){const d=wpCurD(),W=d&&wqW(d),L=document.getElementById('wqLs');if(!W||!WQ||!L)return;const st=L.scrollTop;
+  L.innerHTML=WQ.pages.map((_,i)=>{const m=WQ_META[i]||['장표 '+(i+1),'',''],hasF=WQ_FL.some(f=>f.p===i),n=wqLeftP(d,W,i);return '<button type="button" class="wq-th'+(i===WQ_CUR?' on':'')+'" data-wq-i="'+i+'"><div class="mini" style="height:'+Math.round(WQ.h*.24)+'px"><div class="wq-pg" style="width:'+WQ.w+'px;height:'+WQ.h+'px"></div></div><div class="cap"><span class="wq-nn">'+(i+1)+'</span><span class="wq-tt">'+esc(m[0])+'</span>'+(hasF?'<span class="wq-c'+(n?'':' ok')+'">'+(n||'✓')+'</span>':'')+'</div></button>';}).join('');
+  L.querySelectorAll('.wq-th').forEach(b=>wqPaint(b.querySelector('.wq-pg'),+b.dataset.wqI,d,W,true));L.scrollTop=st;wqLeftShow();}
+function wqThumb(i){const d=wpCurD(),W=d&&wqW(d),b=document.querySelector('#wqLs .wq-th[data-wq-i="'+i+'"]');if(!W||!WQ||!b)return;wqPaint(b.querySelector('.wq-pg'),i,d,W,true);const n=wqLeftP(d,W,i),bd=b.querySelector('.wq-c');if(bd){bd.textContent=n||'✓';bd.className='wq-c'+(n?'':' ok');}wqLeftShow();}
+function wqLeftShow(){const d=wpCurD();if(!d)return;const n=WQ?wqLeft(d):0,e=document.getElementById('wqLeft'),l=document.getElementById('wqLN');
+  if(e){e.textContent=!WQ?'':n?'장표 남은 입력 '+n+'곳':'장표 다 채움 ✓';e.className='wq-left'+(n?'':' ok');}if(l&&WQ)l.textContent=WQ.pages.length+'장 · 남은 '+n;}
+function wqChips(d,W){const fs=WQ_FL.filter(f=>f.p===WQ_CUR);if(!fs.length)return '<div class="wq-nt">이 장표는 샘플 양식 그대로 들어가요. 고칠 글은 장표에서 눌러 바로 고쳐요.</div>';
+  return '<div class="wq-sub">이 장표에서 채우는 곳</div><div class="wq-chips">'+fs.map(f=>{const k=wqK(f),ms=wqMiss(d,W,f);return '<button type="button" class="wq-chip '+(f.st==='need'?(ms?'n':'d'):(ms?'n':'a'))+(WQ_SEL===k?' on':'')+'" data-wq-k="'+esc(k)+'">'+esc(f.l)+'</button>';}).join('')+'</div>';}
+function wqPanel(){const B=document.getElementById('wqBB');if(!B)return;document.querySelectorAll('#wqSx [data-wq-tab]').forEach(b=>b.classList.toggle('on',b.dataset.wqTab===WQ_TAB));
+  const d=wpCurD(),W=d&&wqW(d);if(!W)return;
+  if(WQ_TAB==='ap'){B.innerHTML=window.WQ_AP||'';return;}if(WQ_TAB==='lg'){B.innerHTML=window.WQ_LG||'';return;}
+  if(!WQ){B.innerHTML='<div class="wq-nt">양식이 들어오면 여기에서 장표를 고쳐요.<br>위쪽 탭 「일정 · 승인」에서 2차측량 예정일 · 제출 · 승인을 넣어요.</div>';return;}
+  const m=WQ_META[WQ_CUR]||['장표 '+(WQ_CUR+1),'',''];let h='<div class="wq-et"><b>'+(WQ_CUR+1)+'. '+esc(m[0])+'</b>'+(m[1]?'<span class="wq-tg '+m[2]+'">'+esc(m[1])+'</span>':'')+'</div>';
+  if(WQ_SEL){const f=WQ_FM[WQ_SEL],S=wqSh(W),b=document.getElementById('wqBox'),el=b&&wqQ(b,WQ_SEL.split('|')[1]);
+    if(f&&f.img){h+='<div class="wq-ebox"><div class="lb">'+esc(f.l)+(S.p[WQ_SEL]?'':' <em>사진 필요</em>')+'</div><div class="wq-tools"><button type="button" class="wp-btn pri" data-wq="pic">사진 올리기</button>'+(S.p[WQ_SEL]?'<button type="button" class="wp-btn" data-wq="pdel">빼기</button>':'')+'</div><div class="wq-nt">로드뷰를 캡처한 그림이나 현장 사진을 올리면 이 칸에 맞춰 들어가요. (로드뷰 자동 캡처 · 배치 편집은 다음 빌드)</div></div>';}
+    else{const v=wqVal(d,W,WQ_SEL),ms=f&&wqMiss(d,W,f),t=v!=null?v:(el?wqLines(el):'');
+      h+='<div class="wq-ebox"><div class="lb">'+(f?esc(f.l):'고른 칸 · 직접 고치기')+(f?(f.st==='auto'&&!(WQ_SEL in S.e)&&!ms?' <em class="a">사업 정보에서 자동</em>':ms?' <em>입력 필요</em>':''):'')+'</div>'
+       +'<div class="wq-tools"><button type="button" class="wp-btn" data-wq="dn" title="글자 작게">가−</button><button type="button" class="wp-btn" data-wq="up" title="글자 크게">가＋</button><button type="button" class="wp-btn" data-wq="b"><b>굵게</b></button><button type="button" class="wp-btn" data-wq="left">왼쪽</button><button type="button" class="wp-btn" data-wq="center">가운데</button><button type="button" class="wp-btn" data-wq="right">오른쪽</button><button type="button" class="wp-btn" data-wq="ck">검정</button><button type="button" class="wp-btn" data-wq="cr" style="color:#EA002C">빨강</button><button type="button" class="wp-btn" data-wq="cb" style="color:#1d4ed8">파랑</button></div>'
+       +'<textarea id="wqIn" rows="'+Math.min(14,Math.max(3,String(t).split('\n').length+1))+'" placeholder="여기에 쓰면 장표에 바로 들어가요">'+esc(ms?'':t)+'</textarea>'
+       +'<div class="wq-row"><button type="button" class="wp-btn" data-wq="reset">'+(f&&f.st==='auto'?'자동 값으로 되돌리기':'샘플 글로 되돌리기')+'</button><span class="sp"></span><button type="button" class="wp-btn" data-wq="close">닫기</button></div></div>';}}
+  else h+='<div class="wq-nt">장표에서 고칠 칸을 누르세요. <b style="color:#EA002C">빨강</b>은 꼭 채울 곳, <b style="color:#1d4ed8">파랑</b>은 사업 정보 · 탱고에서 자동으로 들어간 곳이에요. ↑↓ 키로 장표를 넘겨요.</div>';
+  h+=wqChips(d,W);B.innerHTML=h;const ti=document.getElementById('wqIn');if(ti&&document.activeElement===document.body){ti.focus({preventScroll:true});ti.setSelectionRange(ti.value.length,ti.value.length);}}
+function wqGo(i){if(!WQ)return;wqFlush();WQ_CUR=(i+WQ.pages.length)%WQ.pages.length;WQ_SEL=null;WQ_TAB='ed';wqPage();wqPanel();document.querySelectorAll('#wqLs .wq-th').forEach(b=>b.classList.toggle('on',+b.dataset.wqI===WQ_CUR));const t=document.querySelector('#wqLs .wq-th.on');if(t)t.scrollIntoView({block:'nearest'});}
+function wqPick(k){const p=+k.split('|')[0];if(p!==WQ_CUR){WQ_CUR=p;document.querySelectorAll('#wqLs .wq-th').forEach(b=>b.classList.toggle('on',+b.dataset.wqI===WQ_CUR));}WQ_SEL=k;WQ_TAB='ed';wqPage();const a=document.activeElement;if(a&&a.blur)a.blur();wqPanel();}
+async function wqPicPut(d,k,file){if(!file||!/^image\//.test(file.type)){toast('그림 파일만 올릴 수 있어요',true);return;}
+  try{const bm=await createImageBitmap(file);const s=Math.min(1,1600/Math.max(bm.width,bm.height)),w=Math.round(bm.width*s),h=Math.round(bm.height*s);const cv=document.createElement('canvas');cv.width=w;cv.height=h;cv.getContext('2d').drawImage(bm,0,0,w,h);
+    const blob=await new Promise(r=>cv.toBlob(r,'image/jpeg',0.82)),buf=await blob.arrayBuffer(),fk='wpp:'+cUid();await tplPut(fk,{name:file.name,at:Date.now(),cat:Date.now(),size:buf.byteLength,buf,by:cMe()});
+    const ok=await cFilePut(fk,file.name,buf.byteLength,buf);WQ_PIC[fk]=URL.createObjectURL(blob);wqMod(d,S=>{S.p[k]=fk;});wqFlush();toast(ok?'사진을 넣었어요':'사진을 이 PC에만 넣었어요 — 공용 저장소 연결을 확인해 주세요',!ok);}
+  catch(e){toast('사진을 못 넣었어요 · '+(e.message||e),true);}wqPage();wqThumb(WQ_CUR);wqPanel();}
+/* 가운데 편집 칸 (BUILD 225 : 224의 wpEdDraw를 장표 편집 화면으로 바꿈) */
+function wpEdDraw(){const P=document.getElementById('wpEd');if(!P)return;const d=wpCurD(),W=d&&wpOf(d);
+  if(!W){wqFlush();WQ_UID=null;P.classList.remove('wq-on');P.innerHTML='<div class="wp-ee"><b>왼쪽 목록에서 사업을 고르세요</b><span>고른 사업의 작업계획서를 여기에서 관리하고 편집해요</span><div class="bt"><button type="button" class="wp-btn" data-wp-act="tg">탱고 대상 보기</button><button type="button" class="wp-btn pri" data-wp-act="add">＋ 사업 골라 추가</button></div></div>';return;}
+  const st=W.st,Lk=tgLinkOf(d),A=wpaOf(d),stp=['draft','edit','sub','ok'],ci=st==='rej'?2:stp.indexOf(st);
+  const lg=s=>{const x=wpLogAt(W,s);return x?(tgMd(x.at)+' '+esc(x.by||'')):'';};
+  const flow=stp.map((s,i)=>{const done=i<ci||(st==='ok'&&i===3),cur=i===ci&&st!=='rej'&&st!=='ok';const c=done?WP_ST[s].c:(cur?WP_ST[s].c:'#d1d5db');
+    const dd=s==='sub'&&W.subAt?wpMd(W.subAt)+' 제출'+(st==='sub'?' · D+'+(-wpDays(W.subAt)):''):(s==='ok'&&W.okAt&&st==='ok'?wpMd(W.okAt)+' · '+esc(W.okNo||''):lg(s));
+    return (i?'<div class="ln'+(i<=ci&&st!=='rej'?' on':'')+'"></div>':'')+'<div class="st"><div class="c" style="background:'+c+(cur?';box-shadow:0 0 0 5px '+WP_ST[s].bg:'')+'">'+(done?'✓':(i+1))+'</div><div class="t"'+(cur?' style="color:'+WP_ST[s].c+'"':'')+'>'+(s==='sub'?'제출 · 승인대기':WP_ST[s].n)+'</div><div class="d">'+dd+'</div></div>';}).join('')
+   +'<div style="width:14px"></div><div class="st" style="flex:.8"><div class="c" style="background:'+(st==='rej'?'#EA002C':'#fecdd3')+';color:'+(st==='rej'?'#fff':'#be123c')+(st==='rej'?';box-shadow:0 0 0 5px #fee2e2':'')+'">✕</div><div class="t" style="color:#be123c">반려</div><div class="d">'+(st==='rej'&&W.rejAt?wpMd(W.rejAt)+' 반려':'사유 넣고 보완')+'</div></div>';
+  const n=wpDays(W.due),zone=wpZoneTxt(d);
+  const inp=(k,lab,type,ph,dis,req)=>'<div class="f"><label>'+lab+(req?' <span class="req">*</span>':'')+'</label>'+(type==='ta'?'<textarea rows="3" data-wpf2="'+k+'" placeholder="'+esc(ph||'')+'"'+(dis?' disabled':'')+'>'+esc(W[k]||'')+'</textarea>':'<input type="'+type+'" data-wpf2="'+k+'" value="'+esc(W[k]||'')+'" placeholder="'+esc(ph||'')+'"'+(dis?' disabled':'')+'>')+'</div>';
+  window.WQ_AP='<div class="bd wq-bd"><div class="g"><h4>일정 · 제출</h4>'
+   +'<div class="f"><label>2차측량 예정일 (관리자 입력)'+(n!=null?' · <span style="color:'+(n<10&&(st==='draft'||st==='edit')?'#EA002C':'#64748b')+'">'+(n>=0?'D-'+n:n+'일 지남')+'</span>':'')+'</label><input type="date" data-wpf2="due" value="'+esc(W.due||'')+'"></div>'
+   +inp('subAt','제출일','date','',false,st==='edit'||st==='draft')
+   +'<div class="f"><label>탱고 승인구간</label><div class="v">'+zone+(Lk?' <span class="mt" style="color:#64748b">· '+esc(Lk.name||'')+'</span>':'')+'</div></div>'
+   +inp('memo','메모','ta','예) SK 담당 ○○ 차장께 메일 제출')+'</div>'
+   +'<div class="g"><h4>승인 입력</h4>'+inp('okNo','승인번호','text','P00-000',st==='ok',st==='sub')+inp('okAt','승인일','date','',st==='ok',false)
+   +'<div class="f"><label>승인서 파일 (사업 카드 「승인서」와 같은 자리)</label>'+(A?'<div class="af"><span>📄 '+esc(A.name)+' · '+esc(tgMd(A.at))+' '+esc(A.by||'')+'</span><button type="button" class="wp-btn" data-wpa2="aview">보기</button><button type="button" class="wp-btn" data-wpa2="apick">바꾸기</button></div>':'<div class="dz" data-wpa2="apick">여기에 끌어다 놓거나 눌러서 고르기<small>PDF · 그림 · 한글 · 워드 · 엑셀 (20MB까지)</small></div>')+'<input type="file" id="wpAF" class="hide"></div>'
+   +inp('rejWhy','반려일 때 사유','text','반려 사유',false,st==='sub')+'</div>'
+   +'<div class="g"><button type="button" class="wp-btn" data-wpa2="del" style="color:#be123c">작업계획서 빼기</button></div></div>';
+  window.WQ_LG='<div class="bd wq-bd"><div class="g log"><h4>이력</h4>'+((W.log||[]).map(l=>'<div><b>'+esc((WP_ST[l.s]||{n:l.s}).n)+'</b> <span>'+esc(new Date(l.at).toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'}))+' · '+esc(l.by||'')+'</span>'+(l.m?'<i>'+esc(l.m)+'</i>':'')+'</div>').join('')||'<div class="mt">이력이 없어요</div>')+'<div style="border:0;color:#64748b;font-size:11.5px;margin-top:8px">상태가 바뀔 때마다 누가 · 언제 남아요</div></div></div>';
+  const B=[];if(st==='draft')B.push(['edit','편집 시작','']);if(st==='edit')B.push(['draft','← 초안으로','']);if(st==='sub')B.push(['edit','← 편집중으로 되돌리기',''],['rej','반려 처리','out']);if(st==='ok')B.push(['unok','승인 취소','out']);if(st==='rej')B.push(['edit','보완 시작 → 편집중','']);
+  const R=[];if(st==='draft'||st==='edit'||st==='rej')R.push(['sub',st==='rej'?'다시 제출':'제출 처리','pri']);if(st==='sub')R.push(['ok','승인 처리','pri']);
+  const top='<div class="flow">'+flow+'</div>'+(WP_MSG?'<div class="msg" style="margin:8px 20px 0">'+esc(WP_MSG)+'</div>':'')
+   +'<div class="ft wq-bar">'+B.map(b=>'<button type="button" class="wp-btn '+b[2]+'" data-wpa2="'+b[0]+'">'+b[1]+'</button>').join('')+'<span class="sp"></span><span class="nt">'+(st==='ok'?'승인됨 · 「작」 초록 · 후측량 작업자 배치 가능':'승인하면 「작」 초록 · 후측량 작업자 배치 가능 · 탱고 빨간불 해제')+'</span><span class="wq-left" id="wqLeft"></span>'+R.map(b=>'<button type="button" class="wp-btn '+b[2]+'" data-wpa2="'+b[0]+'">'+b[1]+'</button>').join('')+'</div>';
+  const fa=document.activeElement,fk=fa&&fa.dataset&&fa.dataset.wpf2;
+  P.classList.add('wq-on');
+  if(WQ_UID===d._uid&&document.getElementById('wqSx')){const t=document.getElementById('wqTop');if(t)t.innerHTML=top;if(WQ_TAB!=='ed')wqPanel();else if(!(fa&&fa.id==='wqIn')){wqPage();wqThumbs();wqPanel();}wqLeftShow();}
+  else{wqFlush();if(WQ_UID!==d._uid){WQ_SEL=null;WQ_TAB=window.WQ_FORCE||'ed';}window.WQ_FORCE=null;WQ_UID=d._uid;P.innerHTML='<div id="wqTop">'+top+'</div>'+wqShell();wqDraw();}
+  if(fk){const i=P.querySelector('[data-wpf2="'+fk+'"]');if(i&&!i.disabled)i.focus();}}
+/* ---------- 연결 ---------- */
+document.addEventListener('click',e=>{const r=document.getElementById('wqSx');const up=e.target.closest&&e.target.closest('#wqUp[data-wq="tpl"]');if(up){wqPickTpl();return;}if(!r||!r.contains(e.target))return;
+  const d=wpCurD();if(!d)return;
+  const tb=e.target.closest('[data-wq-tab]');if(tb){wqFlush();WQ_TAB=tb.dataset.wqTab;wqPanel();return;}
+  const th=e.target.closest('[data-wq-i]');if(th){wqGo(+th.dataset.wqI);return;}
+  const mv=e.target.closest('[data-wq-mv]');if(mv){wqGo(WQ_CUR+(+mv.dataset.wqMv));return;}
+  const ch=e.target.closest('[data-wq-k]');if(ch){wqPick(ch.dataset.wqK);return;}
+  const c=e.target.closest('#wqBox td[data-c],#wqBox .wq-s[data-s]');if(c&&(c.textContent.trim()||c.classList.contains('wq-n'))){wqPick(WQ_CUR+'|'+(c.dataset.c?'c:'+c.dataset.c:'s:'+c.dataset.s));return;}
+  const t=e.target.closest('[data-wq]');if(!t)return;const a=t.dataset.wq;
+  if(a==='tpl'){wqPickTpl();return;}
+  if(!WQ_SEL)return;const k=WQ_SEL;
+  if(a==='close'){WQ_SEL=null;wqPage();wqPanel();return;}
+  if(a==='pic'){const f=document.createElement('input');f.type='file';f.accept='image/*';f.onchange=()=>{const x=f.files&&f.files[0];if(x)wqPicPut(d,k,x);};f.click();return;}
+  if(a==='pdel'){askConfirm('이 칸의 사진을 뺄까요?',()=>{wqMod(d,S=>{delete S.p[k];});wqFlush();wqPage();wqThumb(WQ_CUR);wqPanel();},{title:'사진 빼기',ok:'빼기',danger:true});return;}
+  if(a==='reset'){wqMod(d,S=>{delete S.e[k];delete S.y[k];});wqPage();wqThumb(WQ_CUR);wqPanel();return;}
+  wqMod(d,S=>{const y=S.y[k]=S.y[k]||{};if(a==='up'||a==='dn')y.d=(y.d||0)+(a==='up'?1:-1);else if(a==='b')y.b=!y.b;else if(a==='left'||a==='center'||a==='right')y.al=a;else if(a==='ck')y.c='#000';else if(a==='cr')y.c='#EA002C';else if(a==='cb')y.c='#1d4ed8';});
+  wqPage();wqThumb(WQ_CUR);},true);
+document.addEventListener('input',e=>{if(!e.target||e.target.id!=='wqIn'||!WQ_SEL)return;const d=wpCurD();if(!d)return;const k=WQ_SEL,v=e.target.value;wqMod(d,S=>{S.e[k]=v;});wqPage();wqThumb(WQ_CUR);
+  const W=wqW(d),f=WQ_FM[k];if(f){const ms=wqMiss(d,W,f);document.querySelectorAll('#wqBB .wq-chip').forEach(c=>{if(c.dataset.wqK===k)c.className='wq-chip '+(ms?'n':(f.st==='need'?'d':'a'))+' on';});const em=document.querySelector('#wqBB .wq-ebox .lb em');if(em)em.textContent=ms?'입력 필요':'';}});
+document.addEventListener('keydown',e=>{const p=document.getElementById('p-wp');if(!WQ||!p||!p.classList.contains('on')||!document.getElementById('wqSx'))return;const t=e.target;if(t&&/INPUT|TEXTAREA|SELECT/.test(t.tagName))return;if(document.querySelector('#cardPop:not(.hide),#gwPop:not(.hide),#askPop:not(.hide)'))return;
+  if(e.key==='ArrowDown'||e.key==='PageDown'){e.preventDefault();wqGo(WQ_CUR+1);}else if(e.key==='ArrowUp'||e.key==='PageUp'){e.preventDefault();wqGo(WQ_CUR-1);}else if(e.key==='Escape'&&WQ_SEL){WQ_SEL=null;wqPage();wqPanel();}});
+(function(){const on=e=>e.target&&e.target.closest&&e.target.closest('#wqUp[data-wq="tpl"]');
+  document.addEventListener('dragover',e=>{const z=on(e);if(z){e.preventDefault();z.classList.add('over');}});
+  document.addEventListener('dragleave',e=>{const z=on(e);if(z)z.classList.remove('over');});
+  document.addEventListener('drop',e=>{const z=on(e);if(!z)return;e.preventDefault();z.classList.remove('over');const f=e.dataTransfer.files&&e.dataTransfer.files[0];if(f)wqUpload(f);});})();
+window.addEventListener('resize',()=>{try{wqFit();}catch(_){}});
+
 </script>
 </body>
 </html>
