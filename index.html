@@ -1813,7 +1813,7 @@ tr.r.wzrow>td{background:#FFFBE6!important;border-top:1.5px solid #E53935;border
 /* ===== BUILD 235 : 작업개요 구간 지도 ===== */
 #wpEd .wq-bb.wg-on{display:flex;flex-direction:column}
 #wpEd .wq-bb.wg-on>.wq-ebox{flex:none}
-#wpEd .wg{flex:1;min-height:340px;display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,42%);gap:10px;margin-top:4px}
+#wpEd .wg{flex:1;min-height:340px;display:grid;grid-template-columns:minmax(300px,1fr) auto;gap:10px;margin-top:4px}
 #wpEd .wg-m{display:flex;flex-direction:column;border:2px solid #1d4ed8;border-radius:10px;overflow:hidden;min-height:0}
 #wpEd .wg-bar{display:flex;align-items:center;gap:5px;padding:6px 8px;border-bottom:1px solid #e2e8f0;flex-wrap:wrap;background:#fff}
 #wpEd .wg-bar .wp-btn{padding:4px 10px;font-size:12px}
@@ -1829,19 +1829,21 @@ tr.r.wzrow>td{background:#FFFBE6!important;border-top:1.5px solid #E53935;border
 #wpEd .wg-z button{width:30px;height:30px;border-radius:8px;border:1px solid #cbd5e1;background:#fff;font-weight:800;cursor:pointer;padding:0}
 #wpEd .wg-src{position:absolute;right:8px;bottom:6px;background:rgba(255,255,255,.85);border-radius:6px;padding:0 8px;font-size:10.5px;color:#334155}
 #wpEd .wg-msg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#e2e8f0;font-size:13px;text-align:center;padding:20px}
-#wpEd .wg-t{border:2px solid #EA002C;border-radius:10px;overflow:auto;padding:8px;min-height:0;background:#fff}
+#wpEd .wg-t{border:2px solid #EA002C;border-radius:10px;overflow:auto;overflow-x:auto;padding:8px;min-height:0;background:#fff}
 #wpEd .wg-th{font-weight:800;font-size:13px;margin-bottom:6px}
 #wpEd .wg-th small{font-weight:400;color:#64748b;font-size:11px;display:block}
 #wpEd .wg-note{font-size:11.5px;color:#0f766e;font-weight:700;margin-bottom:5px}
 #wpEd .wg-e{font-size:12px;color:#64748b;border:1px dashed #cbd5e1;border-radius:8px;padding:14px;text-align:center}
-#wpEd table.wg-tbl{width:100%;border-collapse:collapse;table-layout:auto;min-width:0;font-size:11.5px}
-#wpEd table.wg-tbl th,#wpEd table.wg-tbl td{border:1px solid #cbd5e1;padding:3px 4px;text-align:center;white-space:normal;max-width:none;overflow:visible;text-overflow:clip;position:static;font-size:11.5px}
+#wpEd table.wg-tbl{width:auto;border-collapse:collapse;table-layout:auto;min-width:0;font-size:11.5px}
+#wpEd table.wg-tbl th,#wpEd table.wg-tbl td{border:1px solid #cbd5e1;padding:3px 5px;text-align:center;white-space:nowrap;max-width:none;overflow:visible;text-overflow:clip;position:static;font-size:11.5px}
 #wpEd table.wg-tbl th{background:#1e3a5f;color:#fff;font-weight:700}
 #wpEd table.wg-tbl tr[data-wgr]{cursor:pointer}
 #wpEd table.wg-tbl tr.sel td{background:#fff7d6}
 #wpEd table.wg-tbl tr.sum td{background:#e8edf5;font-weight:700}
 #wpEd table.wg-tbl td i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:3px;vertical-align:-1px}
-#wpEd table.wg-tbl td input,#wpEd table.wg-tbl td select{width:100%;min-width:60px;border:1px solid #e2e8f0;border-radius:4px;padding:2px 3px;font-size:11.5px;background:#fffbeb;font-family:inherit}
+#wpEd table.wg-tbl td input{width:104px}
+#wpEd table.wg-tbl td select{width:78px}
+#wpEd table.wg-tbl td input,#wpEd table.wg-tbl td select{border:1px solid #e2e8f0;border-radius:4px;padding:2px 3px;font-size:11.5px;background:#fffbeb;font-family:inherit}
 #wpEd table.wg-tbl td.mh{font-size:10.5px}
 #wpEd .wg-x{border:0;background:none;color:#94a3b8;font-weight:800;cursor:pointer;padding:0 2px}
 #wpEd .wg-x:hover{color:#EA002C}
@@ -4194,7 +4196,7 @@ body.swc-drag,body.swc-drag *{cursor:col-resize!important;user-select:none!impor
    BUILD 140: 사업 공정관리 — 측량방법(전체·실시간·탐사)을 공정판 카드 안, 「전체 물량」 제목 앞으로
    BUILD 141: 진행 단계에 「정산진행중」 추가 (정위치DB 와 완료 사이) — 일은 끝났는데 정산상황이 정산완료가 아닌 건
    ======================================================================== */
-const BUILD_NO='235';
+const BUILD_NO='236';
 const LEAD=2;   /* 표 맨 앞 고정 칸 수 : 체크바 + 순번 */
 document.getElementById('buildTag').textContent='BUILD '+BUILD_NO;
 
@@ -12351,7 +12353,7 @@ window.addEventListener('resize',()=>{try{wqFit();}catch(_){}});
    · 저장 = 「작업계획서」 JSON sh.seg = [{li,a,b,loc,lane}] (a,b = 관로선 따라 m) · 없으면 승인구간 자동
    · 작업개요 장 「작업위치」 표 줄 수 · 값이 구간을 따라감 */
 var WG_KEY='6B2906FE-C61F-4E10-88C7-3A9B534BEDBB',WG_G={},WG_VB=null,WG_UID=null,WG_MODE=false,WG_ST=null,WG_HOV=null,WG_SEL=-1,WG_HIST=[],WG_DRAG=null,WG_TILE={},WG_TT=0;
-var WG_COL=['#60a5fa','#fbbf24','#c084fc','#34d399','#f472b6','#22d3ee','#a3e635','#fb923c'];
+var WG_COL=['#3b82f6','#fbbf24','#c084fc','#34d399','#f472b6','#22d3ee','#a3e635','#fb923c'];
 async function wgProj(){if(window.proj4)return window.proj4;await new Promise((res,rej)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/proj4js/2.9.0/proj4.js';s.onload=res;s.onerror=()=>rej(new Error('좌표 변환 도구를 못 불러왔어요'));document.head.appendChild(s);});
   [['5185',125],['5186',127],['5187',129],['5188',131]].forEach(([c,l])=>proj4.defs('KTM'+c,'+proj=tmerc +lat_0=38 +lon_0='+l+' +k=1 +x_0=200000 +y_0=600000 +ellps=GRS80 +units=m +no_defs'));return window.proj4;}
 function wgGeo(d){let L=null;try{L=tgLinkOf(d);}catch(e){}if(!L)return null;const g=WG_G[L.id];if(g&&g!=='ld')return g;if(!g){WG_G[L.id]='ld';
@@ -12415,8 +12417,8 @@ function wgDraw(){const d=wpCurD(),W=d&&wqW(d),G=d&&wgGeo(d),sv=document.getElem
   const pl=P=>P.map(p=>{const s=wgS(G,p[0],p[1]);return s[0].toFixed(2)+','+s[1].toFixed(2);}).join(' ');
   let h='';
   G.Z.forEach(z=>{const a=wgS(G,z.x0,z.y1);h+='<rect x="'+a[0]+'" y="'+a[1]+'" width="'+(z.x1-z.x0)+'" height="'+(z.y1-z.y0)+'" fill="rgba(34,197,94,.08)" stroke="#22c55e" stroke-width="'+2*k+'" stroke-dasharray="'+8*k+' '+5*k+'"/>';});
-  L.forEach((s,i)=>{const l=G.lines[s.li];if(!l)return;const P=wgSub(l,s.a,s.b),c=WG_COL[i%WG_COL.length];if(i===WG_SEL)h+='<polyline points="'+pl(P)+'" fill="none" stroke="#fff" stroke-opacity=".9" stroke-width="'+26*k+'" stroke-linecap="round" stroke-linejoin="round"/>';
-    h+='<polyline data-wgs="'+i+'" points="'+pl(P)+'" fill="none" stroke="'+c+'" stroke-opacity=".55" stroke-width="'+20*k+'" stroke-linecap="round" stroke-linejoin="round" style="cursor:pointer"/>';});
+  L.forEach((s,i)=>{const l=G.lines[s.li];if(!l)return;const P=wgSub(l,s.a,s.b),c=WG_COL[i%WG_COL.length];
+    h+='<polyline data-wgs="'+i+'" points="'+pl(P)+'" fill="none" stroke="'+c+'" stroke-opacity="'+(i===WG_SEL?'.6':'.4')+'" stroke-width="'+(i===WG_SEL?24:20)*k+'" stroke-linecap="round" stroke-linejoin="round" style="cursor:pointer"/>';});
   G.lines.forEach(l=>{h+='<polyline points="'+pl(l.P)+'" fill="none" stroke="#EA002C" stroke-width="'+2.6*k+'" stroke-linejoin="round" pointer-events="none"/>';});
   const showNo=k<0.12;G.pts.forEach(p=>{const s=wgS(G,p.x,p.y);h+='<circle cx="'+s[0]+'" cy="'+s[1]+'" r="'+3.6*k+'" fill="#fff" stroke="#111" stroke-width="'+1.4*k+'" pointer-events="none"/>';if(showNo&&p.no)h+='<text x="'+s[0]+'" y="'+(s[1]-6*k)+'" font-size="'+10*k+'" text-anchor="middle" fill="#111" stroke="#fff" stroke-width="'+3*k+'" paint-order="stroke" font-weight="700" pointer-events="none">'+esc(p.no)+'</text>';});
   G.mhs.forEach(m=>{const s=wgS(G,m.x,m.y);h+='<rect x="'+(s[0]-5*k)+'" y="'+(s[1]-5*k)+'" width="'+10*k+'" height="'+10*k+'" fill="#1d4ed8" stroke="#fff" stroke-width="'+1.6*k+'" pointer-events="none"/><text x="'+(s[0]+8*k)+'" y="'+(s[1]+4*k)+'" font-size="'+11*k+'" fill="#fff" stroke="#1d4ed8" stroke-width="'+3*k+'" paint-order="stroke" font-weight="800" pointer-events="none">'+esc(m.n)+'</text>';});
