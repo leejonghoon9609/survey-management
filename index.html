@@ -1775,6 +1775,10 @@ tr.r.wzrow>td{background:#FFFBE6!important;border-top:1.5px solid #E53935;border
 #wpEd .wq-pre .wp-btn[data-wq-pre="x"]{background:#ea580c;border-color:#ea580c}
 #wpEd .wq-pre .wp-btn:hover{filter:brightness(1.1)}
 #wpEd .wq-ebox textarea:disabled{background:#f8fafc;border-color:#e2e8f0}
+#wpEd .wq-ta{position:relative}
+#wpEd .wq-ta textarea{padding-right:38px}
+#wpEd .wq-clr{position:absolute;right:8px;top:8px;width:24px;height:24px;border-radius:50%;border:0;background:#e2e8f0;color:#475569;font-size:13px;font-weight:800;line-height:24px;text-align:center;cursor:pointer;padding:0}
+#wpEd .wq-clr:hover{background:#EA002C;color:#fff}
 #wpEd .wq-row{display:flex;gap:6px;margin-top:8px}
 #wpEd .wq-row .sp{flex:1}
 #wpEd .wq-nt{font-size:12px;color:#64748b;line-height:1.7;margin-bottom:6px}
@@ -4153,7 +4157,7 @@ body.swc-drag,body.swc-drag *{cursor:col-resize!important;user-select:none!impor
    BUILD 140: 사업 공정관리 — 측량방법(전체·실시간·탐사)을 공정판 카드 안, 「전체 물량」 제목 앞으로
    BUILD 141: 진행 단계에 「정산진행중」 추가 (정위치DB 와 완료 사이) — 일은 끝났는데 정산상황이 정산완료가 아닌 건
    ======================================================================== */
-const BUILD_NO='230';
+const BUILD_NO='231';
 const LEAD=2;   /* 표 맨 앞 고정 칸 수 : 체크바 + 순번 */
 document.getElementById('buildTag').textContent='BUILD '+BUILD_NO;
 
@@ -12145,7 +12149,7 @@ function wqArea(d){const ws=[];try{const L=tgLinkOf(d);if(L&&L.name)ws.push(L.na
   for(const re of [/[가-힣]{1,6}(?:동|읍|면)(?=[\s\d_,]|$)/,/[가-힣]{1,6}(?:시|군|구)(?=[\s_,]|$)/]){for(const w of ws){const m=String(w).match(re);if(m)return m[0];}}
   const g=wqCol(d,'행정구역');if(g)return g.split(/\s+/).pop();return '';}
 function wqHw(d,kind){let T=null;try{T=tgWzData(d);}catch(e){}const A=wqArea(d),L=T&&T.zones&&T.zLen?' (약 '+Math.round(T.zLen)+'m)':'';
-  const b=kind==='in'?'안쪽 차로 내 관로 측량(측설) 작업'+L:kind==='x'?'교차로 구간 안쪽 차로 내 관로 측량(측설) 작업 — 신호 주기 내 단시간 작업'+L:'교차로 우회전 차로 추가 구간 안쪽 차로 내 관로 측량(측설) 작업'+L;
+  const b=kind==='in'?'안쪽 차로 내 관로 측량(측설) 작업'+L:kind==='x'?'교차로 우회전 차로 추가 구간 안쪽 차로 내 관로 측량(측설) 작업'+L:'교차로 우회전 차로 추가 구간 안쪽 차로 내 관로 측량(측설) 작업'+L;
   return (A?A+' ':'')+b;}
 function wqAuto(d,W,f){if(f.a==='hw')return wqHw(d,'def');let T=null;try{T=tgWzData(d);}catch(e){}const lg=(W.log||[])[(W.log||[]).length-1];
   switch(f.a){case 'work':return d.work||'';case 'fix':return f.v;case 'by':return lg&&lg.by||cMe();
@@ -12170,7 +12174,23 @@ function wqPaint(root,p,d,W,thumb){root.innerHTML=WQ.pages[p].replace(/IMG:(\d+)
     if(f&&f.st==='def')el.classList.add('wq-d');
     if(f&&f.st==='auto'&&!(k in S.e)&&String(v||'').trim())el.classList.add('wq-a');
     const y=S.y[k];if(y){el.querySelectorAll('p').forEach(q=>{if(y.al)q.style.textAlign=y.al;});el.querySelectorAll('p span').forEach(sp=>{if(y.d)sp.style.fontSize=Math.max(5,(parseFloat(sp.style.fontSize)||12)+y.d)+'px';if(y.b!=null)sp.style.fontWeight=y.b?700:400;if(y.c)sp.style.color=y.c;});}
+    try{wqFitText(el);}catch(_){}
     if(!thumb&&WQ_SEL===k)el.classList.add('wq-on');});}
+/* [BUILD 231] 칸 글 맞추기 — 두 줄째가 5글자 이하면 글자를 줄여 한 줄로 / 두 줄이 필요하면 구절(— · , 괄호 · 띄어쓰기)에서 끊어 두 줄로 */
+var WQ_CV=null;
+function wqTW(t,font){if(!WQ_CV)WQ_CV=document.createElement('canvas').getContext('2d');WQ_CV.font=font;return WQ_CV.measureText(t).width;}
+function wqFitText(el){const box=el.querySelector('.wq-x')||el;const ps=box.querySelectorAll('p');if(ps.length!==1)return;const sp=ps[0].querySelector('span');if(!sp||ps[0].querySelectorAll('span').length!==1)return;
+  const t=sp.textContent.replace(/\u00a0/g,' ').trim();if(t.length<6)return;
+  const cs=getComputedStyle(box),W=box.clientWidth-parseFloat(cs.paddingLeft||0)-parseFloat(cs.paddingRight||0)-3;if(W<20)return;
+  const sc=getComputedStyle(sp),font=(sc.fontStyle||'normal')+' '+(sc.fontWeight||'400')+' '+sc.fontSize+' '+sc.fontFamily,tw=wqTW(t,font);if(tw<=W)return;
+  const ws=t.split(' ');let l1='',i=0;for(;i<ws.length;i++){const c=l1?l1+' '+ws[i]:ws[i];if(wqTW(c,font)>W&&l1)break;l1=c;}const rest=ws.slice(i).join(' ');
+  if(rest.replace(/\s/g,'').length<=5){const fs=parseFloat(sp.style.fontSize)||parseFloat(getComputedStyle(sp).fontSize),k=W/tw*0.98;
+    if(k>=0.7){const z=(fs*k).toFixed(2)+'px';sp.style.fontSize=z;ps[0].style.fontSize=z;ps[0].style.whiteSpace='nowrap';return;}}
+  if(tw>W*2*0.97)return;   /* 세 줄 이상은 그대로 둠 */
+  const cand=[];const add=(a,b,pri)=>{a=a.trim();b=b.trim();if(!a||!b)return;const wa=wqTW(a,font),wb=wqTW(b,font);if(wa<=W&&wb<=W)cand.push({a,b,pri,d:Math.abs(wa-wb)});};
+  [[' — ',0],[' – ',0],[' - ',1],[' · ',1],[', ',2],[' (',3]].forEach(([sep,pri])=>{let p=t.indexOf(sep);while(p>0){if(sep===', ')add(t.slice(0,p+1),t.slice(p+2),pri);else add(t.slice(0,p),t.slice(p+1),pri);p=t.indexOf(sep,p+1);}});
+  if(!cand.length){let p=t.indexOf(' ');while(p>0){add(t.slice(0,p),t.slice(p+1),9);p=t.indexOf(' ',p+1);}}
+  if(!cand.length)return;cand.sort((x,y)=>x.pri-y.pri||x.d-y.d);wqSet(el,cand[0].a+'\n'+cand[0].b);}
 /* [BUILD 227] 장표 칸 너비를 장표 크기에 맞춤 (양옆 빈자리 없앰) → 남는 너비는 편집 칸으로 */
 function wqFit(){const st=document.getElementById('wqStage'),b=document.getElementById('wqBox');if(!st||!b||!WQ)return;
   const sx=document.getElementById('wqSx');if(sx&&window.innerWidth>1100){const L=sx.lastElementChild,lw=L?Math.round(L.getBoundingClientRect().width):178,tot=sx.clientWidth;
@@ -12215,7 +12235,7 @@ function wqPanel(){const B=document.getElementById('wqBB');if(!B)return;document
     else{const v=wqVal(d,W,WQ_SEL),ms=f&&wqMiss(d,W,f),t=v!=null?v:(el?wqLines(el):'');
       h+='<div class="wq-ebox"><div class="lb">'+(f?esc(f.l):'고른 칸 · 직접 고치기')+(f?(f.st==='def'?' <em class="y">샘플 기본값 · 고칠 수 있어요</em>':f.st==='auto'&&!(WQ_SEL in S.e)&&!ms?' <em class="a">사업 정보에서 자동</em>':ms?' <em>입력 필요</em>':''):'')+'</div>'
        +'<div class="wq-tools"><button type="button" class="wp-btn" data-wq="dn" title="글자 작게">가−</button><button type="button" class="wp-btn" data-wq="up" title="글자 크게">가＋</button><button type="button" class="wp-btn" data-wq="b"><b>굵게</b></button><button type="button" class="wp-btn" data-wq="left">왼쪽</button><button type="button" class="wp-btn" data-wq="center">가운데</button><button type="button" class="wp-btn" data-wq="right">오른쪽</button><button type="button" class="wp-btn" data-wq="ck">검정</button><button type="button" class="wp-btn" data-wq="cr" style="color:#EA002C">빨강</button><button type="button" class="wp-btn" data-wq="cb" style="color:#1d4ed8">파랑</button></div>'
-       +(WQ_SEL==='0|c:2.18.5'?'<div class="wq-pre"><span>바로 넣기</span><button type="button" class="wp-btn" data-wq-pre="in">안쪽차선</button><button type="button" class="wp-btn" data-wq-pre="x">교차로</button></div>':'')+'<textarea id="wqIn" rows="'+Math.min(14,Math.max(3,String(t).split('\n').length+1))+'" placeholder="여기에 쓰면 장표에 바로 들어가요">'+esc(ms?'':t)+'</textarea>'
+       +(WQ_SEL==='0|c:2.18.5'?'<div class="wq-pre"><span>바로 넣기</span><button type="button" class="wp-btn" data-wq-pre="in">안쪽차선</button><button type="button" class="wp-btn" data-wq-pre="x">교차로</button></div>':'')+'<div class="wq-ta"><textarea id="wqIn" rows="'+Math.min(14,Math.max(3,String(t).split('\n').length+1))+'" placeholder="여기에 쓰면 장표에 바로 들어가요">'+esc(ms?'':t)+'</textarea><button type="button" class="wq-clr" data-wq-clr="1" title="글 모두 지우기">✕</button></div>'
        +'<div class="wq-row"><button type="button" class="wp-btn" data-wq="reset">'+(f&&f.st==='auto'?'자동 값으로 되돌리기':'샘플 글로 되돌리기')+'</button></div></div>';}}
   else h+='<div class="wq-ebox"><div class="lb">고칠 칸</div><textarea disabled rows="3" placeholder="이 장표는 샘플 양식 그대로예요 — 장표에서 고칠 칸을 누르면 여기에서 고쳐요"></textarea></div>';
   h+='<div class="wq-nt"><b style="color:#EA002C">빨강</b>은 꼭 채울 곳, <b style="color:#1d4ed8">파랑</b>은 사업 정보 · 탱고에서 자동으로 들어간 곳, <b style="color:#b45309">노랑</b>은 샘플 기본값(확인 후 고칠 수 있음)이에요. ↑↓ 키로 장표를 넘겨요.</div>';
@@ -12265,6 +12285,7 @@ document.addEventListener('click',e=>{const r=document.getElementById('wqSx');co
   const mv=e.target.closest('[data-wq-mv]');if(mv){wqGo(WQ_CUR+(+mv.dataset.wqMv));return;}
   const ch=e.target.closest('[data-wq-k]');if(ch){wqPick(ch.dataset.wqK);return;}
   const c=e.target.closest('#wqBox td[data-c],#wqBox .wq-s[data-s]');if(c&&(c.textContent.trim()||c.classList.contains('wq-n'))){wqPick(WQ_CUR+'|'+(c.dataset.c?'c:'+c.dataset.c:'s:'+c.dataset.s));return;}
+  const clr=e.target.closest('[data-wq-clr]');if(clr&&WQ_SEL){const k=WQ_SEL,ti=document.getElementById('wqIn');if(ti){ti.value='';ti.focus();}wqMod(d,S=>{S.e[k]='';});wqPage();wqThumb(WQ_CUR);const f=WQ_FM[k];if(f&&f.st==='need'){const em=document.querySelector('#wqBB .wq-ebox .lb em');if(em)em.textContent='입력 필요';}return;}
   const pr=e.target.closest('[data-wq-pre]');if(pr&&WQ_SEL){const k=WQ_SEL,v=wqHw(d,pr.dataset.wqPre);wqMod(d,S=>{S.e[k]=v;});wqPage();wqThumb(WQ_CUR);wqPanel();return;}
   const t=e.target.closest('[data-wq]');if(!t)return;const a=t.dataset.wq;
   if(a==='tpl'){wqPickTpl();return;}
