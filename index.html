@@ -4196,7 +4196,7 @@ body.swc-drag,body.swc-drag *{cursor:col-resize!important;user-select:none!impor
    BUILD 140: 사업 공정관리 — 측량방법(전체·실시간·탐사)을 공정판 카드 안, 「전체 물량」 제목 앞으로
    BUILD 141: 진행 단계에 「정산진행중」 추가 (정위치DB 와 완료 사이) — 일은 끝났는데 정산상황이 정산완료가 아닌 건
    ======================================================================== */
-const BUILD_NO='236';
+const BUILD_NO='237';
 const LEAD=2;   /* 표 맨 앞 고정 칸 수 : 체크바 + 순번 */
 document.getElementById('buildTag').textContent='BUILD '+BUILD_NO;
 
@@ -12428,7 +12428,8 @@ function wgDraw(){const d=wpCurD(),W=d&&wqW(d),G=d&&wgGeo(d),sv=document.getElem
   if(WG_MODE&&WG_ST){const p=wgAt(G.lines[WG_ST.li],WG_ST.d),q=wgS(G,p[0],p[1]);h+='<circle cx="'+q[0]+'" cy="'+q[1]+'" r="'+7*k+'" fill="#FFB400" stroke="#111" stroke-width="'+2*k+'" pointer-events="none"/>';}
   if(WG_MODE&&WG_HOV){const p=wgAt(G.lines[WG_HOV.li],WG_HOV.d),q=wgS(G,p[0],p[1]);h+=WG_HOV.snap?'<circle cx="'+q[0]+'" cy="'+q[1]+'" r="'+13*k+'" fill="none" stroke="#FFB400" stroke-width="'+3*k+'" pointer-events="none"/><circle cx="'+q[0]+'" cy="'+q[1]+'" r="'+4*k+'" fill="#FFB400" pointer-events="none"/>':'<circle cx="'+q[0]+'" cy="'+q[1]+'" r="'+5*k+'" fill="#fff" stroke="#111" stroke-width="'+2*k+'" pointer-events="none"/>';}
   sv.setAttribute('viewBox',WG_VB.map(v=>v.toFixed(3)).join(' '));sv.innerHTML=h;
-  clearTimeout(WG_TT);WG_TT=setTimeout(()=>{try{wgTiles(G);}catch(e){}},WG_DRAG?90:0);
+  {const ts=document.getElementById('wgTsv');if(ts)ts.setAttribute('viewBox',WG_VB.map(v=>v.toFixed(3)).join(' '));}   /* [BUILD 237] 정사영상도 관로선과 같은 순간에 움직임 — 새 타일만 조금 뒤에 */
+  clearTimeout(WG_TT);WG_TT=setTimeout(()=>{try{wgTiles(G);}catch(e){}},WG_DRAG?60:0);
   const dr=document.getElementById('wgDraw');if(dr)dr.classList.toggle('on',WG_MODE);const mp=document.getElementById('wgMap');if(mp)mp.classList.toggle('draw',WG_MODE);
   const hi=document.getElementById('wgHint');if(hi)hi.textContent=WG_MODE?(WG_ST?'종료점을 누르세요 · 같은 관로선 위 · Esc 취소':'관로선 위를 눌러 구간 시작점'):(!G.lines.length?'탱고에 통신관로선이 없어요':'');
   const un=document.getElementById('wgUndo');if(un)un.disabled=!WG_HIST.length;}
