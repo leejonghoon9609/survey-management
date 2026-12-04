@@ -4157,7 +4157,7 @@ body.swc-drag,body.swc-drag *{cursor:col-resize!important;user-select:none!impor
    BUILD 140: 사업 공정관리 — 측량방법(전체·실시간·탐사)을 공정판 카드 안, 「전체 물량」 제목 앞으로
    BUILD 141: 진행 단계에 「정산진행중」 추가 (정위치DB 와 완료 사이) — 일은 끝났는데 정산상황이 정산완료가 아닌 건
    ======================================================================== */
-const BUILD_NO='231';
+const BUILD_NO='232';
 const LEAD=2;   /* 표 맨 앞 고정 칸 수 : 체크바 + 순번 */
 document.getElementById('buildTag').textContent='BUILD '+BUILD_NO;
 
@@ -12238,8 +12238,8 @@ function wqPanel(){const B=document.getElementById('wqBB');if(!B)return;document
        +(WQ_SEL==='0|c:2.18.5'?'<div class="wq-pre"><span>바로 넣기</span><button type="button" class="wp-btn" data-wq-pre="in">안쪽차선</button><button type="button" class="wp-btn" data-wq-pre="x">교차로</button></div>':'')+'<div class="wq-ta"><textarea id="wqIn" rows="'+Math.min(14,Math.max(3,String(t).split('\n').length+1))+'" placeholder="여기에 쓰면 장표에 바로 들어가요">'+esc(ms?'':t)+'</textarea><button type="button" class="wq-clr" data-wq-clr="1" title="글 모두 지우기">✕</button></div>'
        +'<div class="wq-row"><button type="button" class="wp-btn" data-wq="reset">'+(f&&f.st==='auto'?'자동 값으로 되돌리기':'샘플 글로 되돌리기')+'</button></div></div>';}}
   else h+='<div class="wq-ebox"><div class="lb">고칠 칸</div><textarea disabled rows="3" placeholder="이 장표는 샘플 양식 그대로예요 — 장표에서 고칠 칸을 누르면 여기에서 고쳐요"></textarea></div>';
-  h+='<div class="wq-nt"><b style="color:#EA002C">빨강</b>은 꼭 채울 곳, <b style="color:#1d4ed8">파랑</b>은 사업 정보 · 탱고에서 자동으로 들어간 곳, <b style="color:#b45309">노랑</b>은 샘플 기본값(확인 후 고칠 수 있음)이에요. ↑↓ 키로 장표를 넘겨요.</div>';
-  h+=wqChips(d,W);B.innerHTML=h;const ti=document.getElementById('wqIn');if(ti&&WQ_FOC&&document.activeElement===document.body){ti.focus({preventScroll:true});ti.setSelectionRange(ti.value.length,ti.value.length);}WQ_FOC=false;}
+  /* [BUILD 232] 색 안내 · 「이 장표에서 채우는 곳」 칩 뺌 */
+  B.innerHTML=h;const ti=document.getElementById('wqIn');if(ti&&WQ_FOC&&document.activeElement===document.body){ti.focus({preventScroll:true});ti.setSelectionRange(ti.value.length,ti.value.length);}WQ_FOC=false;}
 function wqGo(i){if(!WQ)return;wqFlush();WQ_CUR=(i+WQ.pages.length)%WQ.pages.length;WQ_SEL=null;WQ_TAB='ed';wqPage();wqPanel();document.querySelectorAll('#wqLs .wq-th').forEach(b=>b.classList.toggle('on',+b.dataset.wqI===WQ_CUR));const t=document.querySelector('#wqLs .wq-th.on');if(t)t.scrollIntoView({block:'nearest'});}
 function wqPick(k){const p=+k.split('|')[0];if(p!==WQ_CUR){WQ_CUR=p;document.querySelectorAll('#wqLs .wq-th').forEach(b=>b.classList.toggle('on',+b.dataset.wqI===WQ_CUR));}WQ_SEL=k;WQ_TAB='ed';WQ_FOC=true;wqPage();const a=document.activeElement;if(a&&a.blur)a.blur();wqPanel();}
 async function wqPicPut(d,k,file){if(!file||!/^image\//.test(file.type)){toast('그림 파일만 올릴 수 있어요',true);return;}
