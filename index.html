@@ -1768,6 +1768,9 @@ tr.r.wzrow>td{background:#FFFBE6!important;border-top:1.5px solid #E53935;border
 #wpEd .wq-tools{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px}
 #wpEd .wq-tools .wp-btn{padding:4px 8px;font-size:12px}
 #wpEd .wq-ebox textarea{width:100%;box-sizing:border-box;border:1px solid #93c5fd;border-radius:8px;padding:8px 10px;font-family:inherit;font-size:13.5px;line-height:1.5;resize:vertical;background:#fff}
+#wpEd .wq-pre{display:flex;align-items:center;gap:6px;margin-bottom:6px}
+#wpEd .wq-pre span{font-size:12px;font-weight:700;color:#475569}
+#wpEd .wq-pre .wp-btn{padding:4px 12px;font-size:12.5px;border-color:#fcd34d;background:#fffbeb;color:#92400e}
 #wpEd .wq-row{display:flex;gap:6px;margin-top:8px}
 #wpEd .wq-row .sp{flex:1}
 #wpEd .wq-nt{font-size:12px;color:#64748b;line-height:1.7;margin-bottom:6px}
@@ -4146,7 +4149,7 @@ body.swc-drag,body.swc-drag *{cursor:col-resize!important;user-select:none!impor
    BUILD 140: 사업 공정관리 — 측량방법(전체·실시간·탐사)을 공정판 카드 안, 「전체 물량」 제목 앞으로
    BUILD 141: 진행 단계에 「정산진행중」 추가 (정위치DB 와 완료 사이) — 일은 끝났는데 정산상황이 정산완료가 아닌 건
    ======================================================================== */
-const BUILD_NO='228';
+const BUILD_NO='229';
 const LEAD=2;   /* 표 맨 앞 고정 칸 수 : 체크바 + 순번 */
 document.getElementById('buildTag').textContent='BUILD '+BUILD_NO;
 
@@ -12037,7 +12040,7 @@ var WQ_FORCE=null,WQ_K='wpt:tpl',WQ=null,WQ_AT=0,WQ_URL=[],WQ_BUSY=false,WQ_ERR=
 var WQ_META=[['통합 작업계획서 (갑지)','자동',''],['작업개요','자동 + 표준',''],['신호수 · 작업지휘자 지정','표준',''],['작업방법 · 절차','표준',''],['위험요인 선정 · 예방대책','확인','k'],['작업계획도 (전체)','탱고','t'],['작업계획도 (전체) 로드뷰','캡처','c'],['작업계획도 1-1','탱고','t'],['1-1 로드뷰','캡처','c'],['작업계획도 1-2','탱고','t'],['1-2 로드뷰','캡처','c'],['작업계획도 1-3','탱고','t'],['1-3 로드뷰','캡처','c'],['이동측량 안전 배치 상세','표준',''],['특별안전보건교육 ①','자동 첨부',''],['특별안전보건교육 ②','자동 첨부',''],['특별안전보건교육 ③','자동 첨부',''],['특별안전보건교육 ④','자동 첨부',''],['특별안전보건교육 ⑤','자동 첨부',''],['특별안전보건교육 ⑥','자동 첨부','']];
 /* 채울 곳 (샘플 양식의 칸 번호 기준) — a: 자동 값 종류 / n: 꼭 채울 곳 / i: 사진 */
 var WQ_FL=(function(){const A=(p,s,l,a,v)=>({p,s,l,st:'auto',a,v}),N=(p,s,l)=>({p,s,l,st:'need'}),Y=(p,s,l)=>({p,s,l,st:'def'}),I=(p,s,l)=>({p,s,l,st:'need',img:1});return [
-  A(0,'c:2.17.5','현장명','work'),N(0,'c:2.18.5','고위험 작업명'),Y(0,'c:2.7.0','건설기계 (방호차)'),A(0,'c:2.19.14','작성일자','date'),N(0,'c:2.19.23','위험등급'),A(0,'c:2.20.14','작성자','by'),Y(0,'c:2.21.14','검토자 1 (도급사 관리감독자)'),Y(0,'c:2.22.14','협조자 1 (도급사 안전관리자)'),Y(0,'c:2.23.14','승인자 (지사장)'),
+  A(0,'c:2.17.5','현장명','work'),({p:0,s:'c:2.18.5',l:'고위험 작업명',st:'def',a:'hw'}),Y(0,'c:2.7.0','건설기계 (방호차)'),A(0,'c:2.19.14','작성일자','date'),N(0,'c:2.19.23','위험등급'),A(0,'c:2.20.14','작성자','by'),Y(0,'c:2.21.14','검토자 1 (도급사 관리감독자)'),Y(0,'c:2.22.14','협조자 1 (도급사 안전관리자)'),Y(0,'c:2.23.14','승인자 (지사장)'),
   N(1,'c:2.2.1','국소명'),N(1,'c:2.4.1','작업 시작'),N(1,'c:2.4.3','작업 종료'),A(1,'c:3.1.1','1구간 위치','fix','승인구간 시점 ~ 종점'),A(1,'c:3.1.2','1구간 길이','zlen'),N(1,'c:3.1.3','1구간 맨홀'),A(1,'c:3.4.1','계 · 위치','area'),A(1,'c:3.4.2','계 · 길이','zlen'),A(1,'c:3.4.3','계 · 전체 관로','tlen'),A(1,'c:3.4.4','계 · 비율','rate'),N(1,'c:2.6.1','지장물'),N(1,'c:2.7.3','도로형태'),
   N(2,'c:2.1.1','신호수 (전원 각각)'),N(2,'c:2.3.1','작업지휘자 (소속 · 성명 · 연락처)'),
   N(3,'c:4.1.1','작업총괄'),N(3,'c:4.2.1','측량 (2명)'),N(3,'c:4.3.1','신호수 · 후방 (2명)'),N(3,'c:4.4.1','신호수 · 전방 (1명)'),
@@ -12129,12 +12132,23 @@ function wqSh(W){W.sh=W.sh&&typeof W.sh==='object'?W.sh:{};['e','y','p'].forEach
 function wqFlush(){clearTimeout(WQ_ST);if(!WQ_PW)return;const x=WQ_PW;WQ_PW=null;wpSave(x.d,x.W,null,null,true);}
 function wqMod(d,fn){const W=wqW(d);if(!W)return;fn(wqSh(W));WQ_PW={d,W};clearTimeout(WQ_ST);WQ_ST=setTimeout(wqFlush,700);}
 function wqCol(d,lab){try{const c=DISP.find(x=>x.label===lab);return c?String(d.row[c.idx]==null?'':d.row[c.idx]).trim():'';}catch(e){return '';}}
-function wqAuto(d,W,f){let T=null;try{T=tgWzData(d);}catch(e){}const lg=(W.log||[])[(W.log||[]).length-1];
+/* [BUILD 229] 고위험 작업명 — 사업 지역을 찾아 샘플 문장의 「테헤란로」 자리에 넣음 · 「안쪽차선」 「교차로」 버튼으로 바로 넣기 */
+function wqArea(d){const ws=[];try{const L=tgLinkOf(d);if(L&&L.name)ws.push(L.name);}catch(e){}ws.push(d.work||'');
+  const NOT=/(관로|선로|통로|도로|경로|회로|수로|진로|철로|배관로)$/;
+  for(const w of ws){const m=String(w).match(/[가-힣0-9]+(?:대로|로|길)(?=[\s(_~\-,]|$)/g);if(m){const r=m.find(x=>!NOT.test(x)&&x.length>=2&&!/^\d/.test(x));if(r)return r;}}
+  const GEN=/^(순수지장|일반|원인자\d*|지자체|건물신축|신축|신축국사|인입관로|간선망|도로확장|관로|지장이설|지중화|정비사업)$/,GIN=/(관로|도로|확장|지자체|건물|원인자|일반|주$|^\d+$|차$|공사)/;
+  for(const w of ws){const tk=String(w).split(/[_\[\]]/).map(x=>x.trim()).filter(Boolean);for(const t of tk){const m=t.match(/^([가-힣][가-힣0-9]{1,})\(([^)]*)\)/);if(m&&!GEN.test(m[1])&&!GIN.test(m[2])&&!/(SK|뉴젠스|통신|엘케이|세하|한성|조광|부민|동서|세광)/.test(m[1]))return m[1];}}
+  for(const re of [/[가-힣]{1,6}(?:동|읍|면)(?=[\s\d_,]|$)/,/[가-힣]{1,6}(?:시|군|구)(?=[\s_,]|$)/]){for(const w of ws){const m=String(w).match(re);if(m)return m[0];}}
+  const g=wqCol(d,'행정구역');if(g)return g.split(/\s+/).pop();return '';}
+function wqHw(d,kind){let T=null;try{T=tgWzData(d);}catch(e){}const A=wqArea(d),L=T&&T.zones&&T.zLen?' (약 '+Math.round(T.zLen)+'m)':'';
+  const b=kind==='in'?'안쪽 차로 내 관로 측량(측설) 작업'+L:kind==='x'?'교차로 구간 안쪽 차로 내 관로 측량(측설) 작업 — 신호 주기 내 단시간 작업'+L:'교차로 우회전 차로 추가 구간 안쪽 차로 내 관로 측량(측설) 작업'+L;
+  return (A?A+' ':'')+b;}
+function wqAuto(d,W,f){if(f.a==='hw')return wqHw(d,'def');let T=null;try{T=tgWzData(d);}catch(e){}const lg=(W.log||[])[(W.log||[]).length-1];
   switch(f.a){case 'work':return d.work||'';case 'fix':return f.v;case 'by':return lg&&lg.by||cMe();
     case 'date':{const t=new Date(lg&&lg.at||Date.now());return t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');}
     case 'zlen':return T&&T.zones?'약 '+T.zLen.toFixed(1)+'m':'';case 'area':return wqCol(d,'행정구역');
     case 'tlen':return T&&T.len?'전체 관로 약 '+Math.round(T.len).toLocaleString()+'m 중':'';case 'rate':return T&&T.len&&T.zLen?'약 '+Math.round(T.zLen/T.len*100)+'%':'';}return '';}
-function wqVal(d,W,k){const S=wqSh(W);if(k in S.e)return S.e[k];const f=WQ_FM[k];return f&&f.st==='auto'?wqAuto(d,W,f):null;}
+function wqVal(d,W,k){const S=wqSh(W);if(k in S.e)return S.e[k];const f=WQ_FM[k];return f&&(f.st==='auto'||(f.st==='def'&&f.a))?wqAuto(d,W,f):null;}
 function wqMiss(d,W,f){const k=wqK(f);if(f.st==='def')return false;if(f.img)return !wqSh(W).p[k];return !String(wqVal(d,W,k)||'').trim();}
 function wqLeftP(d,W,p){if(!WQ)return 0;return WQ_FL.filter(f=>f.p===p&&p<WQ.pages.length&&wqMiss(d,W,f)).length;}
 function wqLeft(d){const W=wqW(d);if(!W||!WQ)return 0;let n=0;for(let p=0;p<WQ.pages.length;p++)n+=wqLeftP(d,W,p);return n;}
@@ -12195,7 +12209,7 @@ function wqPanel(){const B=document.getElementById('wqBB');if(!B)return;document
     else{const v=wqVal(d,W,WQ_SEL),ms=f&&wqMiss(d,W,f),t=v!=null?v:(el?wqLines(el):'');
       h+='<div class="wq-ebox"><div class="lb">'+(f?esc(f.l):'고른 칸 · 직접 고치기')+(f?(f.st==='def'?' <em class="y">샘플 기본값 · 고칠 수 있어요</em>':f.st==='auto'&&!(WQ_SEL in S.e)&&!ms?' <em class="a">사업 정보에서 자동</em>':ms?' <em>입력 필요</em>':''):'')+'</div>'
        +'<div class="wq-tools"><button type="button" class="wp-btn" data-wq="dn" title="글자 작게">가−</button><button type="button" class="wp-btn" data-wq="up" title="글자 크게">가＋</button><button type="button" class="wp-btn" data-wq="b"><b>굵게</b></button><button type="button" class="wp-btn" data-wq="left">왼쪽</button><button type="button" class="wp-btn" data-wq="center">가운데</button><button type="button" class="wp-btn" data-wq="right">오른쪽</button><button type="button" class="wp-btn" data-wq="ck">검정</button><button type="button" class="wp-btn" data-wq="cr" style="color:#EA002C">빨강</button><button type="button" class="wp-btn" data-wq="cb" style="color:#1d4ed8">파랑</button></div>'
-       +'<textarea id="wqIn" rows="'+Math.min(14,Math.max(3,String(t).split('\n').length+1))+'" placeholder="여기에 쓰면 장표에 바로 들어가요">'+esc(ms?'':t)+'</textarea>'
+       +(WQ_SEL==='0|c:2.18.5'?'<div class="wq-pre"><span>바로 넣기</span><button type="button" class="wp-btn" data-wq-pre="in">안쪽차선</button><button type="button" class="wp-btn" data-wq-pre="x">교차로</button></div>':'')+'<textarea id="wqIn" rows="'+Math.min(14,Math.max(3,String(t).split('\n').length+1))+'" placeholder="여기에 쓰면 장표에 바로 들어가요">'+esc(ms?'':t)+'</textarea>'
        +'<div class="wq-row"><button type="button" class="wp-btn" data-wq="reset">'+(f&&f.st==='auto'?'자동 값으로 되돌리기':'샘플 글로 되돌리기')+'</button><span class="sp"></span><button type="button" class="wp-btn" data-wq="close">닫기</button></div></div>';}}
   else h+='<div class="wq-nt">장표에서 고칠 칸을 누르세요. <b style="color:#EA002C">빨강</b>은 꼭 채울 곳, <b style="color:#1d4ed8">파랑</b>은 사업 정보 · 탱고에서 자동으로 들어간 곳, <b style="color:#b45309">노랑</b>은 샘플 기본값(확인 후 고칠 수 있음)이에요. ↑↓ 키로 장표를 넘겨요.</div>';
   h+=wqChips(d,W);B.innerHTML=h;const ti=document.getElementById('wqIn');if(ti&&document.activeElement===document.body){ti.focus({preventScroll:true});ti.setSelectionRange(ti.value.length,ti.value.length);}}
@@ -12244,6 +12258,7 @@ document.addEventListener('click',e=>{const r=document.getElementById('wqSx');co
   const mv=e.target.closest('[data-wq-mv]');if(mv){wqGo(WQ_CUR+(+mv.dataset.wqMv));return;}
   const ch=e.target.closest('[data-wq-k]');if(ch){wqPick(ch.dataset.wqK);return;}
   const c=e.target.closest('#wqBox td[data-c],#wqBox .wq-s[data-s]');if(c&&(c.textContent.trim()||c.classList.contains('wq-n'))){wqPick(WQ_CUR+'|'+(c.dataset.c?'c:'+c.dataset.c:'s:'+c.dataset.s));return;}
+  const pr=e.target.closest('[data-wq-pre]');if(pr&&WQ_SEL){const k=WQ_SEL,v=wqHw(d,pr.dataset.wqPre);wqMod(d,S=>{S.e[k]=v;});wqPage();wqThumb(WQ_CUR);wqPanel();return;}
   const t=e.target.closest('[data-wq]');if(!t)return;const a=t.dataset.wq;
   if(a==='tpl'){wqPickTpl();return;}
   if(!WQ_SEL)return;const k=WQ_SEL;
