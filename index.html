@@ -4143,7 +4143,7 @@ body.swc-drag,body.swc-drag *{cursor:col-resize!important;user-select:none!impor
    BUILD 140: 사업 공정관리 — 측량방법(전체·실시간·탐사)을 공정판 카드 안, 「전체 물량」 제목 앞으로
    BUILD 141: 진행 단계에 「정산진행중」 추가 (정위치DB 와 완료 사이) — 일은 끝났는데 정산상황이 정산완료가 아닌 건
    ======================================================================== */
-const BUILD_NO='226';
+const BUILD_NO='227';
 const LEAD=2;   /* 표 맨 앞 고정 칸 수 : 체크바 + 순번 */
 document.getElementById('buildTag').textContent='BUILD '+BUILD_NO;
 
@@ -12149,7 +12149,13 @@ function wqPaint(root,p,d,W,thumb){root.innerHTML=WQ.pages[p].replace(/IMG:(\d+)
     if(f&&f.st==='auto'&&!(k in S.e)&&String(v||'').trim())el.classList.add('wq-a');
     const y=S.y[k];if(y){el.querySelectorAll('p').forEach(q=>{if(y.al)q.style.textAlign=y.al;});el.querySelectorAll('p span').forEach(sp=>{if(y.d)sp.style.fontSize=Math.max(5,(parseFloat(sp.style.fontSize)||12)+y.d)+'px';if(y.b!=null)sp.style.fontWeight=y.b?700:400;if(y.c)sp.style.color=y.c;});}
     if(!thumb&&WQ_SEL===k)el.classList.add('wq-on');});}
-function wqFit(){const st=document.getElementById('wqStage'),b=document.getElementById('wqBox');if(!st||!b||!WQ)return;const k=Math.max(.2,Math.min((st.clientWidth-28)/WQ.w,(st.clientHeight-28)/WQ.h,1.8));b.style.width=WQ.w+'px';b.style.height=WQ.h+'px';b.style.transform='translate(-50%,-50%) scale('+k+')';}
+/* [BUILD 227] 장표 칸 너비를 장표 크기에 맞춤 (양옆 빈자리 없앰) → 남는 너비는 편집 칸으로 */
+function wqFit(){const st=document.getElementById('wqStage'),b=document.getElementById('wqBox');if(!st||!b||!WQ)return;
+  const sx=document.getElementById('wqSx');if(sx&&window.innerWidth>1100){const L=sx.lastElementChild,lw=L?Math.round(L.getBoundingClientRect().width):178,tot=sx.clientWidth;
+    let gw=Math.round(WQ.w*Math.min((st.clientHeight-24)/WQ.h,1.8)+24);gw=Math.max(360,Math.min(gw,tot-lw-320));
+    if(+sx.dataset.gw!==gw){sx.dataset.gw=gw;sx.style.gridTemplateColumns=gw+'px minmax(300px,1fr) '+lw+'px';}}
+  else if(sx&&sx.dataset.gw){delete sx.dataset.gw;sx.style.gridTemplateColumns='';}
+  const k=Math.max(.2,Math.min((st.clientWidth-24)/WQ.w,(st.clientHeight-24)/WQ.h,1.8));b.style.width=WQ.w+'px';b.style.height=WQ.h+'px';b.style.transform='translate(-50%,-50%) scale('+k+')';}
 var WQ_RO=null;
 function wqShell(){return '<div class="wq-sx" id="wqSx"><section class="wq-g"><div class="wq-h" id="wqGH"></div><div class="wq-stage" id="wqStage"><div class="wq-note" id="wqNote" hidden>그림은 샘플이에요 · 이 사업 구간 그림은 탱고 연동 다음 빌드에서 바뀌어요</div><div class="wq-box" id="wqBox"><div class="wq-pg"></div></div></div></section>'
   +'<section class="wq-b"><div class="wq-tabs">'+[['ed','장표 편집'],['ap','일정 · 승인'],['lg','이력']].map(t=>'<button type="button" data-wq-tab="'+t[0]+'">'+t[1]+'</button>').join('')+'</div><div class="wq-bb" id="wqBB"></div></section>'
