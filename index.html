@@ -4407,7 +4407,7 @@ body.swc-drag,body.swc-drag *{cursor:col-resize!important;user-select:none!impor
    BUILD 140: 사업 공정관리 — 측량방법(전체·실시간·탐사)을 공정판 카드 안, 「전체 물량」 제목 앞으로
    BUILD 141: 진행 단계에 「정산진행중」 추가 (정위치DB 와 완료 사이) — 일은 끝났는데 정산상황이 정산완료가 아닌 건
    ======================================================================== */
-const BUILD_NO='275';
+const BUILD_NO='276';
 const LEAD=2;   /* 표 맨 앞 고정 칸 수 : 체크바 + 순번 */
 document.getElementById('buildTag').textContent='BUILD '+BUILD_NO;
 
@@ -13313,17 +13313,22 @@ function wg6Svg(d,W,G,w,h){const b=wg6Bounds(G);if(!b)return '';const [x0,y0,x1,
   try{const se=S.se||{};if(L.length)[['s',L[0],L[0].a,'시점','#1d4ed8',[-70,-34]],['e',L[L.length-1],L[L.length-1].b,'종점','#ea580c',[26,26]]].forEach(([wk,sg,dd,tx,cc,df])=>{const l=G.lines[sg.li];if(!l)return;const p=wgAt(l,dd),q=wgS(G,p[0],p[1]),lo=Array.isArray(se[wk])?se[wk]:df;
     o+='<g transform="translate('+q[0]+','+q[1]+') scale('+k+')"><line x1="0" y1="0" x2="'+(lo[0]+19)+'" y2="'+lo[1]+'" stroke="'+cc+'" stroke-width="1.1" stroke-dasharray="4 3"/><circle r="3.2" fill="'+cc+'" stroke="#fff" stroke-width="1.1"/><g transform="translate('+lo[0]+','+lo[1]+')"><rect x="0" y="-9" width="38" height="18" rx="5" fill="'+cc+'"/><text x="19" y="4.5" text-anchor="middle" font-size="11" font-weight="800" fill="#fff">'+tx+'</text></g></g>';});}catch(_){}
   return '<svg viewBox="'+VB.map(v=>v.toFixed(3)).join(' ')+'" preserveAspectRatio="xMidYMid slice" width="100%" height="100%" style="display:block;background:#cbd5e1">'+o+'</svg>';}
-function wg6Ctl(lane){return lane==='교차로'?'신호 주기 내 단시간 작업':'신호수 유도하에 걸어가며 이동측량';}
-function wg6Val(d,W,r,c){const R=wgRows(d,W);if(!R)return null;const row=R.rows[r-1];if(!row)return null;return c===0?row[0]:c===1?row[1]:c===2?row[2]:wg6Ctl(row[4]);}
-(function(){const _v=wqVal;wqVal=function(d,W,k){const m=/^5\|c:18\.(\d+)\.([0-3])$/.exec(k||'');if(m){const S=wqSh(W);if(k in S.e&&String(S.e[k]).trim())return S.e[k];const v=wg6Val(d,W,+m[1],+m[2]);if(v!=null)return v;}return _v(d,W,k);};})();
+function wg6Ctl(lane){return lane==='교차로'?'방호차, 에어간판, 안내판으로 통제로 안전확보\n신호수 상주로 추락위험방지':'방호차, 에어간판, 라바콘으로 통제로 안전확보\n신호수 및 안내판 보호하에 작업자 측량';}   /* [BUILD 276] 종훈님 문구 */
+function wg6Road(lane){return lane==='교차로'?'교차로':(!lane||lane==='안쪽 차로')?'도로 안쪽차선':lane;}
+function wg6Val(d,W,r,c){const R=wgRows(d,W);if(!R)return null;const row=R.rows[r-1];if(!row)return null;return c===0?row[0]:c===1?row[1]:c===2?row[2]:c===4?wg6Road(row[4]):wg6Ctl(row[4]);}
+(function(){const _v=wqVal;wqVal=function(d,W,k){const m=/^5\|c:18\.(\d+)\.([0-4])$/.exec(k||'');if(m){const S=wqSh(W);if(k in S.e&&String(S.e[k]).trim())return S.e[k];const v=wg6Val(d,W,+m[1],+m[2]);if(v!=null)return v;}return _v(d,W,k);};})();
 function wg6Paint(root,d,W,thumb){const G=wgGeo(d);if(!G||G.err||!G.lines)return false;const S=wqSh(W),R=wgRows(d,W);
   const img=[...root.querySelectorAll('img')].find(i=>Math.abs(parseFloat(i.style.left)-35.2)<1.5&&parseFloat(i.style.height)>150);
   if(img){const w=parseFloat(img.style.width),h=parseFloat(img.style.height),dv=document.createElement('div');dv.className='wq-s wq-map6';dv.style.cssText=img.style.cssText+';overflow:hidden;border:0.8px solid #94a3b8';dv.innerHTML=wg6Svg(d,W,G,w,h);dv.title='작업개요 구간 지도와 같아요 — 고치려면 「2. 작업개요」에서';img.replaceWith(dv);}
   if(R){const c0=root.querySelector('td[data-c="18.1.0"]');if(c0){const tb=c0.closest('table'),rows=[...tb.querySelectorAll('tr')],head=rows[0],t1=rows[1],t2=rows[2]||rows[1],par=t1.parentNode,n=Math.max(1,R.rows.length);
+    try{const cg=tb.querySelector('colgroup');if(cg&&cg.children.length===4){const W5=[38,158,54,76,204.4];const nc=cg.children[2].cloneNode(true);cg.insertBefore(nc,cg.children[3]);[...cg.children].forEach((c,i)=>{c.style.width=W5[i]+'px';});   /* [BUILD 276] 범위 줄이고 「도로」 칸 */
+      [head,t1,t2].forEach((tr,ti)=>{if(ti===2&&t2===t1)return;const a=tr.querySelector('td[data-c$=".2"]'),b=tr.querySelector('td[data-c$=".3"]');if(!a||!b)return;const x=a.cloneNode(true);x.dataset.c=a.dataset.c.replace(/\.2$/,'.4');b.parentNode.insertBefore(x,b);if(tr===head)wqSet(x,'도로');});}}catch(_){}
     const hH=parseFloat(head.style.height)||20,rH=parseFloat(t1.style.height)||28,avail=140-hH,rh=Math.min(rH,avail/n);rows.slice(1).forEach(r=>r.remove());
     for(let i=0;i<n;i++){const tr=(i%2?t2:t1).cloneNode(true);tr.style.height=rh+'px';tr.querySelectorAll('td[data-c]').forEach(td=>{const c=+td.dataset.c.split('.')[2],k='5|c:18.'+(i+1)+'.'+c;td.dataset.c='18.'+(i+1)+'.'+c;td.className='';
         const has=k in S.e&&String(S.e[k]).trim(),v=has?S.e[k]:(wg6Val(d,W,i+1,c)||'');const p=td.querySelector('p'),sp=td.querySelector('p span');if(p&&sp){p.querySelectorAll('span').forEach((x,j)=>{if(j)x.remove();});}
         wqSet(td,v);try{wqApplyY(td,S.y[k]);}catch(_){}if(c>0)td.classList.add(has?'wq-g':'wq-a');if(!thumb&&WQ_SEL===k)td.classList.add('wq-on');});par.appendChild(tr);}
+    tb.querySelectorAll('td[data-c^="18."]').forEach(td=>{if(/^18\.0\./.test(td.dataset.c))return;const ps=[...td.querySelectorAll('p')];if(ps.length<1)return;ps.forEach(q=>{q.style.whiteSpace='nowrap';q.style.lineHeight='1.25';});const sp=[...td.querySelectorAll('p,span')];sp.forEach(x=>{x.dataset.fz6=parseFloat(x.style.fontSize)||9.4;});
+      for(let f=1;f>=0.6;f-=0.04){sp.forEach(x=>{x.style.fontSize=(x.dataset.fz6*f).toFixed(2)+'px';});const cw=Math.max(...ps.map(q=>[...q.querySelectorAll('span')].reduce((x,y)=>x+y.offsetWidth,0))),cs=getComputedStyle(td),av=td.clientWidth-parseFloat(cs.paddingLeft||0)-parseFloat(cs.paddingRight||0)-4;if(cw<=av)break;}});   /* 한 줄씩 칸 안에 */
     if(rh<rH)tb.querySelectorAll('td[data-c^="18."]').forEach(td=>{td.style.paddingTop=td.style.paddingBottom='0px';});}
     const t=root.querySelector('.wq-s[data-s="2"]');if(t&&!('5|s:2' in S.e)){const sp=[...t.querySelectorAll('span')].find(x=>/약\s*\d+m/.test(x.textContent));if(sp)sp.textContent=sp.textContent.replace(/약\s*[\d.]+m/,R.sum[2]);else{const all=t.querySelector('.wq-x')||t;const s2=[...all.querySelectorAll('span')];const last=s2[s2.length-1];if(last&&/m\)/.test(t.textContent))last.textContent=last.textContent.replace(/약\s*[\d.]+m/,R.sum[2]);}}}
   return true;}
