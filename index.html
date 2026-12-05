@@ -1841,6 +1841,12 @@ tr.r.wzrow>td{background:#FFFBE6!important;border-top:1.5px solid #E53935;border
 #wpEd .wg-hint{font-size:12px;font-weight:700;color:#b45309}
 #wpEd .wg-map{flex:1;position:relative;background:#26302a;overflow:hidden;cursor:grab;touch-action:none;min-height:180px}
 #wpEd .wq-bb.wg-on{overflow:hidden}
+#p-wp .wq-pg .wg-ii{width:100%;border:0;background:transparent;font:inherit;color:inherit;text-align:center;padding:0;margin:0;outline:0;font-weight:inherit;box-sizing:border-box}
+#p-wp .wq-pg select.wg-ii{appearance:none;-webkit-appearance:none;cursor:pointer;text-align-last:center}
+#p-wp .wq-pg .wg-ii:focus{background:#fff;box-shadow:0 0 0 1.5px #1d4ed8}
+#p-wp .wq-pg .wg-ix{position:absolute;right:1px;top:50%;transform:translateY(-50%);font-size:9px;color:#94a3b8;cursor:pointer;display:none;padding:0 2px;line-height:1}
+#p-wp .wq-pg tr:hover .wg-ix{display:inline}
+#p-wp .wq-pg .wg-ix:hover{color:#EA002C}
 #wpEd .wg-sb{border:2px solid #44546a;border-radius:10px;padding:8px 10px;margin-bottom:8px;background:#fff;flex:none;overflow-x:auto}
 #wpEd .wg-sbh{display:flex;align-items:baseline;gap:8px;margin-bottom:6px;flex-wrap:wrap}
 #wpEd .wg-sbh b{font-size:13.5px;color:#0f172a}
@@ -4236,7 +4242,7 @@ body.swc-drag,body.swc-drag *{cursor:col-resize!important;user-select:none!impor
    BUILD 140: 사업 공정관리 — 측량방법(전체·실시간·탐사)을 공정판 카드 안, 「전체 물량」 제목 앞으로
    BUILD 141: 진행 단계에 「정산진행중」 추가 (정위치DB 와 완료 사이) — 일은 끝났는데 정산상황이 정산완료가 아닌 건
    ======================================================================== */
-const BUILD_NO='244';
+const BUILD_NO='245';
 const LEAD=2;   /* 표 맨 앞 고정 칸 수 : 체크바 + 순번 */
 document.getElementById('buildTag').textContent='BUILD '+BUILD_NO;
 
@@ -12365,7 +12371,7 @@ document.addEventListener('click',e=>{const r=document.getElementById('wqSx');co
   const th=e.target.closest('[data-wq-i]');if(th){wqGo(+th.dataset.wqI);return;}
   const mv=e.target.closest('[data-wq-mv]');if(mv){wqGo(WQ_CUR+(+mv.dataset.wqMv));return;}
   const ch=e.target.closest('[data-wq-k]');if(ch){wqPick(ch.dataset.wqK);return;}
-  const c=e.target.closest('#wqBox td[data-c],#wqBox .wq-s[data-s]');if(c&&(c.textContent.trim()||c.classList.contains('wq-n'))){wqPick(WQ_CUR+'|'+(c.dataset.c?'c:'+c.dataset.c:'s:'+c.dataset.s));return;}
+  const c=e.target.closest('#wqBox td[data-c],#wqBox .wq-s[data-s]');if(c&&!e.target.closest('input,select,.wg-ix')&&(c.textContent.trim()||c.classList.contains('wq-n'))){wqPick(WQ_CUR+'|'+(c.dataset.c?'c:'+c.dataset.c:'s:'+c.dataset.s));return;}
   const clr=e.target.closest('[data-wq-clr]');if(clr&&WQ_SEL){const k=WQ_SEL,ti=document.getElementById('wqIn');if(ti){ti.value='';ti.focus();}wqMod(d,S=>{S.e[k]='';});wqPage();wqThumb(WQ_CUR);const f=WQ_FM[k];if(f&&f.st==='need'){const em=document.querySelector('#wqBB .wq-ebox .lb em');if(em)em.textContent='입력 필요';}return;}
   const dn=e.target.closest('[data-wq-dn]');if(dn&&WQ_SEL){wqDtNav(d,dn.dataset.wqDn);return;}
   const rd=e.target.closest('[data-wq-road]');if(rd&&WQ_SEL){wqRoad(d,rd);return;}
@@ -12422,11 +12428,14 @@ function wgRows(d,W){const G=wgGeo(d),L=wgSegs(d,W);if(!G||G.err||!L)return null
   return {rows,sum:['계',wqCol(d,'행정구역')||'',  '약 '+sum.toFixed(1)+'m','전체 관로 약 '+Math.round(tot).toLocaleString()+'m 중',tot?'약 '+Math.round(sum/tot*100)+'%':'']};}
 function wgVal(d,W,k){const m=/^1\|c:3\.(\d+)\.(\d)$/.exec(k);if(!m)return undefined;const R=wgRows(d,W);if(!R)return undefined;let r=+m[1];const c=+m[2];if(r===4)return R.sum[c];if(r>100)r-=100;const row=R.rows[r-1];return row?row[c]:'';}
 /* 작업개요 장 「작업위치」 표를 구간 수에 맞춤 */
-function wgFill(root,d,W){const R=wgRows(d,W);if(!R)return;const sumTd=root.querySelector('td[data-c="3.4.0"]');if(!sumTd)return;const sumTr=sumTd.parentElement,tb=sumTr.parentElement,tpl=root.querySelector('td[data-c="3.3.0"]');if(!tpl)return;const tplTr=tpl.parentElement;
+function wgFill(root,d,W){const R=wgRows(d,W);if(!R)return;const MAIN=!!(root.closest&&root.closest('#wqBox'));const SG=MAIN?wgOrder((wgSegs(d,W)||[]).slice()):null;const sumTd=root.querySelector('td[data-c="3.4.0"]');if(!sumTd)return;const sumTr=sumTd.parentElement,tb=sumTr.parentElement,tpl=root.querySelector('td[data-c="3.3.0"]');if(!tpl)return;const tplTr=tpl.parentElement;
   const n=R.rows.length;for(let r=4;r<=n;r++){const tr=tplTr.cloneNode(true);tr.querySelectorAll('td[data-c]').forEach(td=>{td.dataset.c=td.dataset.c.replace(/^3\.3\./,'3.'+(100+r)+'.');});tb.insertBefore(tr,sumTr);}
   const cell=(r,c)=>root.querySelector('td[data-c="3.'+(r>3?100+r:r)+'.'+c+'"]');
   for(let r=1;r<=Math.max(3,n);r++){const row=R.rows[r-1];const first=cell(r,0);if(!first)continue;if(!row){first.parentElement.style.display='none';continue;}first.parentElement.style.display='';
-    for(let c=0;c<5;c++){const td=cell(r,c);if(!td)continue;wqSet(td,row[c]);td.classList.remove('wq-n','wq-d');td.classList.add('wq-a');if(c===0||c===1||c===4)td.dataset.wg=String(r-1);}}
+    for(let c=0;c<5;c++){const td=cell(r,c);if(!td)continue;wqSet(td,row[c]);td.classList.remove('wq-n','wq-d');td.classList.add('wq-a');if(c===0||c===1||c===4)td.dataset.wg=String(r-1);
+      if(MAIN&&(c===1||c===4)){const sp=td.querySelector('p span');const i=r-1,sg=SG[i]||{};td.classList.remove('wq-a');td.classList.add('wq-d');   /* [BUILD 245] 장표 표에서 바로 고침 */
+        if(sp)sp.innerHTML=c===1?'<input class="wg-ii" data-wgsi="'+i+'" value="'+esc(sg.loc||'')+'" placeholder="구간 시점 ~ 종점">':'<select class="wg-ii" data-wgsl="'+i+'">'+['안쪽 차로','교차로','끝차선','보도측'].map(o=>'<option'+(o===(sg.lane||'안쪽 차로')?' selected':'')+'>'+o+'</option>').join('')+'</select>';}
+      if(MAIN&&c===0){td.style.position='relative';td.insertAdjacentHTML('beforeend','<span class="wg-ix" data-wgsegdel="'+(r-1)+'" title="이 구간 빼기">✕</span>');}}}
   for(let c=0;c<5;c++){const td=cell(4,c);if(!td)continue;wqSet(td,R.sum[c]);td.classList.remove('wq-n','wq-d');if(c)td.classList.add('wq-a');}}
 /* ---------- 지도 ---------- */
 function wgHtml(){return '<div class="wg'+(WG_BIG?' big':'')+'" id="wg"><div class="wg-m"><div class="wg-bar"><button type="button" class="wp-btn wg-auto" data-wg="auto">승인구간마다 자동</button><button type="button" class="wp-btn" data-wg="draw" id="wgDraw">✎ 직접 찍기</button><button type="button" class="wp-btn" data-wg="undo" id="wgUndo">되돌리기</button><button type="button" class="wp-btn" data-wg="clr">모두 지우기</button><button type="button" class="wp-btn wg-bg" data-wg="big" id="wgBig">'+(WG_BIG?'✕ 작게':'⛶ 크게 보기')+'</button><span class="sp"></span><span class="wg-hint" id="wgHint"></span></div>'
@@ -12562,15 +12571,9 @@ document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;const st=docu
 function wgKey(i,c){const r=i+1;return '1|c:3.'+(r>3?100+r:r)+'.'+c;}
 function wgSelRC(){const m=/^1\|c:3\.(\d+)\.(\d)$/.exec(WQ_SEL||'');if(!m)return null;let r=+m[1];if(r>100)r-=100;return r>=1&&r<=3+100?{i:r-1,c:+m[2]}:null;}
 function wgSegEdit(d,i,f,v){const W=wqW(d);let L=wgSegs(d,W);if(!L||!L[i])return;L=wgOrder(L.map(s=>Object.assign({},s)));L.forEach(s=>{delete s.auto;});L[i][f]=v;wqMod(d,S=>{S.seg=L;});}
-function wgSegBox(){const B=document.getElementById('wqBB');if(!B)return;const d=wpCurD(),W=d&&wqW(d),R=d&&wgRows(d,W);if(!R)return;const L=wgOrder((wgSegs(d,W)||[]).slice()),rc=wgSelRC();
-  const eb=B.querySelector('.wq-ebox');if(rc&&eb)eb.style.display='none';   /* [BUILD 244] 구간 칸을 고르면 편집 상자 대신 장표와 같은 구간 표 */
-  const lanes=['안쪽 차로','교차로','끝차선','보도측'];
-  const h='<div class="wg-sb" id="wgSb"><div class="wg-sbh"><b>작업위치 (시점 – 종점)</b><small>구간별로 바로 고쳐요 · 길이 · 맨홀은 지도에서 자동</small></div><table class="wg-st"><thead><tr><th>구간</th><th>위치</th><th>길이</th><th>맨홀</th><th>차로</th><th></th></tr></thead><tbody>'
-   +R.rows.map((r,i)=>'<tr class="'+((rc&&rc.i===i)||(!rc&&WG_SEL===i)?'on':'')+'" data-wgrow="'+i+'"><td><i style="background:'+WG_COL[i%WG_COL.length]+'"></i>'+esc(r[0])+'</td><td><input data-wgsi="'+i+'" value="'+esc((L[i]&&L[i].loc)||'')+'" placeholder="구간 시점 ~ 종점"></td><td>'+esc(r[2])+'</td><td>'+esc(r[3])+'</td><td><select data-wgsl="'+i+'">'+lanes.map(o=>'<option'+(o===((L[i]&&L[i].lane)||'안쪽 차로')?' selected':'')+'>'+o+'</option>').join('')+'</select></td><td><button type="button" class="wg-x" data-wgsegdel="'+i+'" title="이 구간 빼기">✕</button></td></tr>').join('')
-   +'<tr class="sum"><td>계</td><td>'+esc(R.sum[1])+'</td><td>'+esc(R.sum[2])+'</td><td>'+esc(R.sum[3])+'</td><td>'+esc(R.sum[4])+'</td><td></td></tr></tbody></table></div>';
-  if(eb)eb.insertAdjacentHTML('afterend',h);else B.insertAdjacentHTML('afterbegin',h);
-  if(rc&&rc.c===1){const ip=B.querySelector('[data-wgsi="'+rc.i+'"]');if(ip&&(!document.activeElement||document.activeElement===document.body)){ip.focus();ip.setSelectionRange(ip.value.length,ip.value.length);}}}
-document.addEventListener('input',e=>{const ip=e.target&&e.target.dataset&&e.target.dataset.wgsi;if(ip==null)return;const d=wpCurD();if(!d)return;wgSegEdit(d,+ip,'loc',e.target.value);wqPage();wqThumb(1);});
+function wgSegBox(){const rc=wgSelRC();if(!rc)return;{const B=document.getElementById('wqBB'),eb=B&&B.querySelector('.wq-ebox');if(eb){eb.innerHTML='<div class="lb">구간 '+(rc.i+1>0?'1-'+(rc.i+1):'')+'</div><div class="wq-nt">왼쪽 장표 「작업위치」 표에서 바로 고쳐요 — 위치는 글로, 차로는 목록에서 골라요. 길이 · 맨홀 · 계는 지도에서 자동이에요. 줄 맨 앞에 마우스를 올리면 ✕(구간 빼기)가 나와요.</div>';}}const el=document.querySelector('#wqBox [data-wgsi="'+rc.i+'"]'+(rc.c===4?',#wqBox [data-wgsl="'+rc.i+'"]':''));const t=rc.c===4?document.querySelector('#wqBox [data-wgsl="'+rc.i+'"]'):document.querySelector('#wqBox [data-wgsi="'+rc.i+'"]');if(t&&(rc.c===1||rc.c===4)){t.focus();if(t.setSelectionRange)t.setSelectionRange(t.value.length,t.value.length);}}   /* [BUILD 245] 편집 칸 구간 표 뺌 — 장표 표에서 바로 고침 */
+document.addEventListener('input',e=>{const ip=e.target&&e.target.dataset&&e.target.dataset.wgsi;if(ip==null)return;const d=wpCurD();if(!d)return;wgSegEdit(d,+ip,'loc',e.target.value);wqThumb(1);});
+document.addEventListener('focusin',e=>{const t=e.target.closest&&e.target.closest('#wqBox .wg-ii');if(!t)return;const i=+(t.dataset.wgsi!=null?t.dataset.wgsi:t.dataset.wgsl);if(WG_SEL!==i){WG_SEL=i;try{wgDraw();}catch(_){}}});
 document.addEventListener('change',e=>{const sl=e.target&&e.target.dataset&&e.target.dataset.wgsl;if(sl==null)return;const d=wpCurD();if(!d)return;wgSegEdit(d,+sl,'lane',e.target.value);wqPage();wqThumb(1);try{wgDraw();}catch(_){}});
 document.addEventListener('focusin',e=>{const tr=e.target.closest&&e.target.closest('#wgSb tr[data-wgrow]');if(!tr)return;const i=+tr.dataset.wgrow;if(WG_SEL===i)return;WG_SEL=i;document.querySelectorAll('#wgSb tr[data-wgrow]').forEach(x=>x.classList.toggle('on',+x.dataset.wgrow===i));try{wgDraw();}catch(_){}});
 document.addEventListener('click',e=>{const tr=e.target.closest&&e.target.closest('#wgSb tr[data-wgrow]');if(!tr||e.target.closest('input,select,button'))return;const i=+tr.dataset.wgrow;WG_SEL=i;document.querySelectorAll('#wgSb tr[data-wgrow]').forEach(x=>x.classList.toggle('on',+x.dataset.wgrow===i));try{wgDraw();}catch(_){}});
