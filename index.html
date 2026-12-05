@@ -4242,7 +4242,7 @@ body.swc-drag,body.swc-drag *{cursor:col-resize!important;user-select:none!impor
    BUILD 140: 사업 공정관리 — 측량방법(전체·실시간·탐사)을 공정판 카드 안, 「전체 물량」 제목 앞으로
    BUILD 141: 진행 단계에 「정산진행중」 추가 (정위치DB 와 완료 사이) — 일은 끝났는데 정산상황이 정산완료가 아닌 건
    ======================================================================== */
-const BUILD_NO='247';
+const BUILD_NO='248';
 const LEAD=2;   /* 표 맨 앞 고정 칸 수 : 체크바 + 순번 */
 document.getElementById('buildTag').textContent='BUILD '+BUILD_NO;
 
@@ -12134,7 +12134,7 @@ var WQ_META=[['통합 작업계획서 (갑지)','자동',''],['작업개요','�
 /* 채울 곳 (샘플 양식의 칸 번호 기준) — a: 자동 값 종류 / n: 꼭 채울 곳 / i: 사진 */
 var WQ_FL=(function(){const A=(p,s,l,a,v)=>({p,s,l,st:'auto',a,v}),N=(p,s,l)=>({p,s,l,st:'need'}),Y=(p,s,l)=>({p,s,l,st:'def'}),I=(p,s,l)=>({p,s,l,st:'need',img:1});return [
   A(0,'c:2.17.5','현장명','work'),({p:0,s:'c:2.18.5',l:'고위험 작업명',st:'def',a:'hw'}),Y(0,'c:2.7.0','건설기계 (방호차)'),({p:0,s:'c:2.19.14',l:'작성일자',st:'def',a:'date'}),N(0,'c:2.19.23','위험등급'),A(0,'c:2.20.14','작성자','by'),Y(0,'c:2.21.14','검토자 1 (도급사 관리감독자)'),Y(0,'c:2.22.14','협조자 1 (도급사 안전관리자)'),Y(0,'c:2.23.14','승인자 (지사장)'),
-  N(1,'c:2.2.1','국소명'),N(1,'c:2.4.1','작업 시작'),N(1,'c:2.4.3','작업 종료'),A(1,'c:3.1.1','1구간 위치','fix','승인구간 시점 ~ 종점'),A(1,'c:3.1.2','1구간 길이','zlen'),N(1,'c:3.1.3','1구간 맨홀'),A(1,'c:3.4.1','계 · 위치','area'),A(1,'c:3.4.2','계 · 길이','zlen'),A(1,'c:3.4.3','계 · 전체 관로','tlen'),A(1,'c:3.4.4','계 · 비율','rate'),({p:1,s:'c:2.6.1',l:'지장물',st:'def',a:'fix',v:'없음 (측설)'}),N(1,'c:2.7.3','도로형태'),
+  N(1,'c:2.2.1','국소명'),N(1,'c:2.4.1','작업 시작'),N(1,'c:2.4.3','작업 종료'),A(1,'c:3.1.1','1구간 위치','fix','승인구간 시점 ~ 종점'),A(1,'c:3.1.2','1구간 길이','zlen'),N(1,'c:3.1.3','1구간 맨홀'),A(1,'c:3.4.1','계 · 위치','area'),A(1,'c:3.4.2','계 · 길이','zlen'),A(1,'c:3.4.4','계 · 비율','rate'),({p:1,s:'c:2.6.1',l:'지장물',st:'def',a:'fix',v:'없음 (측설)'}),N(1,'c:2.7.3','도로형태'),({p:1,s:'c:2.5.1',l:'작업방법',st:'def',a:'fix',v:"1. 현장 도착 후 관리감독자(팀장) 주관 TBM 실시\n   (위험요인 파악, 안전대책 수립, 역할임무 배정, 개인보호구 점검, 스트레칭 등)\n\n2. 측량 차량은 도로 밖 안전한 장소에 주차, 측량장비는 보도(안전지대)로 인력 운반\n\n3. 통행차량 확인 → 신호수 선 배치 → 방호차·에어간판·이동식 안내판(표지)·라바콘으로\n   작업구역 설정 (차량 진행 상류부터, 신호수 보호하에 주행차량을 바라보며 설치)\n\n4. 상류부터 방호차(경광등·화살표 점등) → 에어간판 → 이동식 안내판 → 라바콘 순\n   배치, 후방 신호수 2명·작업자 앞 전방 신호수 1명 배치\n   (신호수 전원 신호깃발·경광봉)\n\n5. 6명 중 4명 안전관리(작업지휘자 1·신호수 3), 측량 2명은 신호수 보호하에 걸어가며\n   (이동측량) 관로 위치 측설(GNSS·토탈스테이션) 및 측설점 표시 (굴착·맨홀 출입 없음)\n   · 방호차·에어간판·안내판·라바콘은 작업 지점을 따라 함께 이동\n\n6. 교차로(1M·2M) 구간은 신호 주기 내 작업, 회전 차량 접근 시 즉시 작업 중지\n\n7. 관리감독자 및 신호수 업무 외 타 업무 금지\n\n8. 작업 완료 후 라바콘 → 안내판 → 에어간판 → 방호차 역순 회수 (신호수 보호하)\n\n9. 현장정리 정돈"}),
   N(2,'c:2.1.1','신호수 (전원 각각)'),N(2,'c:2.3.1','작업지휘자 (소속 · 성명 · 연락처)'),
   N(3,'c:4.1.1','작업총괄'),N(3,'c:4.2.1','측량 (2명)'),N(3,'c:4.3.1','신호수 · 후방 (2명)'),N(3,'c:4.4.1','신호수 · 전방 (1명)'),
   A(5,'c:18.1.1','1-1 범위','fix','승인구간 시점 ~ 종점'),A(5,'c:18.1.2','1-1 길이','zlen'),
@@ -12427,17 +12427,18 @@ var WG_GEN=/^(승인구간 시점 ~ 종점|구간 시점 ~ 종점|)$/;
 function wgEnd(G,s,d,first){const l=G.lines[s.li];const p=wgAt(l,d);let best=null;G.mhs.forEach(m=>{const q=wgProjPt({lines:[l]},m.x,m.y);const dd=Math.hypot(m.x-p[0],m.y-p[1]);if(q&&q.dd<4&&dd<5&&(!best||dd<best.dd))best={dd,n:m.n};});if(best)return best.n;
   /* [BUILD 247] SK 보고용 — 측점 번호는 쓰지 않음 : 가까운 맨홀에서 관로 따라 몇 m */
   let nm=null;G.mhs.forEach(m=>{const q=wgProjPt({lines:[l]},m.x,m.y);if(q&&q.dd<6){const g=Math.abs(q.d-d);if(!nm||g<nm.g)nm={g,n:m.n};}});
-  if(nm&&nm.g<=60)return nm.n+'에서 약 '+Math.max(1,Math.round(nm.g))+'m';if(d<1)return '관로 시점';if(d>l.L-1)return '관로 종점';return '관로 시점에서 약 '+Math.round(d)+'m';}
-function wgDesc(G,s){return wgEnd(G,s,s.a,true)+' ~ '+wgEnd(G,s,s.b,false);}
+  if(d<1)return '관로 시점';if(d>l.L-1)return '관로 종점';if(nm&&nm.g<=60)return nm.n+' 부근';return '관로 중간';}   /* [BUILD 248] 거리 빼기 */
+function wgDesc(G,s){const a=wgEnd(G,s,s.a,true),b=wgEnd(G,s,s.b,false);return a===b?a:a+' ~ '+b;}
 function wgSegs(d,W){const S=wqSh(W);if(Array.isArray(S.seg)&&S.seg.length)return wgNorm(S.seg);const G=wgGeo(d);if(!G||G.err||!G.Z.length)return null;const A=wgAuto(G);return A.length?A:null;}
 function wgOrder(L){L.sort((x,y)=>x.li-y.li||x.a-y.a);return L;}
 function wgMh(G,s){const l=G.lines[s.li];if(!l)return '';const r=[];G.mhs.forEach(m=>{const p=wgProjPt({lines:[l]},m.x,m.y);if(p&&p.dd<4&&p.d>=s.a-1&&p.d<=s.b+1)r.push(m.n);});return r.join(' · ');}
 function wgRows(d,W){const G=wgGeo(d),L=wgSegs(d,W);if(!G||G.err||!L)return null;const tot=G.tot;let sum=0;
   const rows=wgOrder(L.slice()).map((s,i)=>{const len=s.b-s.a;sum+=len;return ['1-'+(i+1),WG_GEN.test(String(s.loc||'').trim())?wgDesc(G,s):s.loc,'약 '+len.toFixed(1)+'m',wgMh(G,s)||'—',s.lane||'안쪽 차로'];});
-  return {rows,sum:['계',wqCol(d,'행정구역')||'',  '약 '+sum.toFixed(1)+'m','전체 관로 약 '+Math.round(tot).toLocaleString()+'m 중',tot?'약 '+Math.round(sum/tot*100)+'%':'']};}
+  return {rows,sum:['계',wqCol(d,'행정구역')||'',  '약 '+sum.toFixed(1)+'m','',tot?'약 '+Math.round(sum/tot*100)+'%':'']};}
 function wgVal(d,W,k){const m=/^1\|c:3\.(\d+)\.(\d)$/.exec(k);if(!m)return undefined;const R=wgRows(d,W);if(!R)return undefined;let r=+m[1];const c=+m[2];if(r===4)return R.sum[c];if(r>100)r-=100;const row=R.rows[r-1];return row?row[c]:'';}
 /* 작업개요 장 「작업위치」 표를 구간 수에 맞춤 */
-function wgFill(root,d,W){const R=wgRows(d,W);if(!R)return;const MAIN=!!(root.closest&&root.closest('#wqBox'));const SG=MAIN?wgOrder((wgSegs(d,W)||[]).slice()):null;const sumTd=root.querySelector('td[data-c="3.4.0"]');if(!sumTd)return;const sumTr=sumTd.parentElement,tb=sumTr.parentElement,tpl=root.querySelector('td[data-c="3.3.0"]');if(!tpl)return;const tplTr=tpl.parentElement;
+function wgFill(root,d,W){const R=wgRows(d,W);if(!R)return;
+  try{const h0=root.querySelector('td[data-c="3.0.0"]'),tb0=h0&&h0.closest('table'),cg=tb0&&tb0.querySelectorAll('col');if(cg&&cg.length>=5&&!tb0.dataset.wgw){const w=[...cg].map(c=>parseFloat(c.style.width)||0);const cut=w[3]*0.45;w[3]-=cut;w[1]+=cut;cg.forEach((c,i)=>{c.style.width=w[i].toFixed(1)+'px';});tb0.dataset.wgw=1;}}catch(_){}   /* [BUILD 248] 맨홀 칸 좁게 · 위치 칸 넓게 */const MAIN=!!(root.closest&&root.closest('#wqBox'));const SG=MAIN?wgOrder((wgSegs(d,W)||[]).slice()):null;const sumTd=root.querySelector('td[data-c="3.4.0"]');if(!sumTd)return;const sumTr=sumTd.parentElement,tb=sumTr.parentElement,tpl=root.querySelector('td[data-c="3.3.0"]');if(!tpl)return;const tplTr=tpl.parentElement;
   const n=R.rows.length;for(let r=4;r<=n;r++){const tr=tplTr.cloneNode(true);tr.querySelectorAll('td[data-c]').forEach(td=>{td.dataset.c=td.dataset.c.replace(/^3\.3\./,'3.'+(100+r)+'.');});tb.insertBefore(tr,sumTr);}
   const cell=(r,c)=>root.querySelector('td[data-c="3.'+(r>3?100+r:r)+'.'+c+'"]');
   for(let r=1;r<=Math.max(3,n);r++){const row=R.rows[r-1];const first=cell(r,0);if(!first)continue;if(!row){first.parentElement.style.display='none';continue;}first.parentElement.style.display='';
@@ -12445,7 +12446,7 @@ function wgFill(root,d,W){const R=wgRows(d,W);if(!R)return;const MAIN=!!(root.cl
       if(MAIN&&(c===1||c===4)){const sp=td.querySelector('p span');const i=r-1,sg=SG[i]||{};td.classList.remove('wq-a');td.classList.add('wq-d');   /* [BUILD 245] 장표 표에서 바로 고침 */
         if(sp)sp.innerHTML=c===1?'<input class="wg-ii" data-wgsi="'+i+'" data-auto="'+(WG_GEN.test(String(sg.loc||'').trim())?1:0)+'" value="'+esc(row[1])+'" placeholder="구간 시점 ~ 종점">':'<select class="wg-ii" data-wgsl="'+i+'">'+['안쪽 차로','교차로','끝차선','보도측'].map(o=>'<option'+(o===(sg.lane||'안쪽 차로')?' selected':'')+'>'+o+'</option>').join('')+'</select>';}
       if(MAIN&&c===0){td.style.position='relative';td.insertAdjacentHTML('beforeend','<span class="wg-ix" data-wgsegdel="'+(r-1)+'" title="이 구간 빼기">✕</span>');}}}
-  for(let c=0;c<5;c++){const td=cell(4,c);if(!td)continue;wqSet(td,R.sum[c]);td.classList.remove('wq-n','wq-d');if(c)td.classList.add('wq-a');}}
+  for(let c=0;c<5;c++){const td=root.querySelector('td[data-c="3.4.'+c+'"]');if(!td)continue;wqSet(td,R.sum[c]);td.classList.remove('wq-n','wq-d');if(c)td.classList.add('wq-a');}}
 /* ---------- 지도 ---------- */
 function wgHtml(){return '<div class="wg'+(WG_BIG?' big':'')+'" id="wg"><div class="wg-m"><div class="wg-bar"><button type="button" class="wp-btn wg-auto" data-wg="auto">승인구간마다 자동</button><button type="button" class="wp-btn" data-wg="draw" id="wgDraw">✎ 직접 찍기</button><button type="button" class="wp-btn" data-wg="undo" id="wgUndo">되돌리기</button><button type="button" class="wp-btn" data-wg="clr">모두 지우기</button><button type="button" class="wp-btn wg-bg" data-wg="big" id="wgBig">'+(WG_BIG?'✕ 작게':'⛶ 크게 보기')+'</button><span class="sp"></span><span class="wg-hint" id="wgHint"></span></div>'
   +'<div class="wg-map" id="wgMap"><svg id="wgTsv"></svg><svg id="wgSvg"></svg><div class="wg-z"><button type="button" data-wg="zi">＋</button><button type="button" data-wg="zo">−</button><button type="button" data-wg="fit" title="승인구간에 맞춤">⤢</button></div><div class="wg-src">© 브이월드 정사영상 · 탱고 관로</div></div></div>'
