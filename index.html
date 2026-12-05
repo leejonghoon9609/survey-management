@@ -4407,7 +4407,7 @@ body.swc-drag,body.swc-drag *{cursor:col-resize!important;user-select:none!impor
    BUILD 140: 사업 공정관리 — 측량방법(전체·실시간·탐사)을 공정판 카드 안, 「전체 물량」 제목 앞으로
    BUILD 141: 진행 단계에 「정산진행중」 추가 (정위치DB 와 완료 사이) — 일은 끝났는데 정산상황이 정산완료가 아닌 건
    ======================================================================== */
-const BUILD_NO='272';
+const BUILD_NO='273';
 const LEAD=2;   /* 표 맨 앞 고정 칸 수 : 체크바 + 순번 */
 document.getElementById('buildTag').textContent='BUILD '+BUILD_NO;
 
@@ -13057,7 +13057,7 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
 /* ===== BUILD 259 : 작업지휘자 업무(3장 c:2.4.1) 멘트 = 기본 문구(노랑 · 「✓ 이대로 확인」) ===== */
 var WQ_CP_K='2|c:2.4.1',WQ_CP_V='\n① 작업순서 및 그 순서마다의 작업방법을 정하고 작업 지휘\n② 안전장구류 및 측량장비 점검하고 불량품을 제거\n③ 당해 작업을 행하는 장소에 관계근로자 외 출입금지\n④ 작업전,중,후 안전점검을 실시, 안전장치 및 안전수칙 준수 여부 확인 조치\n⑤ 비상사태 발생시 응급조치 등 안전보건 교육 및 훈련\n⑥ 작업 계획의 적정성 검토 및 승인\n⑦ 비상사태 발생시 응급조치 등 안전보건 교육 및 훈련\n⑧ 기타사항';
 (function(){const f={p:2,s:'c:2.4.1',l:'작업지휘자 업무',st:'def',a:'fix',v:WQ_CP_V};WQ_FL.push(f);WQ_FM[WQ_CP_K]=f;})();
-function wqCpN(t){const L=String(t||'').replace(/\u00a0/g,' ').split('\n').map(x=>x.replace(/\s+/g,' ').trim());while(L.length&&!L[L.length-1])L.pop();return L.join('\n');}   /* [BUILD 264] 앞 빈 줄(엔터)은 그대로 비교 — 엔터를 넣으면 고친 글로 저장 */
+function wqCpN(t){const L=String(t||'').replace(/\u00a0/g,' ').replace(/\r/g,'').split('\n').map(x=>x.replace(/\s+$/,''));while(L.length&&!L[L.length-1])L.pop();return L.join('\n');}   /* [BUILD 264] 앞 빈 줄(엔터)은 그대로 비교 — 엔터를 넣으면 고친 글로 저장 */
 (function(){const _p=wqPaint;wqPaint=function(root,p,d,W,thumb){if(p===2){try{const S=wqSh(W);if(WQ_CP_K in S.e&&!wqHasRs(S,WQ_CP_K)&&wqCpN(S.e[WQ_CP_K])===wqCpN(WQ_CP_V))delete S.e[WQ_CP_K];}catch(_){}}_p(root,p,d,W,thumb);};})();
 (function(){const _p=wqPaint;wqPaint=function(root,p,d,W,thumb){_p(root,p,d,W,thumb);if(p!==2)return;try{const td=root.querySelector('td[data-c="2.4.1"]');if(!td)return;td.style.verticalAlign='top';td.style.paddingTop='6px';   /* [BUILD 264] 위 공백 줄임 · 앞 빈 줄은 한 줄씩 낮게 */
   const box=td.querySelector('.wq-x')||td;for(const q of box.querySelectorAll('p')){if(q.textContent.replace(/\u00a0/g,' ').trim())break;q.style.lineHeight='1.35';}}catch(_){}};})();
@@ -13127,7 +13127,7 @@ function wqDefsLoad(){if(WQ_DEFS_LD)return WQ_DEFS_LD;WQ_DEFS_LD=(async()=>{try{
 async function wqDefsSave(k,t,y){const cur={};Object.keys(WQ_DEFS).forEach(x=>{if(!(x in WQ_DEF0)||WQ_DEFS[x]!==WQ_DEF0[x])cur[x]=WQ_DEFS[x];});cur[k]=t;WQ_DEFS[k]=t;wqDefsApply();
   const cy=Object.assign({},WQ_DEFY);if(y&&Object.keys(y).length)cy[k]=y;else delete cy[k];WQ_DEFY=cy;
   const o={v:1,at:Date.now(),by:cMe(),d:cur,y:cy},buf=new TextEncoder().encode(JSON.stringify(o)).buffer;await tplPut(WQ_DEFS_K,{name:'기본멘트.json',at:Date.now(),cat:Date.now(),size:buf.byteLength,buf,by:cMe()});return cFilePut(WQ_DEFS_K,'기본멘트.json',buf.byteLength,buf);}
-function wqDefN(t){const L=String(t||'').replace(/ /g,' ').split('\n').map(x=>x.replace(/\s+/g,' ').trim());while(L.length&&!L[L.length-1])L.pop();while(L.length&&!L[0]&&false)L.shift();return L.join('\n');}
+function wqDefN(t){const L=String(t||'').replace(/ /g,' ').replace(/\r/g,'').split('\n').map(x=>x.replace(/\s+$/,''));   /* [BUILD 273] 띄어쓰기 · 들여쓰기 고친 것도 고친 글로 (전에는 같은 글로 보고 기본으로 되돌림) */while(L.length&&!L[L.length-1])L.pop();while(L.length&&!L[0]&&false)L.shift();return L.join('\n');}
 function wq4Sty(){if(WQ4_STY)return WQ4_STY;const t=document.createElement('div');t.innerHTML=WQ.pages[3].replace(/<img[^>]*>/g,'');const b=t.querySelector('.wq-s[data-s="15"]'),ps=b?[...b.querySelectorAll('p')]:[];
   if(ps.length>2){WQ4_STY={p1:ps[0].getAttribute('style'),s1:ps[0].querySelector('span').getAttribute('style'),p2:ps[2].getAttribute('style'),s2:ps[2].querySelector('span').getAttribute('style')};}return WQ4_STY;}
 function wq4Styled(el,text){const bx=el.querySelector('.wq-x'),y=wq4Sty();if(!bx||!y){wqSet(el,text);return;}
