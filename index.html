@@ -1929,9 +1929,9 @@ tr.r.wzrow>td{background:#FFFBE6!important;border-top:1.5px solid #E53935;border
 #wpEd .wq-lhg button:hover{border-color:#1d4ed8;color:#1d4ed8}
 #wpEd .wq-rk{border:1.5px solid #94a3b8;border-radius:10px;padding:8px 10px;margin-bottom:8px;background:#fff}
 #wpEd .wq-rk>b{font-size:13.5px;margin-right:8px}#wpEd .wq-rk>small{font-size:11.5px;color:#64748b}
-#wpEd .wq-rk .bs{display:flex;flex-wrap:wrap;gap:6px;margin-top:7px}
-#wpEd .wq-rk .bs button{border:1.5px solid #cbd5e1;background:#f1f5f9;color:#94a3b8;border-radius:999px;padding:5px 12px;font-size:12.5px;cursor:pointer;font-family:inherit}
-#wpEd .wq-rk .bs button.on{border-color:#EA002C;background:#fff1f2;color:#be123c;font-weight:800;box-shadow:0 0 0 2px #fecdd3}
+#wpEd .wq-rk .bs{display:flex;flex-wrap:nowrap;gap:4px;margin-top:7px;overflow-x:auto;scrollbar-width:thin}
+#wpEd .wq-rk .bs button{border:1.5px solid #cbd5e1;background:#f1f5f9;color:#94a3b8;border-radius:999px;padding:3px 8px;font-size:11.5px;cursor:pointer;font-family:inherit;white-space:nowrap;flex:none}
+#wpEd .wq-rk .bs button.on{border-color:#EA002C;background:#fff1f2;color:#be123c;font-weight:800}
 #wpEd .wq-sig{border:1px solid #e2e8f0;border-radius:10px;padding:8px 10px;margin-bottom:8px;background:#fff}
 #wpEd .wq-sig .h{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;font-size:13px}
 #wpEd .wq-sig .h input{width:52px;border:1px solid #cbd5e1;border-radius:6px;padding:3px 6px;font-size:13px;text-align:center;font-family:inherit}
@@ -4407,7 +4407,7 @@ body.swc-drag,body.swc-drag *{cursor:col-resize!important;user-select:none!impor
    BUILD 140: 사업 공정관리 — 측량방법(전체·실시간·탐사)을 공정판 카드 안, 「전체 물량」 제목 앞으로
    BUILD 141: 진행 단계에 「정산진행중」 추가 (정위치DB 와 완료 사이) — 일은 끝났는데 정산상황이 정산완료가 아닌 건
    ======================================================================== */
-const BUILD_NO='270';
+const BUILD_NO='271';
 const LEAD=2;   /* 표 맨 앞 고정 칸 수 : 체크바 + 순번 */
 document.getElementById('buildTag').textContent='BUILD '+BUILD_NO;
 
@@ -12471,7 +12471,7 @@ var WQ_FOC=false;
 function wqPage(){const d=wpCurD(),W=d&&wqW(d),b=document.getElementById('wqBox');if(!W||!WQ||!b)return;
   if(!WQ_SEL){const fs=WQ_FL.filter(f=>f.p===WQ_CUR);const f=fs.find(x=>wqMiss(d,W,x))||fs[0];if(f)WQ_SEL=wqK(f);}   /* [BUILD 230] 편집 칸을 늘 보여 줌 */const pg=b.firstElementChild;pg.style.width=WQ.w+'px';pg.style.height=WQ.h+'px';wqPaint(pg,WQ_CUR,d,W,false);
   const n=wqLeftP(d,W,WQ_CUR),m=WQ_META[WQ_CUR]||['장표 '+(WQ_CUR+1),'',''];const gh=document.getElementById('wqGH');
-  if(gh)gh.innerHTML='<button type="button" class="wp-btn" data-wq-mv="-1">◀ 이전</button><button type="button" class="wp-btn" data-wq-mv="1">다음 ▶</button><b>'+(WQ_CUR+1)+'. '+esc(m[0])+'</b>'+(m[1]?'<span class="wq-tg '+m[2]+'">'+esc(m[1])+'</span>':'')+'<small>'+(WQ_FL.some(f=>f.p===WQ_CUR)?(n?'채울 곳 '+n:'다 채움 ✓'):'샘플 양식 그대로')+'</small><span class="sp"></span><button type="button" class="wp-btn" data-wq-big="1">'+((document.getElementById('wqStage')||{classList:{contains:()=>0}}).classList.contains('big')?'✕ 작게':'⛶ 크게 보기')+'</button>';
+  if(gh)gh.innerHTML='<button type="button" class="wp-btn" data-wq-mv="-1">◀ 이전</button><button type="button" class="wp-btn" data-wq-mv="1">다음 ▶</button><b>'+(WQ_CUR+1)+'. '+esc(m[0])+'</b>'+(m[1]?'<span class="wq-tg '+m[2]+'">'+esc(m[1])+'</span>':'')+'<small>'+(WQ_FL.some(f=>f.p===WQ_CUR)?(n?'채울 곳 '+n:'다 채움 ✓'):'')+'</small><span class="sp"></span><button type="button" class="wp-btn" data-wq-big="1">'+((document.getElementById('wqStage')||{classList:{contains:()=>0}}).classList.contains('big')?'✕ 작게':'⛶ 크게 보기')+'</button>';
   const nt=document.getElementById('wqNote');if(nt)nt.hidden=m[2]!=='t';wqLeftShow();wqFit();}
 function wqThumbs(){const d=wpCurD(),W=d&&wqW(d),L=document.getElementById('wqLs');if(!W||!WQ||!L)return;const st=L.scrollTop;
   L.innerHTML=WQ.pages.map((_,i)=>{const m=WQ_META[i]||['장표 '+(i+1),'',''],hasF=WQ_FL.some(f=>f.p===i),n=wqLeftP(d,W,i);return '<button type="button" class="wq-th'+(i===WQ_CUR?' on':'')+'" data-wq-i="'+i+'"><div class="mini" style="height:'+Math.round(WQ.h*.24)+'px"><div class="wq-pg" style="width:'+WQ.w+'px;height:'+WQ.h+'px"></div></div><div class="cap"><span class="wq-nn">'+(i+1)+'</span><span class="wq-tt">'+esc(m[0])+'</span>'+(hasF?'<span class="wq-c'+(n?'':' ok')+'">'+(n||'✓')+'</span>':'')+'</div></button>';}).join('');
@@ -13245,7 +13245,7 @@ window.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('
 var WQ_RK_LIB=[{id:'car',r:2,n:'충돌(통행차량)'},{id:'x',r:3,n:'충돌(교차로)'},{id:'fac',r:4,n:'충돌(시설물 설치·해체)'},{id:'fall',r:5,n:'넘어짐'},
   {id:'mh',r:0,n:'끼임·추락(맨홀)',n2:['끼임·추락','(맨홀)'],t:['① 맨홀 내부 출입 금지 — 뚜껑 개방 후 도로 위에서 사면 촬영 후 즉시 닫음','② 전용 개폐 고리 사용, 2인 1조 · 안전화 착용으로 발 끼임 방지','③ 개방 시간 최소화(1개소 약 5분), 개방 중 라바콘 통제 · 상주로 추락 방지']},
   {id:'etc',r:6,n:'기타(장비 운반·한랭)'}];
-var WQ_RK_DEF=['car','x','fac','fall','mh','etc'],WQ_RK_T=null;
+var WQ_RK_DEF=['car','x','fac','fall','mh','etc'],WQ_RK_T=null,WQ_RK_SN={car:'충돌·통행차량',x:'충돌·교차로',fac:'충돌·시설물',fall:'넘어짐',mh:'끼임·추락(맨홀)',etc:'기타·운반/한랭'};
 function wqRkSel(S){return Array.isArray(S.rk)?S.rk:WQ_RK_DEF;}
 function wqRkTpl(){if(WQ_RK_T)return WQ_RK_T;const t=document.createElement('div');t.innerHTML=WQ.pages[4].replace(/<img[^>]*>/g,'');const g=c=>{const e=t.querySelector('td[data-c="'+c+'"]');return e?e.innerHTML:'';};
   const tr=r=>{const e=t.querySelector('td[data-c="2.'+r+'.0"]');return e?parseFloat(e.parentElement.style.height)||70:70;};
@@ -13260,7 +13260,7 @@ function wqRkPaint(root,S){const T=wqRkTpl(),sel=wqRkSel(S),L=WQ_RK_LIB.filter(x
     [0,3,7].forEach(c=>{const k='4|c:2.'+r+'.'+c,el=q(c);if(k in S.e&&String(S.e[k]).trim())wqSet(el,S.e[k]);if(WQ_SEL===k&&!root.closest('.wq-th'))el.classList.add('wq-on');});}}
 (function(){const _p=wqPaint;wqPaint=function(root,p,d,W,thumb){_p(root,p,d,W,thumb);if(p===4){try{wqRkPaint(root,wqSh(W));}catch(e){console.warn('[rk]',e);}}};})();
 (function(){const _pn=wqPanel;wqPanel=function(){_pn();try{if(WQ_TAB!=='ed'||WQ_CUR!==4||!WQ)return;const d=wpCurD(),W=d&&wqW(d),B=document.getElementById('wqBB');if(!W||!B||document.getElementById('wqRk'))return;const S=wqSh(W),sel=wqRkSel(S);
-  const h='<div class="wq-rk" id="wqRk"><b>위험요인</b><small>누르면 넣고 다시 누르면 빠져요 · 넣은 순서대로 표에 들어가요</small><div class="bs">'+WQ_RK_LIB.map(x=>'<button type="button" class="'+(sel.includes(x.id)?'on':'')+'" data-wqrk="'+x.id+'">'+(sel.includes(x.id)?'✓ ':'')+esc(x.n)+'</button>').join('')+'</div></div>';
+  const h='<div class="wq-rk" id="wqRk"><b>위험요인</b><small>누르면 넣고 다시 누르면 빠져요 · 넣은 순서대로 표에 들어가요</small><div class="bs">'+WQ_RK_LIB.map(x=>'<button type="button" class="'+(sel.includes(x.id)?'on':'')+'" data-wqrk="'+x.id+'" title="'+esc(x.n)+'">'+(sel.includes(x.id)?'✓ ':'')+esc(WQ_RK_SN[x.id]||x.n)+'</button>').join('')+'</div></div>';
   const et=B.querySelector('.wq-et');if(et)et.insertAdjacentHTML('afterend',h);else B.insertAdjacentHTML('afterbegin',h);}catch(e){console.warn('[rkp]',e);}};})();
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#wqRk [data-wqrk]');if(!b)return;const d=wpCurD();if(!d)return;e.stopPropagation();const id=b.dataset.wqrk;
   wqMod(d,S=>{const cur=wqRkSel(S).slice();S.rk=cur.includes(id)?cur.filter(x=>x!==id):WQ_RK_LIB.map(x=>x.id).filter(x=>x===id||cur.includes(x));});wqPage();wqThumb(4);const old=document.getElementById('wqRk');if(old)old.remove();wqPanel();},true);
