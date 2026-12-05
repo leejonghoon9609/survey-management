@@ -1729,7 +1729,9 @@ tr.r.wzrow>td{background:#FFFBE6!important;border-top:1.5px solid #E53935;border
 #wpEd .wq-tg.t{border-color:#1d4ed8;color:#1d4ed8}
 #wpEd .wq-tg.c{border-color:#EA002C;color:#EA002C}
 #wpEd .wq-tg.k{border-color:#c2410c;color:#c2410c}
-#wpEd .wq-stage{flex:1;position:relative;background:#e9edf2;overflow:hidden;min-height:0}
+#wpEd .wq-stage{flex:1;position:relative;background:#e9edf2;overflow-x:hidden;overflow-y:auto;min-height:0}
+#wpEd .wq-stage.big{overflow:hidden}
+#wpEd .wq-stage .wq-box::after{content:'';position:absolute;left:0;top:100%;height:12px;width:1px}
 #wpEd .wq-box{position:absolute;left:50%;top:50%;transform-origin:center}
 #wpEd .wq-note{position:absolute;left:10px;top:8px;z-index:2;background:#eff6ff;border:1px solid #bfdbfe;color:#1d4ed8;border-radius:8px;padding:3px 10px;font-size:11.5px;font-weight:700}
 #wpEd .wq-up{position:absolute;inset:24px;border:2px dashed #93c5fd;background:#eff6ff;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;color:#1d4ed8;line-height:1.7;padding:20px}
@@ -1768,7 +1770,7 @@ tr.r.wzrow>td{background:#FFFBE6!important;border-top:1.5px solid #E53935;border
 #wpEd .wq-tools{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:8px}
 #wpEd .wq-tools .wp-btn{padding:4px 8px;font-size:12px}
 #wpEd .wq-ebox textarea{width:100%;box-sizing:border-box;border:1px solid #93c5fd;border-radius:8px;padding:8px 10px;font-family:inherit;font-size:13.5px;line-height:1.5;resize:vertical;background:#fff}
-#wpEd .wq-bigb{position:absolute;right:10px;top:8px;z-index:3;border:1px solid #cbd5e1;background:#fff;border-radius:8px;padding:4px 10px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit}
+#wpEd .wq-bigb{position:sticky;float:right;margin:8px 10px 0 0;top:8px;z-index:3;border:1px solid #cbd5e1;background:#fff;border-radius:8px;padding:4px 10px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit}
 #wpEd .wq-stage.big{position:fixed;inset:16px;z-index:9000;border-radius:14px;box-shadow:0 20px 60px rgba(0,0,0,.35)}
 #wpEd .wq-dt{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-bottom:8px;padding:8px;border:1px solid #fde68a;background:#fffbeb;border-radius:8px}
 #wpEd .wq-dt input{border:1px solid #cbd5e1;border-radius:6px;padding:4px 6px;font-size:13px;font-family:inherit;background:#fff}
@@ -1822,7 +1824,9 @@ tr.r.wzrow>td{background:#FFFBE6!important;border-top:1.5px solid #E53935;border
 /* ===== BUILD 235 : 작업개요 구간 지도 ===== */
 #wpEd .wq-bb.wg-on{display:flex;flex-direction:column}
 #wpEd .wq-bb.wg-on>.wq-ebox{flex:none}
-#wpEd .wg-top{display:grid;grid-template-columns:minmax(260px,1fr) auto;gap:10px;align-items:stretch;flex:none}
+#wpEd .wg-top{display:flex;flex-wrap:wrap;gap:10px;align-items:stretch;flex:none}
+#wpEd .wg-top>.wq-ebox{flex:1 1 260px;min-width:0}
+#wpEd .wg-top>.wg-t{flex:0 0 auto;max-width:100%}
 #wpEd .wg-top>.wq-ebox{margin-bottom:0}
 #wpEd .wg-top>.wg-t{border-width:2px;padding:6px 7px}
 @media (max-width:1400px){#wpEd .wg-top{grid-template-columns:1fr}}
@@ -4212,7 +4216,7 @@ body.swc-drag,body.swc-drag *{cursor:col-resize!important;user-select:none!impor
    BUILD 140: 사업 공정관리 — 측량방법(전체·실시간·탐사)을 공정판 카드 안, 「전체 물량」 제목 앞으로
    BUILD 141: 진행 단계에 「정산진행중」 추가 (정위치DB 와 완료 사이) — 일은 끝났는데 정산상황이 정산완료가 아닌 건
    ======================================================================== */
-const BUILD_NO='240';
+const BUILD_NO='241';
 const LEAD=2;   /* 표 맨 앞 고정 칸 수 : 체크바 + 순번 */
 document.getElementById('buildTag').textContent='BUILD '+BUILD_NO;
 
@@ -12249,10 +12253,12 @@ function wqFitText(el){const box=el.querySelector('.wq-x')||el;const ps=box.quer
 /* [BUILD 227] 장표 칸 너비를 장표 크기에 맞춤 (양옆 빈자리 없앰) → 남는 너비는 편집 칸으로 */
 function wqFit(){const st=document.getElementById('wqStage'),b=document.getElementById('wqBox');if(!st||!b||!WQ)return;
   const sx=document.getElementById('wqSx');if(st.classList.contains('big')){}else if(sx&&window.innerWidth>1100){const lw=window.innerWidth<=1400?160:178,tot=sx.clientWidth;   /* [BUILD 234] 장표 목록 너비는 고정값 — 재서 쓰면 한 번 0이 된 뒤 안 돌아옴 */
-    let gw=Math.round(WQ.w*Math.min((st.clientHeight-24)/WQ.h,1.8)+24);gw=Math.max(360,Math.min(gw,tot-lw-320));
+    let gw=Math.round((tot-lw)*0.5);gw=Math.max(420,Math.min(gw,tot-lw-380));   /* [BUILD 241] 장표 칸 = 목록 뺀 폭의 절반 · 장표는 폭에 맞춰 크게(세로는 스크롤) */
     if(+sx.dataset.gw!==gw){sx.dataset.gw=gw;sx.style.gridTemplateColumns=gw+'px minmax(300px,1fr) '+lw+'px';}}
   else if(sx&&sx.dataset.gw){delete sx.dataset.gw;sx.style.gridTemplateColumns='';}
-  const k=Math.max(.2,Math.min((st.clientWidth-24)/WQ.w,(st.clientHeight-24)/WQ.h,1.8));b.style.width=WQ.w+'px';b.style.height=WQ.h+'px';b.style.transform='translate(-50%,-50%) scale('+k+')';}
+  const big=st.classList.contains('big');b.style.width=WQ.w+'px';b.style.height=WQ.h+'px';
+  if(big){const k=Math.max(.2,Math.min((st.clientWidth-24)/WQ.w,(st.clientHeight-24)/WQ.h,1.8));b.style.top='50%';b.style.transformOrigin='center';b.style.transform='translate(-50%,-50%) scale('+k+')';}
+  else{const k=Math.max(.2,Math.min((st.clientWidth-28)/WQ.w,1.8));b.style.top='12px';b.style.transformOrigin='top center';b.style.transform='translateX(-50%) scale('+k+')';}}
 var WQ_RO=null;
 function wqShell(){return '<div class="wq-sx" id="wqSx"><section class="wq-g"><div class="wq-h" id="wqGH"></div><div class="wq-stage" id="wqStage"><button type="button" class="wq-bigb" data-wq-big="1">⛶ 크게 보기</button><div class="wq-note" id="wqNote" hidden>그림은 샘플이에요 · 이 사업 구간 그림은 탱고 연동 다음 빌드에서 바뀌어요</div><div class="wq-box" id="wqBox"><div class="wq-pg"></div></div></div></section>'
   +'<section class="wq-b"><div class="wq-tabs">'+[['ed','장표 편집'],['ap','일정 · 승인'],['lg','이력']].map(t=>'<button type="button" data-wq-tab="'+t[0]+'">'+t[1]+'</button>').join('')+'</div><div class="wq-bb" id="wqBB"></div></section>'
@@ -12295,7 +12301,7 @@ function wqPanel(){const B=document.getElementById('wqBB');if(!B)return;document
   else h+='<div class="wq-ebox"><div class="lb">고칠 칸</div><textarea disabled rows="3" placeholder="이 장표는 샘플 양식 그대로예요 — 장표에서 고칠 칸을 누르면 여기에서 고쳐요"></textarea></div>';
   /* [BUILD 232] 색 안내 · 「이 장표에서 채우는 곳」 칩 뺌 */
   B.innerHTML=h;const ti=document.getElementById('wqIn');if(ti&&WQ_FOC&&document.activeElement===document.body){ti.focus({preventScroll:true});ti.setSelectionRange(ti.value.length,ti.value.length);}WQ_FOC=false;}
-function wqGo(i){if(!WQ)return;wqFlush();WQ_CUR=(i+WQ.pages.length)%WQ.pages.length;WQ_SEL=null;WQ_TAB='ed';wqPage();wqPanel();document.querySelectorAll('#wqLs .wq-th').forEach(b=>b.classList.toggle('on',+b.dataset.wqI===WQ_CUR));const t=document.querySelector('#wqLs .wq-th.on');if(t)t.scrollIntoView({block:'nearest'});}
+function wqGo(i){if(!WQ)return;wqFlush();{const st=document.getElementById('wqStage');if(st)st.scrollTop=0;}WQ_CUR=(i+WQ.pages.length)%WQ.pages.length;WQ_SEL=null;WQ_TAB='ed';wqPage();wqPanel();document.querySelectorAll('#wqLs .wq-th').forEach(b=>b.classList.toggle('on',+b.dataset.wqI===WQ_CUR));const t=document.querySelector('#wqLs .wq-th.on');if(t)t.scrollIntoView({block:'nearest'});}
 function wqPick(k){const p=+k.split('|')[0];if(p!==WQ_CUR){WQ_CUR=p;document.querySelectorAll('#wqLs .wq-th').forEach(b=>b.classList.toggle('on',+b.dataset.wqI===WQ_CUR));}WQ_SEL=k;WQ_TAB='ed';WQ_FOC=true;wqPage();const a=document.activeElement;if(a&&a.blur)a.blur();wqPanel();}
 async function wqPicPut(d,k,file){if(!file||!/^image\//.test(file.type)){toast('그림 파일만 올릴 수 있어요',true);return;}
   try{const bm=await createImageBitmap(file);const s=Math.min(1,1600/Math.max(bm.width,bm.height)),w=Math.round(bm.width*s),h=Math.round(bm.height*s);const cv=document.createElement('canvas');cv.width=w;cv.height=h;cv.getContext('2d').drawImage(bm,0,0,w,h);
@@ -12325,7 +12331,7 @@ function wpEdDraw(){const P=document.getElementById('wpEd');if(!P)return;const d
   window.WQ_LG='<div class="bd wq-bd"><div class="g log"><h4>이력</h4>'+((W.log||[]).map(l=>'<div><b>'+esc((WP_ST[l.s]||{n:l.s}).n)+'</b> <span>'+esc(new Date(l.at).toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'}))+' · '+esc(l.by||'')+'</span>'+(l.m?'<i>'+esc(l.m)+'</i>':'')+'</div>').join('')||'<div class="mt">이력이 없어요</div>')+'<div style="border:0;color:#64748b;font-size:11.5px;margin-top:8px">상태가 바뀔 때마다 누가 · 언제 남아요</div></div></div>';
   const B=[];if(st==='draft')B.push(['edit','편집 시작','']);if(st==='edit')B.push(['draft','← 초안으로','']);if(st==='sub')B.push(['edit','← 편집중으로 되돌리기',''],['rej','반려 처리','out']);if(st==='ok')B.push(['unok','승인 취소','out']);if(st==='rej')B.push(['edit','보완 시작 → 편집중','']);
   const R=[];if(st==='draft'||st==='edit'||st==='rej')R.push(['sub',st==='rej'?'다시 제출':'제출 처리','pri']);if(st==='sub')R.push(['ok','승인 처리','pri']);
-  const top='<div class="flow">'+flow+'</div>'+(WP_MSG?'<div class="msg" style="margin:8px 20px 0">'+esc(WP_MSG)+'</div>':'')
+  const top=''   /* [BUILD 241] 단계 표시 줄 뺌 — 상태는 왼쪽 카드 · 버튼 줄에 */+(WP_MSG?'<div class="msg" style="margin:8px 20px 0">'+esc(WP_MSG)+'</div>':'')
    +'<div class="ft wq-bar">'+B.map(b=>'<button type="button" class="wp-btn '+b[2]+'" data-wpa2="'+b[0]+'">'+b[1]+'</button>').join('')+'<span class="sp"></span><span class="nt">'+(st==='ok'?'승인됨 · 「작」 초록 · 후측량 작업자 배치 가능':'승인하면 「작」 초록 · 후측량 작업자 배치 가능 · 탱고 빨간불 해제')+'</span><span class="wq-left" id="wqLeft"></span>'+R.map(b=>'<button type="button" class="wp-btn '+b[2]+'" data-wpa2="'+b[0]+'">'+b[1]+'</button>').join('')+'</div>';
   const fa=document.activeElement,fk=fa&&fa.dataset&&fa.dataset.wpf2;
   P.classList.add('wq-on');
