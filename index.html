@@ -1932,9 +1932,12 @@ tr.r.wzrow>td{background:#FFFBE6!important;border-top:1.5px solid #E53935;border
 #wpEd .wq-rk .bs{display:flex;flex-wrap:nowrap;gap:4px;margin-top:7px;overflow-x:auto;scrollbar-width:thin}
 #wpEd .wq-rk .bs button{border:1.5px solid #cbd5e1;background:#f1f5f9;color:#94a3b8;border-radius:999px;padding:3px 8px;font-size:11.5px;cursor:pointer;font-family:inherit;white-space:nowrap;flex:none}
 #wpEd .wq-rk .bs button.on{border-color:#EA002C;background:#fff1f2;color:#be123c;font-weight:800}
-#wpEd .wg6-sb table.wg-st td textarea{width:100%;min-width:200px;box-sizing:border-box;border:1px solid #cbd5e1;border-radius:6px;padding:4px 6px;font-size:12px;font-family:inherit;resize:vertical;background:#FFF8DB;line-height:1.35;white-space:pre;overflow-x:auto;min-height:44px}
-#wpEd .wg6-sb table.wg-st td input{width:100%;min-width:150px;box-sizing:border-box;border:1px solid #cbd5e1;border-radius:6px;padding:4px 6px;font-size:12px;background:#FFF8DB}
-#wpEd .wg6-sb table.wg-st td select{border:1px solid #cbd5e1;border-radius:6px;padding:3px 4px;font-size:12px;background:#FFF8DB}
+#wpEd .wg6-sb table.wg-st td textarea{width:100%;min-width:0;box-sizing:border-box;border:1px solid #cbd5e1;border-radius:6px;padding:4px 6px;font-size:11.5px;font-family:inherit;resize:none;background:#FFF8DB;line-height:1.4;white-space:pre;overflow:hidden;height:42px;display:block}
+#wpEd .wg6-sb table.wg-st td input{width:100%;min-width:0;box-sizing:border-box;border:1px solid #cbd5e1;border-radius:6px;padding:4px 6px;font-size:12px;background:#FFF8DB}
+#wpEd .wg6-sb table.wg-st{table-layout:fixed}
+#wpEd .wg6-sb table.wg-st th,#wpEd .wg6-sb table.wg-st td{padding:4px 4px;white-space:normal}
+#wpEd .wg6-sb table.wg-st col.c0{width:52px}#wpEd .wg6-sb table.wg-st col.c1{width:22%}#wpEd .wg6-sb table.wg-st col.c2{width:60px}#wpEd .wg6-sb table.wg-st col.c3{width:112px}
+#wpEd .wg6-sb table.wg-st td select{width:100%;border:1px solid #cbd5e1;border-radius:6px;padding:3px 4px;font-size:12px;background:#FFF8DB}
 #wpEd .wg6-sb.ok table.wg-st td textarea{background:#D5F0D8;border-color:#86efac}
 #wpEd .wq-sig{border:1px solid #e2e8f0;border-radius:10px;padding:8px 10px;margin-bottom:8px;background:#fff}
 #wpEd .wq-sig .h{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;font-size:13px}
@@ -4411,7 +4414,7 @@ body.swc-drag,body.swc-drag *{cursor:col-resize!important;user-select:none!impor
    BUILD 140: 사업 공정관리 — 측량방법(전체·실시간·탐사)을 공정판 카드 안, 「전체 물량」 제목 앞으로
    BUILD 141: 진행 단계에 「정산진행중」 추가 (정위치DB 와 완료 사이) — 일은 끝났는데 정산상황이 정산완료가 아닌 건
    ======================================================================== */
-const BUILD_NO='277';
+const BUILD_NO='278';
 const LEAD=2;   /* 표 맨 앞 고정 칸 수 : 체크바 + 순번 */
 document.getElementById('buildTag').textContent='BUILD '+BUILD_NO;
 
@@ -13360,7 +13363,7 @@ function wg6Box(){const m=/^5\|c:18\.(\d+)\.\d$/.exec(WQ_SEL||'');if(!m||WQ_CUR!
   const S=wqSh(W),L=wgOrder((wgSegs(d,W)||[]).slice()),sel=+m[1]-1,eb=B.querySelector('.wq-ebox');if(eb)eb.style.display='none';const old=document.getElementById('wg6Sb');if(old)old.remove();
   const v=(i,c)=>{const k='5|c:18.'+(i+1)+'.'+c;return (k in S.e&&String(S.e[k]).trim())?S.e[k]:(wg6Val(d,W,i+1,c)||'');};const ok=!!S.ok.seg6;
   const h='<div class="wg-sb wg6-sb'+(ok?' ok':'')+'" id="wg6Sb"><div class="wg-sbh"><b>작업계획도 구간 표</b><small>장표 표와 같이 바뀌어요 · 범위 · 도로는 작업개요 구간과 같이 바뀌어요</small><span class="sp"></span>'+(ok?'<span class="wq-okd">✓ 확인 완료</span> <button type="button" class="wp-btn" data-wg6ok="0" style="padding:2px 8px;font-size:11px">취소</button>':'<button type="button" class="wp-btn wq-okb" data-wg6ok="1">✓ 확인 완료</button>')+'</div>'
-   +'<table class="wg-st"><thead><tr><th>구간</th><th>범위</th><th>길이</th><th>도로</th><th>통제 방법</th></tr></thead><tbody>'
+   +'<table class="wg-st"><colgroup><col class="c0"><col class="c1"><col class="c2"><col class="c3"><col></colgroup><thead><tr><th>구간</th><th>범위</th><th>길이</th><th>도로</th><th>통제 방법</th></tr></thead><tbody>'
    +R.rows.map((r,i)=>'<tr class="'+(i===sel?'on':'')+'"><td><i style="background:'+WG_COL[i%WG_COL.length]+'"></i>'+esc(r[0])+'</td><td><input data-wg6r="'+i+'" value="'+esc(v(i,1))+'"></td><td>'+esc(r[2])+'</td><td><select data-wg6d="'+i+'">'+WG6_RD.map(([lv,lt])=>'<option value="'+lv+'"'+(lv===((L[i]&&L[i].lane)||'안쪽 차로')?' selected':'')+'>'+lt+'</option>').join('')+'</select></td><td><textarea data-wg6c="'+i+'" rows="2">'+esc(v(i,3))+'</textarea></td></tr>').join('')
    +'</tbody></table></div>';
   if(eb)eb.insertAdjacentHTML('afterend',h);else B.insertAdjacentHTML('afterbegin',h);}
