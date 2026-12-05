@@ -4251,7 +4251,7 @@ body.swc-drag,body.swc-drag *{cursor:col-resize!important;user-select:none!impor
    BUILD 140: 사업 공정관리 — 측량방법(전체·실시간·탐사)을 공정판 카드 안, 「전체 물량」 제목 앞으로
    BUILD 141: 진행 단계에 「정산진행중」 추가 (정위치DB 와 완료 사이) — 일은 끝났는데 정산상황이 정산완료가 아닌 건
    ======================================================================== */
-const BUILD_NO='249';
+const BUILD_NO='250';
 const LEAD=2;   /* 표 맨 앞 고정 칸 수 : 체크바 + 순번 */
 document.getElementById('buildTag').textContent='BUILD '+BUILD_NO;
 
@@ -12250,7 +12250,7 @@ function wqAuto(d,W,f){if(f.a==='hw')return wqHw(d,'def');let T=null;try{T=tgWzD
     case 'date':{if(W.subAt)return W.subAt;const t=new Date();   /* [BUILD 233] 작성일자 = 제출일 (제출 전에는 오늘) */return t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');}
     case 'zlen':return T&&T.zones?'약 '+T.zLen.toFixed(1)+'m':'';case 'area':return wqCol(d,'행정구역');
     case 'tlen':return T&&T.len?'전체 관로 약 '+Math.round(T.len).toLocaleString()+'m 중':'';case 'rate':return T&&T.len&&T.zLen?'약 '+Math.round(T.zLen/T.len*100)+'%':'';}return '';}
-function wqVal(d,W,k){const S=wqSh(W);if(k in S.e&&(String(S.e[k]).trim()||!WQ_FM[k]))return S.e[k];const f=WQ_FM[k];return f&&(f.st==='auto'||(f.st==='def'&&f.a))?wqAuto(d,W,f):null;}
+function wqVal(d,W,k){const S=wqSh(W);if(k==='1|c:2.7.3'&&typeof S.e[k]==='string'&&S.e[k].indexOf('교차로 우회구간 안쪽차선')>=0)S.e[k]=S.e[k].replace('교차로 우회구간 안쪽차선','교차로 우회구간 및 안쪽차선');if(k in S.e&&(String(S.e[k]).trim()||!WQ_FM[k]))return S.e[k];const f=WQ_FM[k];return f&&(f.st==='auto'||(f.st==='def'&&f.a))?wqAuto(d,W,f):null;}
 function wqMiss(d,W,f){const k=wqK(f);if(f.st==='def')return false;if(f.img)return !wqSh(W).p[k];return !String(wqVal(d,W,k)||'').trim();}
 function wqLeftP(d,W,p){if(!WQ)return 0;return WQ_FL.filter(f=>f.p===p&&p<WQ.pages.length&&wqMiss(d,W,f)).length;}
 function wqLeft(d){const W=wqW(d);if(!W||!WQ)return 0;let n=0;for(let p=0;p<WQ.pages.length;p++)n+=wqLeftP(d,W,p);return n;}
@@ -12566,7 +12566,7 @@ function wqDtNav(d,how){const k=WQ_SEL;if(!(k in WQ_DTK))return;const a=document
 document.addEventListener('change',e=>{if(!e.target||(e.target.id!=='wqDtD'&&e.target.id!=='wqDtT'))return;const d=wpCurD();if(!d||!(WQ_SEL in WQ_DTK))return;const a=document.getElementById('wqDtD'),b=document.getElementById('wqDtT');wqDtSet(d,WQ_SEL,a&&a.value,b&&b.value);});
 /* 도로형태 — 브이월드 표준노드링크(LT_L_MOCTLINK : 차로수 · 도로등급 · 도로명)를 구간 가운데 지점에서 찾음 */
 function wqRd(d){const W=wqW(d),S=wqSh(W);const r=Object.assign({nm:'',n:'',x:null},S.rd||{});if(r.x==null){let L=[];try{L=wgSegs(d,W)||[];}catch(_){}r.x=L.some(s=>s.lane==='교차로');}return r;}
-function wqRdTxt(r){return '도로명 : '+(r.nm||'')+' / 편도 : '+(r.n?r.n+'차선':'')+'\n'+(r.x?'교차로 우회구간 안쪽차선':'안쪽차선 도로');}
+function wqRdTxt(r){return '도로명 : '+(r.nm||'')+' / 편도 : '+(r.n?r.n+'차선':'')+'\n'+(r.x?'교차로 우회구간 및 안쪽차선':'안쪽차선 도로');}
 function wqRdSet(d,o){const k='1|c:2.7.3';wqMod(d,S=>{S.rd=Object.assign({},wqRd(d),o);S.e[k]=wqRdTxt(S.rd);});const ti=document.getElementById('wqIn');if(ti)ti.value=wqRdTxt(wqRd(d));wqPage();wqThumb(WQ_CUR);const p=document.querySelector('.wq-road');if(p)p.outerHTML=wqRoadHtml();}
 function wqRoadHtml(){if(WQ_SEL!=='1|c:2.7.3')return '';const d=wpCurD();if(!d)return '';const r=wqRd(d);   /* [BUILD 249] 도로명 · 편도 차선 · 안쪽차선/교차로 */
   return '<div class="wq-road"><button type="button" class="wp-btn" data-wq-road="1">도로 찾기</button><label>도로명 <input id="wqRdNm" value="'+esc(r.nm||'')+'" placeholder="예) 동편로"></label><label>편도 <select id="wqRdN"><option value="">-</option>'+[1,2,3,4,5,6,7,8].map(n=>'<option'+(String(r.n)===String(n)?' selected':'')+' value="'+n+'">'+n+'차선</option>').join('')+'</select></label><span class="wq-rdx"><button type="button" class="wp-btn'+(!r.x?' on':'')+'" data-wq-rdx="0">안쪽차선</button><button type="button" class="wp-btn'+(r.x?' on':'')+'" data-wq-rdx="1">교차로</button></span></div>';}
@@ -12597,7 +12597,20 @@ document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;const st=docu
 function wgKey(i,c){const r=i+1;return '1|c:3.'+(r>3?100+r:r)+'.'+c;}
 function wgSelRC(){const m=/^1\|c:3\.(\d+)\.(\d)$/.exec(WQ_SEL||'');if(!m)return null;let r=+m[1];if(r>100)r-=100;return r>=1&&r<=3+100?{i:r-1,c:+m[2]}:null;}
 function wgSegEdit(d,i,f,v){const W=wqW(d);let L=wgSegs(d,W);if(!L||!L[i])return;L=wgOrder(L.map(s=>Object.assign({},s)));L.forEach(s=>{delete s.auto;});L[i][f]=v;wqMod(d,S=>{S.seg=L;});}
-function wgSegBox(){const rc=wgSelRC();if(!rc)return;{const B=document.getElementById('wqBB'),eb=B&&B.querySelector('.wq-ebox');if(eb){eb.innerHTML='<div class="lb">구간 '+(rc.i+1>0?'1-'+(rc.i+1):'')+'</div><div class="wq-nt">왼쪽 장표 「작업위치」 표에서 바로 고쳐요 — 위치는 글로, 차로는 목록에서 골라요. 길이 · 맨홀 · 계는 지도에서 자동이에요. 줄 맨 앞에 마우스를 올리면 ✕(구간 빼기)가 나와요.</div>';}}const el=document.querySelector('#wqBox [data-wgsi="'+rc.i+'"]'+(rc.c===4?',#wqBox [data-wgsl="'+rc.i+'"]':''));const t=rc.c===4?document.querySelector('#wqBox [data-wgsl="'+rc.i+'"]'):document.querySelector('#wqBox [data-wgsi="'+rc.i+'"]');if(t&&(rc.c===1||rc.c===4)){t.focus();if(t.setSelectionRange)t.setSelectionRange(t.value.length,t.value.length);}}   /* [BUILD 245] 편집 칸 구간 표 뺌 — 장표 표에서 바로 고침 */
+function wgSegBox(){const rc=wgSelRC();if(!rc)return;const B=document.getElementById('wqBB'),d=wpCurD(),W=d&&wqW(d),R=d&&wgRows(d,W);if(!B||!R)return;const L=wgOrder((wgSegs(d,W)||[]).slice());   /* [BUILD 250] 구간 칸 고르면 편집 칸 = 구간 설정 표 */
+  const eb=B.querySelector('.wq-ebox');if(eb)eb.style.display='none';const lanes=['안쪽 차로','교차로','끝차선','보도측'];
+  const h='<div class="wg-sb" id="wgSb"><div class="wg-sbh"><b>구간 설정 · 작업위치 (시점 – 종점)</b><small>장표 표와 같이 바뀌어요 · 길이 · 맨홀은 지도에서 자동</small></div><table class="wg-st"><thead><tr><th>구간</th><th>위치</th><th>길이</th><th>맨홀</th><th>차로</th><th></th></tr></thead><tbody>'
+   +R.rows.map((r,i)=>'<tr class="'+(rc.i===i?'on':'')+'" data-wgrow="'+i+'"><td><i style="background:'+WG_COL[i%WG_COL.length]+'"></i>'+esc(r[0])+'</td><td><input data-wgpi="'+i+'" value="'+esc(r[1])+'"></td><td>'+esc(r[2])+'</td><td>'+esc(r[3])+'</td><td><select data-wgpl="'+i+'">'+lanes.map(o=>'<option'+(o===((L[i]&&L[i].lane)||'안쪽 차로')?' selected':'')+'>'+o+'</option>').join('')+'</select></td><td><button type="button" class="wg-x" data-wgsegdel="'+i+'" title="이 구간 빼기">✕</button></td></tr>').join('')
+   +'<tr class="sum"><td>계</td><td>'+esc(R.sum[1])+'</td><td>'+esc(R.sum[2])+'</td><td></td><td>'+esc(R.sum[4])+'</td><td></td></tr></tbody></table></div>';
+  if(eb)eb.insertAdjacentHTML('afterend',h);else B.insertAdjacentHTML('afterbegin',h);}
+document.addEventListener('input',e=>{const t=e.target;if(!t||!t.dataset)return;const d=wpCurD();if(!d)return;
+  if(t.dataset.wgpi!=null){const i=+t.dataset.wgpi;wgSegEdit(d,i,'loc',t.value);wqPage();wqThumb(1);return;}
+  if(t.dataset.wgsi!=null){const p=document.querySelector('#wgSb [data-wgpi="'+t.dataset.wgsi+'"]');if(p)p.value=t.value;}});
+document.addEventListener('change',e=>{const t=e.target;if(!t||!t.dataset||t.dataset.wgpl==null)return;const d=wpCurD();if(!d)return;const i=+t.dataset.wgpl;wgSegEdit(d,i,'lane',t.value);wgSegEdit(d,i,'lk',1);wqPage();wqThumb(1);try{wgDraw();}catch(_){}});
+document.addEventListener('focusin',e=>{const t=e.target;if(!t||!t.dataset)return;const pi=t.dataset.wgpi!=null?t.dataset.wgpi:t.dataset.wgpl;
+  if(pi!=null){const i=+pi;WG_SEL=i;document.querySelectorAll('#wgSb tr[data-wgrow]').forEach(x=>x.classList.toggle('on',+x.dataset.wgrow===i));try{wgDraw();}catch(_){}return;}
+  const g=t.closest&&t.closest('#wqBox .wg-ii');if(!g)return;const i=+(g.dataset.wgsi!=null?g.dataset.wgsi:g.dataset.wgsl),k=wgKey(i,g.dataset.wgsi!=null?1:4);if(WQ_SEL!==k){WQ_SEL=k;WQ_TAB='ed';try{wqPanel();}catch(_){}}});
+document.addEventListener('change',e=>{const t=e.target;if(t&&t.dataset&&t.dataset.wgsl!=null&&t.closest('#wqBox')){const p=document.querySelector('#wgSb [data-wgpl="'+t.dataset.wgsl+'"]');if(p)p.value=t.value;}});
 document.addEventListener('input',e=>{const ip=e.target&&e.target.dataset&&e.target.dataset.wgsi;if(ip==null)return;const d=wpCurD();if(!d)return;wgSegEdit(d,+ip,'loc',e.target.value);wqThumb(1);});
 document.addEventListener('focusin',e=>{const t=e.target.closest&&e.target.closest('#wqBox .wg-ii');if(!t)return;if(t.dataset.auto==='1'&&t.select)setTimeout(()=>{try{t.select();}catch(_){}},0);const i=+(t.dataset.wgsi!=null?t.dataset.wgsi:t.dataset.wgsl);if(WG_SEL!==i){WG_SEL=i;try{wgDraw();}catch(_){}}});
 document.addEventListener('change',e=>{const sl=e.target&&e.target.dataset&&e.target.dataset.wgsl;if(sl==null)return;const d=wpCurD();if(!d)return;wgSegEdit(d,+sl,'lane',e.target.value);wgSegEdit(d,+sl,'lk',1);wqPage();wqThumb(1);try{wgDraw();}catch(_){}});
