@@ -4251,7 +4251,7 @@ body.swc-drag,body.swc-drag *{cursor:col-resize!important;user-select:none!impor
    BUILD 140: 사업 공정관리 — 측량방법(전체·실시간·탐사)을 공정판 카드 안, 「전체 물량」 제목 앞으로
    BUILD 141: 진행 단계에 「정산진행중」 추가 (정위치DB 와 완료 사이) — 일은 끝났는데 정산상황이 정산완료가 아닌 건
    ======================================================================== */
-const BUILD_NO='250';
+const BUILD_NO='251';
 const LEAD=2;   /* 표 맨 앞 고정 칸 수 : 체크바 + 순번 */
 document.getElementById('buildTag').textContent='BUILD '+BUILD_NO;
 
@@ -12437,12 +12437,16 @@ function wgEnd(G,s,d,first){const l=G.lines[s.li];const p=wgAt(l,d);let best=nul
   /* [BUILD 247] SK 보고용 — 측점 번호는 쓰지 않음 : 가까운 맨홀에서 관로 따라 몇 m */
   let nm=null;G.mhs.forEach(m=>{const q=wgProjPt({lines:[l]},m.x,m.y);if(q&&q.dd<6){const g=Math.abs(q.d-d);if(!nm||g<nm.g)nm={g,n:m.n};}});
   if(d<1)return '관로 시점';if(d>l.L-1)return '관로 종점';if(nm&&nm.g<=60)return nm.n+' 부근';return '관로 중간';}   /* [BUILD 248] 거리 빼기 */
-function wgDesc(G,s){const a=wgEnd(G,s,s.a,true),b=wgEnd(G,s,s.b,false);return a===b?a:a+' ~ '+b;}
+/* [BUILD 251] 위치 문구 = 시설물(맨홀) 우선 · 아니면 앞 구간 종점 / 시점에서 몇 m 지점 */
+function wgMhAt(G,s,d){const l=G.lines[s.li];if(!l)return '';const p=wgAt(l,d);let best=null;G.mhs.forEach(m=>{const q=wgProjPt({lines:[l]},m.x,m.y);const dd=Math.hypot(m.x-p[0],m.y-p[1]);if(q&&q.dd<4&&dd<5&&(!best||dd<best.dd))best={dd,n:m.n};});return best?best.n:'';}
+function wgDesc(G,s,i,O){const pv=i>0&&O?O[i-1]:null;
+  let a=wgMhAt(G,s,s.a);if(!a){if(pv&&pv.li===s.li&&Math.abs(pv.b-s.a)<1)a='1-'+i+' 종점';else a=i===0?'시점':'1-'+i+' 종점에서 '+Math.round(s.a-(pv&&pv.li===s.li?pv.b:0))+'m';}
+  let b=wgMhAt(G,s,s.b);if(!b)b=Math.round(s.b-s.a)+'m 지점';return a===b?a:a+' → '+b;}
 function wgSegs(d,W){const S=wqSh(W);if(Array.isArray(S.seg)&&S.seg.length)return wgNorm(S.seg);const G=wgGeo(d);if(!G||G.err||!G.Z.length)return null;const A=wgAuto(G);return A.length?A:null;}
 function wgOrder(L){L.sort((x,y)=>x.li-y.li||x.a-y.a);return L;}
 function wgMh(G,s){const l=G.lines[s.li];if(!l)return '';const r=[];G.mhs.forEach(m=>{const p=wgProjPt({lines:[l]},m.x,m.y);if(p&&p.dd<4&&p.d>=s.a-1&&p.d<=s.b+1)r.push(m.n);});return r.join(' · ');}
 function wgRows(d,W){const G=wgGeo(d),L=wgSegs(d,W);if(!G||G.err||!L)return null;const tot=G.tot;let sum=0;
-  const rows=wgOrder(L.slice()).map((s,i)=>{const len=s.b-s.a;sum+=len;return ['1-'+(i+1),WG_GEN.test(String(s.loc||'').trim())?wgDesc(G,s):s.loc,'약 '+len.toFixed(1)+'m',wgMh(G,s)||'—',s.lane||'안쪽 차로'];});
+  const rows=wgOrder(L.slice()).map((s,i,O)=>{const len=s.b-s.a;sum+=len;return ['1-'+(i+1),WG_GEN.test(String(s.loc||'').trim())?wgDesc(G,s,i,O):s.loc,'약 '+len.toFixed(1)+'m',wgMh(G,s)||'—',s.lane||'안쪽 차로'];});
   return {rows,sum:['계',wqCol(d,'행정구역')||'',  '약 '+sum.toFixed(1)+'m','',tot?'약 '+Math.round(sum/tot*100)+'%':'']};}
 function wgVal(d,W,k){const m=/^1\|c:3\.(\d+)\.(\d)$/.exec(k);if(!m)return undefined;const R=wgRows(d,W);if(!R)return undefined;let r=+m[1];const c=+m[2];if(r===4)return R.sum[c];if(r>100)r-=100;const row=R.rows[r-1];return row?row[c]:'';}
 /* 작업개요 장 「작업위치」 표를 구간 수에 맞춤 */
