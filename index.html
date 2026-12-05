@@ -4376,7 +4376,7 @@ body.swc-drag,body.swc-drag *{cursor:col-resize!important;user-select:none!impor
    BUILD 140: 사업 공정관리 — 측량방법(전체·실시간·탐사)을 공정판 카드 안, 「전체 물량」 제목 앞으로
    BUILD 141: 진행 단계에 「정산진행중」 추가 (정위치DB 와 완료 사이) — 일은 끝났는데 정산상황이 정산완료가 아닌 건
    ======================================================================== */
-const BUILD_NO='261';
+const BUILD_NO='262';
 const LEAD=2;   /* 표 맨 앞 고정 칸 수 : 체크바 + 순번 */
 document.getElementById('buildTag').textContent='BUILD '+BUILD_NO;
 
@@ -12938,7 +12938,7 @@ function wqPh(n){const L=(WQ_DIR&&WQ_DIR.list)||[];const x=L.find(u=>u.n===n);re
 function wqMgrTxt(m,ph){return '소속 : 대원항업(주)   성명 : '+m+' (팀장)   (인)   연락처 : '+(ph||'');}
 function wqPsTxt(o,k){switch(k){case '2|c:2.1.1':return o.w.length?wqSigTxt(o):null;case '2|c:2.3.1':return o.m?wqMgrTxt(o.m,o.mp):null;case '3|c:4.1.1':return o.m?o.m+' (팀장)':null;
   case '3|c:4.2.1':return o.k.length?o.k.join(' · '):null;case '3|c:4.2.0':return o.k.length?'측량 ('+o.k.length+'명)':null;
-  case '3|c:4.3.1':{const b=wqPsB(o);return b.length?b.join(' · '):null;}case '3|c:4.3.0':{const b=wqPsB(o);return b.length?'신호수 · 후방 ('+b.length+'명)':null;}case '3|c:4.4.1':return o.f.length?o.f.join(' · '):null;case '3|c:4.4.0':return o.f.length?'신호수 · 전방 ('+o.f.length+'명)':null;}return null;}
+  case '3|c:4.3.1':{const b=wqPsB(o);return b.length?b.join(' · '):null;}case '3|c:4.3.0':{const b=wqPsB(o);return b.length?'신호수 · 후방 ('+(b.length>2?b.length+'명 중 2명':'2명')+')':null;}case '3|c:4.4.1':return o.f.length?o.f.join(' · '):null;case '3|c:4.4.0':return o.f.length?'신호수 · 전방 ('+(o.f.length>1?o.f.length+'명 중 1명':'1명')+')':null;}return null;}
 function wqPsSet(d,r,fn){wqMod(d,S=>{const o=wqPsO(S);fn(o);o.f=o.f.filter(n=>o.w.includes(n));if(r==='m')o.mp=o.m?wqPh(o.m):'';S.sig=o;(WQ_RK[r]||[]).forEach(k=>{const t=wqPsTxt(o,k);if(t)S.e[k]=t;else delete S.e[k];delete S.ok[k];});});
   wqPage();wqThumb(2);wqThumb(3);wqPsRe(d);}
 function wqPsRe(d){const g=document.getElementById('wqSig');if(g)g.outerHTML=wqSigHtml(d);wqPsRaw();}
@@ -12982,7 +12982,8 @@ document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest
     else{if(o.f.includes(n))o.f=o.f.filter(x=>x!==n);else if(o.w.includes(n))o.w=o.w.filter(x=>x!==n);else o.w.push(n);}});return;}},true);
 document.addEventListener('change',e=>{const t=e.target;if(!t||!t.dataset||t.dataset.wqpn==null)return;const d=wpCurD();if(!d)return;wqPsSet(d,'sb',o=>{o.n=Math.max(1,+t.value||1);});});
 /* 자동 문구인데 아직 확인 안 했으면 노랑 */
-(function(){const _p=wqPaint;wqPaint=function(root,p,d,W,thumb){_p(root,p,d,W,thumb);if(p!==2&&p!==3)return;try{const S=wqSh(W),o=wqPsO(S);
+(function(){const _p=wqPaint;wqPaint=function(root,p,d,W,thumb){if(p===3){try{const S=wqSh(W);if(S.sig){const o=wqPsO(S);['3|c:4.3.0','3|c:4.4.0'].forEach(k=>{if(/^신호수 · (후방|전방) \(\d+명\)$/.test(S.e[k]||'')){const t=wqPsTxt(o,k);if(t)S.e[k]=t;}});}}catch(_){}}   /* [BUILD 262] 후방 = 2명 고정(N명 중 2명) · 전방 = 1명 고정 */
+  _p(root,p,d,W,thumb);if(p!==2&&p!==3)return;try{const S=wqSh(W),o=wqPsO(S);
   Object.keys(WQ_PK).forEach(k=>{if(+k[0]!==p)return;const el=wqQ(root,k.split('|')[1]);if(!el)return;const t=wqPsTxt(o,k);if(t&&S.e[k]===t&&!S.ok[k]&&el.classList.contains('wq-g')){el.classList.remove('wq-g');el.classList.add('wq-d');}});}catch(_){}};})();
 /* ---------- 직원 연락처 · 서명 (공용 파일 'wst:all' — 로그인한 공용 저장소에만, 공개 코드에는 넣지 않음) ---------- */
 async function wqDirLoad(force){if(WQ_DIR_LD&&!force)return WQ_DIR_LD;WQ_DIR_LD=(async()=>{try{const f=await cTplGet(WQ_DIR_K);if(f&&f.buf){WQ_DIR=JSON.parse(new TextDecoder().decode(f.buf));}}catch(e){console.warn('[dir]',e);}if(!WQ_DIR)WQ_DIR={v:1,list:[]};return WQ_DIR;})();return WQ_DIR_LD;}
