@@ -1822,7 +1822,11 @@ tr.r.wzrow>td{background:#FFFBE6!important;border-top:1.5px solid #E53935;border
 /* ===== BUILD 235 : 작업개요 구간 지도 ===== */
 #wpEd .wq-bb.wg-on{display:flex;flex-direction:column}
 #wpEd .wq-bb.wg-on>.wq-ebox{flex:none}
-#wpEd .wg{flex:1;min-height:600px;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(460px,1fr) auto;gap:10px;margin-top:4px}
+#wpEd .wg-top{display:grid;grid-template-columns:minmax(260px,1fr) auto;gap:10px;align-items:stretch;flex:none}
+#wpEd .wg-top>.wq-ebox{margin-bottom:0}
+#wpEd .wg-top>.wg-t{border-width:2px;padding:6px 7px}
+@media (max-width:1400px){#wpEd .wg-top{grid-template-columns:1fr}}
+#wpEd .wg{flex:1;min-height:460px;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(460px,1fr);gap:10px;margin-top:4px}
 #wpEd .wg-m{display:flex;flex-direction:column;border:2px solid #1d4ed8;border-radius:10px;overflow:hidden;min-height:0}
 #wpEd .wg-bar{display:flex;align-items:center;gap:5px;padding:6px 8px;border-bottom:1px solid #e2e8f0;flex-wrap:wrap;background:#fff}
 #wpEd .wg-bar .wp-btn{padding:4px 10px;font-size:12px}
@@ -1843,15 +1847,17 @@ tr.r.wzrow>td{background:#FFFBE6!important;border-top:1.5px solid #E53935;border
 #wpEd .wg-th small{font-weight:400;color:#64748b;font-size:11px;display:block}
 #wpEd .wg-note{font-size:11.5px;color:#0f766e;font-weight:700;margin-bottom:5px}
 #wpEd .wg-e{font-size:12px;color:#64748b;border:1px dashed #cbd5e1;border-radius:8px;padding:14px;text-align:center}
-#wpEd table.wg-tbl{width:auto;border-collapse:collapse;table-layout:auto;min-width:0;font-size:11.5px}
-#wpEd table.wg-tbl th,#wpEd table.wg-tbl td{border:1px solid #cbd5e1;padding:3px 5px;text-align:center;white-space:nowrap;max-width:none;overflow:visible;text-overflow:clip;position:static;font-size:11.5px}
+#wpEd table.wg-tbl{width:auto;border-collapse:collapse;table-layout:auto;min-width:0;font-size:11px}
+#wpEd table.wg-tbl th,#wpEd table.wg-tbl td,#wpEd table.wg-tbl td input,#wpEd table.wg-tbl td select{font-size:11px!important}
+#wpEd table.wg-tbl td.mh{font-size:10.5px!important}
+#wpEd table.wg-tbl th,#wpEd table.wg-tbl td{border:1px solid #cbd5e1;padding:2px 4px;text-align:center;white-space:nowrap;max-width:none;overflow:visible;text-overflow:clip;position:static;font-size:11.5px}
 #wpEd table.wg-tbl th{background:#1e3a5f;color:#fff;font-weight:700}
 #wpEd table.wg-tbl tr[data-wgr]{cursor:pointer}
 #wpEd table.wg-tbl tr.sel td{background:#fff7d6}
 #wpEd table.wg-tbl tr.sum td{background:#e8edf5;font-weight:700}
 #wpEd table.wg-tbl td i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:3px;vertical-align:-1px}
-#wpEd table.wg-tbl td input{width:104px}
-#wpEd table.wg-tbl td select{width:78px}
+#wpEd table.wg-tbl td input{width:92px}
+#wpEd table.wg-tbl td select{width:68px}
 #wpEd table.wg-tbl td input,#wpEd table.wg-tbl td select{border:1px solid #e2e8f0;border-radius:4px;padding:2px 3px;font-size:11.5px;background:#fffbeb;font-family:inherit}
 #wpEd table.wg-tbl td.mh{font-size:10.5px}
 #wpEd .wg-x{border:0;background:none;color:#94a3b8;font-weight:800;cursor:pointer;padding:0 2px}
@@ -4206,7 +4212,7 @@ body.swc-drag,body.swc-drag *{cursor:col-resize!important;user-select:none!impor
    BUILD 140: 사업 공정관리 — 측량방법(전체·실시간·탐사)을 공정판 카드 안, 「전체 물량」 제목 앞으로
    BUILD 141: 진행 단계에 「정산진행중」 추가 (정위치DB 와 완료 사이) — 일은 끝났는데 정산상황이 정산완료가 아닌 건
    ======================================================================== */
-const BUILD_NO='239';
+const BUILD_NO='240';
 const LEAD=2;   /* 표 맨 앞 고정 칸 수 : 체크바 + 순번 */
 document.getElementById('buildTag').textContent='BUILD '+BUILD_NO;
 
@@ -12399,7 +12405,9 @@ function wgFill(root,d,W){const R=wgRows(d,W);if(!R)return;const sumTd=root.quer
 /* ---------- 지도 ---------- */
 function wgHtml(){return '<div class="wg'+(WG_BIG?' big':'')+'" id="wg"><div class="wg-m"><div class="wg-bar"><button type="button" class="wp-btn wg-auto" data-wg="auto">승인구간마다 자동</button><button type="button" class="wp-btn" data-wg="draw" id="wgDraw">✎ 직접 찍기</button><button type="button" class="wp-btn" data-wg="undo" id="wgUndo">되돌리기</button><button type="button" class="wp-btn" data-wg="clr">모두 지우기</button><button type="button" class="wp-btn wg-bg" data-wg="big" id="wgBig">'+(WG_BIG?'✕ 작게':'⛶ 크게 보기')+'</button><span class="sp"></span><span class="wg-hint" id="wgHint"></span></div>'
   +'<div class="wg-map" id="wgMap"><svg id="wgTsv"></svg><svg id="wgSvg"></svg><div class="wg-z"><button type="button" data-wg="zi">＋</button><button type="button" data-wg="zo">−</button><button type="button" data-wg="fit" title="승인구간에 맞춤">⤢</button></div><div class="wg-src">© 브이월드 정사영상 · 탱고 관로</div></div></div>'
-  +'<div class="wg-t"><div class="wg-th">구간 표 <small>장표 「작업위치」에 그대로 들어가요</small></div><div id="wgTb"></div></div></div>';}
+  +'</div>';}
+function wgPlaceT(){const t=document.querySelector('#wqBB .wg-t'),w=document.getElementById('wg'),top=document.querySelector('#wqBB .wg-top');if(!t||!w)return;if(WG_BIG){if(t.parentNode!==w)w.appendChild(t);}else if(top&&t.parentNode!==top)top.appendChild(t);}
+function wgTHtml(){return '<div class="wg-t"><div class="wg-th">구간 표</div><div id="wgTb"></div></div>';}
 function wgMount(){const d=wpCurD(),W=d&&wqW(d);const box=document.getElementById('wg');if(!box||!W)return;const G=wgGeo(d),mp=document.getElementById('wgMap');
   if(G===null){mp.innerHTML='<div class="wg-msg">탱고 사업과 이어져 있지 않아 지도를 그릴 수 없어요</div>';wgTable(d,W);return;}
   if(G===undefined){mp.querySelector('svg').innerHTML='';if(!mp.querySelector('.wg-msg'))mp.insertAdjacentHTML('beforeend','<div class="wg-msg ld">탱고 관로 읽는 중…</div>');wgTable(d,W);return;}
@@ -12459,11 +12467,11 @@ function wgAfter(){wqPage();wqThumb(1);wgDraw();const d=wpCurD();if(d)wgTable(d,
 (function(){const _p=wqPaint;wqPaint=function(root,p,d,W,thumb){_p(root,p,d,W,thumb);if(p===1){try{wgFill(root,d,W);}catch(e){console.warn('[wg]',e);}}};
   const _v=wqVal;wqVal=function(d,W,k){if(k.slice(0,6)==='1|c:3.'){const v=wgVal(d,W,k);if(v!==undefined)return v;}return _v(d,W,k);};
   const _pk=wqPick;wqPick=function(k){if(/^1\|c:3\.\d+\.\d$/.test(k)){const d=wpCurD(),R=d&&wgRows(d,wqW(d));if(R){let r=+k.split('.')[1];if(r>100)r-=100;if(r>=1&&r<=R.rows.length){WG_SEL=r-1;if(WQ_CUR!==1)_pk(k);else{wgDraw();wgTable(d,wqW(d));}toast('구간 표에서 고쳐요 — 지도 오른쪽 표');return;}if(r===4){toast('계는 구간에서 자동으로 계산돼요');return;}}}_pk(k);};
-  const _pn=wqPanel;wqPanel=function(){_pn();try{if(WQ_TAB==='ed'&&WQ&&WQ_CUR===1){const B=document.getElementById('wqBB');if(B&&!document.getElementById('wg')){B.classList.add('wg-on');B.insertAdjacentHTML('beforeend',wgHtml());wgMount();}}else{const B=document.getElementById('wqBB');if(B)B.classList.remove('wg-on');}}catch(e){console.warn('[wg]',e);}};})();
+  const _pn=wqPanel;wqPanel=function(){_pn();try{if(WQ_TAB==='ed'&&WQ&&WQ_CUR===1){const B=document.getElementById('wqBB');if(B&&!document.getElementById('wg')){B.classList.add('wg-on');const eb=B.querySelector('.wq-ebox');if(eb){const top=document.createElement('div');top.className='wg-top';eb.parentNode.insertBefore(top,eb);top.appendChild(eb);top.insertAdjacentHTML('beforeend',wgTHtml());}B.insertAdjacentHTML('beforeend',wgHtml());wgPlaceT();wgMount();}   /* [BUILD 240] 구간 표는 편집 상자 오른쪽, 지도는 아래 전체 */}else{const B=document.getElementById('wqBB');if(B)B.classList.remove('wg-on');}}catch(e){console.warn('[wg]',e);}};})();
 document.addEventListener('click',e=>{const box=e.target.closest&&e.target.closest('#wg');if(!box)return;const d=wpCurD();if(!d)return;const W=wqW(d),G=wgGeo(d);
   const b=e.target.closest('[data-wg]');if(b){const a=b.dataset.wg;
     if(a==='zi'||a==='zo'){const f=a==='zi'?1/1.4:1.4,c=[WG_VB[0]+WG_VB[2]/2,WG_VB[1]+WG_VB[3]/2];WG_VB=[c[0]-WG_VB[2]*f/2,c[1]-WG_VB[3]*f/2,WG_VB[2]*f,WG_VB[3]*f];wgDraw();return;}
-    if(a==='big'){const w=document.getElementById('wg');const on=!w.classList.contains('big');WG_BIG=on;w.classList.toggle('big',on);b.textContent=on?'✕ 작게':'⛶ 크게 보기';setTimeout(wgResize,30);return;}
+    if(a==='big'){const w=document.getElementById('wg');const on=!w.classList.contains('big');WG_BIG=on;w.classList.toggle('big',on);wgPlaceT();b.textContent=on?'✕ 작게':'⛶ 크게 보기';setTimeout(wgResize,30);return;}
     if(a==='fit'){if(G&&!G.err){wgFit(G);wgDraw();}return;}
     if(a==='draw'){WG_MODE=!WG_MODE;WG_ST=null;WG_HOV=null;wgDraw();return;}
     if(a==='auto'){if(!G||G.err)return;const A=wgAuto(G);if(!A.length){toast('승인구간 안에 관로선이 없어요',true);return;}wgSet(d,()=>A);WG_SEL=0;WG_MODE=false;wgAfter();toast('승인구간마다 구간을 나눴어요 — '+A.length+'구간');return;}
