@@ -4433,7 +4433,7 @@ body.swc-drag,body.swc-drag *{cursor:col-resize!important;user-select:none!impor
    BUILD 140: 사업 공정관리 — 측량방법(전체·실시간·탐사)을 공정판 카드 안, 「전체 물량」 제목 앞으로
    BUILD 141: 진행 단계에 「정산진행중」 추가 (정위치DB 와 완료 사이) — 일은 끝났는데 정산상황이 정산완료가 아닌 건
    ======================================================================== */
-const BUILD_NO='290';
+const BUILD_NO='291';
 const LEAD=2;   /* 표 맨 앞 고정 칸 수 : 체크바 + 순번 */
 document.getElementById('buildTag').textContent='BUILD '+BUILD_NO;
 
@@ -13497,7 +13497,7 @@ async function wq7Cap(i){const d=wpCurD(),G=d&&wgGeo(d),box=document.getElementB
   eb.insertAdjacentHTML('beforeend','<div class="wq7-t"><span>칸 제목</span><input data-wq7t="'+i+'" value="'+esc(s.t)+'"></div>'
     +'<div class="wq7-rvw"><div class="wq7-bar"><b>카카오 로드뷰</b><small>끌어서 방향 · 길 위 화살표로 이동</small><span class="sp"></span><button type="button" class="wp-btn" data-wq7home="'+i+'">처음 위치로</button><button type="button" class="wp-btn pri" data-wq7cap="'+i+'">📷 이 화면 넣기</button></div>'
     +'<div class="wq7-rv" id="wq7Rv"><div class="wq7-ld">로드뷰 여는 중…</div></div><div class="wq7-msg" id="wq7Msg"></div>'
-    +(l?'<div class="wq7-sl"><span>관로 따라</span><input type="range" min="0" max="'+l.L.toFixed(1)+'" step="1" value="0" data-wq7sl="'+i+'"><em id="wq7SlV"></em></div>':'')</div>');
+    +(l?'<div class="wq7-sl"><span>관로 따라</span><input type="range" min="0" max="'+l.L.toFixed(1)+'" step="1" value="0" data-wq7sl="'+i+'"><em id="wq7SlV"></em></div>':'')+'</div>');
   if(s.x!=null)wq7Open(i,s.x,s.y,s.pan);else{const mm=document.getElementById('wq7Msg');if(mm)mm.textContent='구간이 없어 위치를 못 정했어요 — 작업개요에서 구간을 먼저 나눠 주세요';}}catch(e){console.warn('[wq7p]',e);}};})();
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-wq7n],[data-wq7cap],[data-wq7home],[data-wq7key]');if(!b)return;const d=wpCurD();if(!d)return;e.stopPropagation();
   if(b.dataset.wq7n!=null){const n=+b.dataset.wq7n;wqMod(d,S=>{S.rv=S.rv||{};S.rv.n=n;});if(/^6\|s:rv(\d)$/.test(WQ_SEL||'')&&+WQ_SEL.slice(-1)>=n)WQ_SEL='6|s:rv'+(n-1);wqPage();wqThumb(6);wqPanel();return;}
