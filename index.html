@@ -4429,7 +4429,7 @@ body.swc-drag,body.swc-drag *{cursor:col-resize!important;user-select:none!impor
    BUILD 140: 사업 공정관리 — 측량방법(전체·실시간·탐사)을 공정판 카드 안, 「전체 물량」 제목 앞으로
    BUILD 141: 진행 단계에 「정산진행중」 추가 (정위치DB 와 완료 사이) — 일은 끝났는데 정산상황이 정산완료가 아닌 건
    ======================================================================== */
-const BUILD_NO='285';
+const BUILD_NO='286';
 const LEAD=2;   /* 표 맨 앞 고정 칸 수 : 체크바 + 순번 */
 document.getElementById('buildTag').textContent='BUILD '+BUILD_NO;
 
@@ -13456,7 +13456,7 @@ var WQ7_HID=[];
 function wq7Hide(box){const br=box.getBoundingClientRect(),BA=br.width*br.height,keep=new Set(),H=[];box.querySelectorAll('.wq7pp').forEach(e=>{let x=e;while(x&&x!==box){keep.add(x);x=x.parentElement;}});
   const hide=e=>{H.push([e,e.style.visibility]);e.style.visibility='hidden';};const cs=[...box.querySelectorAll('canvas')];const gl=cs.filter(c=>{try{return !c.getContext('2d');}catch(_){return true;}});
   if(gl.length)cs.forEach(c=>{if(!gl.includes(c)&&!keep.has(c))hide(c);});   /* 그림(WebGL)과 따로 그린 화살표 판 */
-  box.querySelectorAll('*').forEach(e=>{if(keep.has(e)||e.tagName==='CANVAS'||e.querySelector('canvas,.wq7pp'))return;const r=e.getBoundingClientRect(),a=r.width*r.height;if(!a||a>BA*0.25)return;
+  box.querySelectorAll('*').forEach(e=>{if(keep.has(e)||e.tagName==='CANVAS'||e.closest('.wq7pp')||e.querySelector('canvas,.wq7pp'))return;const r=e.getBoundingClientRect(),a=r.width*r.height;if(!a||a>BA*0.25)return;
     const st=getComputedStyle(e);if(/matrix3d/.test(st.transform)||(e.parentElement&&getComputedStyle(e.parentElement).transformStyle==='preserve-3d'))return;hide(e);});return H;}
 function wq7Show(){(WQ7_HID||[]).forEach(([e,v])=>{e.style.visibility=v;});WQ7_HID=[];}
 async function wq7Cap(i){const d=wpCurD(),G=d&&wgGeo(d),box=document.getElementById('wq7Rv');if(!d||!box||!WQ7_RV)return toast('로드뷰를 먼저 열어 주세요',true);
@@ -13508,11 +13508,22 @@ document.addEventListener('dragleave',e=>{const z=e.target.closest&&e.target.clo
 document.addEventListener('drop',e=>{const z=e.target.closest&&e.target.closest('[data-wq7drop],#wqBox [data-rv]');if(!z)return;e.preventDefault();e.stopPropagation();z.classList.remove('over');const f=e.dataTransfer&&e.dataTransfer.files&&e.dataTransfer.files[0],d=wpCurD();if(!f||!d)return;const i=z.dataset.wq7drop!=null?+z.dataset.wq7drop:+z.dataset.rv;wqPicPut(d,'6|s:rv'+i,f,2400);},true);
 /* ===== BUILD 282 : 로드뷰 창에 관로 위치를 빨간 점으로(카카오 로드뷰 위 표시 · 캡처에도 찍힘) ===== */
 var WQ7_ALT=(function(){try{const v=parseFloat(localStorage.getItem('gongjeong_rvalt_v1'));return isFinite(v)?v:-2.6;}catch(_){return -2.6;}})(),WQ7_OV=[],WQ7_PIPE=(function(){try{return localStorage.getItem('gongjeong_rvpipe_v1')!=='0';}catch(_){return true;}})();
-function wq7PipeClr(){WQ7_OV.forEach(o=>{try{o.setMap(null);}catch(_){}});WQ7_OV=[];}
+function wq7PipeClr(){WQ7_OV.forEach(o=>{try{o.setMap(null);}catch(_){}});WQ7_OV=[];const sv=document.getElementById('wq7Ln');if(sv)sv.innerHTML='';}
+/* [BUILD 286] 관로 점을 잇는 선 — 로드뷰 위 SVG, 점 위치를 따라 계속 다시 그림 */
+var WQ7_LNR=0;
+function wq7LnLoop(){cancelAnimationFrame(WQ7_LNR);const tick=()=>{const box=document.getElementById('wq7Rv');if(!box){return;}let sv=document.getElementById('wq7Ln');
+  if(!sv){sv=document.createElementNS('http://www.w3.org/2000/svg','svg');sv.id='wq7Ln';sv.setAttribute('class','wq7pp');sv.style.cssText='position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;z-index:5;overflow:visible';box.appendChild(sv);}
+  if(!WQ7_PIPE||!WQ7_OV.length){sv.innerHTML='';WQ7_LNR=requestAnimationFrame(tick);return;}
+  const br=box.getBoundingClientRect(),P=WQ7_OV.map(o=>{const e=o._el;if(!e||!e.isConnected)return null;const r=e.getBoundingClientRect();if(!r.width||e.offsetParent===null||getComputedStyle(e).visibility==='hidden')return null;const x=r.left+r.width/2-br.left,y=r.top+r.height/2-br.top;if(x<-br.width||x>2*br.width||y<-br.height||y>2*br.height)return null;return {x,y,li:e._li,dd:e._dd};});
+  let seg=[],segs=[],prev=null;WQ7_OV.forEach((o,i)=>{const q=P[i];if(!q||!prev||q.li!==prev.li||q.dd-prev.dd>1.5||Math.hypot(q.x-prev.x,q.y-prev.y)>br.width*.35){if(seg.length>1)segs.push(seg);seg=[];}if(q)seg.push(q);prev=q;});if(seg.length>1)segs.push(seg);
+  const d=segs.map(g=>'M'+g.map(q=>q.x.toFixed(1)+','+q.y.toFixed(1)).join('L')).join(' ');
+  sv.innerHTML=d?'<path d="'+d+'" fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" opacity=".85"/><path d="'+d+'" fill="none" stroke="#ff1a1a" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>':'';
+  WQ7_LNR=requestAnimationFrame(tick);};WQ7_LNR=requestAnimationFrame(tick);}
 function wq7PipeDraw(){wq7PipeClr();if(!WQ7_PIPE||!WQ7_RV||!window.kakao)return;const d=wpCurD(),G=d&&wgGeo(d);if(!G||!G.lines)return;let c=null;try{const p=WQ7_RV.getPosition();c=wq7TM(G,p.getLng(),p.getLat());}catch(_){}if(!c)return;
-  G.lines.forEach(l=>{for(let dd=0;dd<=l.L;dd+=1){const q=wgAt(l,dd);if(Math.hypot(q[0]-c[0],q[1]-c[1])>35)continue;const ll=wq7LL(G,q[0],q[1]);if(!ll)continue;
-    const o=new kakao.maps.CustomOverlay({position:new kakao.maps.LatLng(ll[1],ll[0]),content:'<div class="wq7pp" style="width:9px;height:9px;border-radius:50%;background:#ff1a1a;border:1.5px solid #fff;box-shadow:0 0 3px rgba(0,0,0,.8)"></div>',xAnchor:.5,yAnchor:.5});
-    try{o.setMap(WQ7_RV);try{o.setAltitude(WQ7_ALT);}catch(_){}WQ7_OV.push(o);}catch(_){}}});}
+  G.lines.forEach((l,li)=>{for(let dd=0;dd<=l.L;dd+=1){const q=wgAt(l,dd);if(Math.hypot(q[0]-c[0],q[1]-c[1])>35)continue;const ll=wq7LL(G,q[0],q[1]);if(!ll)continue;
+    const el=document.createElement('div');el.className='wq7pp';el.style.cssText='width:7px;height:7px;border-radius:50%;background:#ff1a1a;border:1.5px solid #fff;box-shadow:0 0 3px rgba(0,0,0,.8)';el._li=li;el._dd=dd;
+    const o=new kakao.maps.CustomOverlay({position:new kakao.maps.LatLng(ll[1],ll[0]),content:el,xAnchor:.5,yAnchor:.5});o._el=el;
+    try{o.setMap(WQ7_RV);try{o.setAltitude(WQ7_ALT);}catch(_){}WQ7_OV.push(o);}catch(_){}}});wq7LnLoop();}
 (function(){const _o=wq7Open;wq7Open=function(i,x,y,pan){_o(i,x,y,pan);let n=0;const t=setInterval(()=>{n++;if(WQ7_RV&&window.kakao&&kakao.maps){clearInterval(t);if(!WQ7_RV._pipeEv){WQ7_RV._pipeEv=1;kakao.maps.event.addListener(WQ7_RV,'position_changed',()=>{clearTimeout(WQ7_RV._pt);WQ7_RV._pt=setTimeout(wq7PipeDraw,200);});kakao.maps.event.addListener(WQ7_RV,'init',()=>setTimeout(wq7PipeDraw,200));}}else if(n>40)clearInterval(t);},250);};})();
 (function(){const _pn=wqPanel;wqPanel=function(){_pn();try{const bar=document.querySelector('#wqBB .wq7-bar');if(bar&&!bar.querySelector('[data-wq7pipe]')){const cap=bar.querySelector('[data-wq7cap]');cap.insertAdjacentHTML('beforebegin','<span class="wq7-alt" title="관로 점이 땅에 붙도록 높이 맞추기">점 높이<button type="button" data-wq7alt="0.3">▲</button><button type="button" data-wq7alt="-0.3">▼</button></span>');cap.insertAdjacentHTML('beforebegin','<button type="button" class="wp-btn'+(WQ7_PIPE?' on':'')+'" data-wq7pipe="1" title="로드뷰 위에 관로 위치를 빨간 점으로">'+(WQ7_PIPE?'✓ 관로 표시':'관로 표시')+'</button>');}}catch(_){}};})();
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-wq7alt]');if(!b)return;e.stopPropagation();WQ7_ALT=Math.round((WQ7_ALT+(+b.dataset.wq7alt))*10)/10;try{localStorage.setItem('gongjeong_rvalt_v1',String(WQ7_ALT));}catch(_){}WQ7_OV.forEach(o=>{try{o.setAltitude(WQ7_ALT);}catch(_){}});toast('관로 점 높이 '+WQ7_ALT+'m');},true);
