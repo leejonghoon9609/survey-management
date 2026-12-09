@@ -4460,7 +4460,7 @@ body.swc-drag,body.swc-drag *{cursor:col-resize!important;user-select:none!impor
    BUILD 140: 사업 공정관리 — 측량방법(전체·실시간·탐사)을 공정판 카드 안, 「전체 물량」 제목 앞으로
    BUILD 141: 진행 단계에 「정산진행중」 추가 (정위치DB 와 완료 사이) — 일은 끝났는데 정산상황이 정산완료가 아닌 건
    ======================================================================== */
-const BUILD_NO='318';
+const BUILD_NO='319';
 const LEAD=2;   /* 표 맨 앞 고정 칸 수 : 체크바 + 순번 */
 document.getElementById('buildTag').textContent='BUILD '+BUILD_NO;
 
@@ -14231,7 +14231,7 @@ var WG8_DN=null,WG8_OPT=null;
 function wg8Op(W,si){const S=wqSh(W),o=S.dop8&&S.dop8[si];return +o>0?+o:0.4;}
 function wg8R2(v){return Math.round(v*100)/100;}
 function wg8DirPts(G,a){const A=wgS(G,a.x,a.y),B=wgS(G,a.x2,a.y2),C=a.cx!=null?wgS(G,a.cx,a.cy):[(A[0]+B[0])/2,(A[1]+B[1])/2],P=[];for(let j=0;j<=40;j++){const t=j/40,u=1-t;P.push([u*u*A[0]+2*u*t*C[0]+t*t*B[0],u*u*A[1]+2*u*t*C[1]+t*t*B[1]]);}return {A,B,C,P};}
-function wg8DirSvg(G,a,i,k,on,op){const {P}=wg8DirPts(G,a),sc=a.s||1,w=3*sc,c=a.c||'#2563eb';op=op||0.4;const S=[0];for(let j=1;j<P.length;j++)S.push(S[j-1]+Math.hypot(P[j][0]-P[j-1][0],P[j][1]-P[j-1][1]));const L=S[S.length-1];if(L<0.5)return '';
+function wg8DirSvg(G,a,i,k,on,op){const {P}=wg8DirPts(G,a),sc=a.s||1,w=2*sc,c=a.c||'#2563eb';op=op||0.4;const S=[0];for(let j=1;j<P.length;j++)S.push(S[j-1]+Math.hypot(P[j][0]-P[j-1][0],P[j][1]-P[j-1][1]));const L=S[S.length-1];if(L<0.5)return '';
   const at=d=>{for(let j=1;j<P.length;j++)if(S[j]>=d){const f=(d-S[j-1])/((S[j]-S[j-1])||1),tx=P[j][0]-P[j-1][0],ty=P[j][1]-P[j-1][1],l=Math.hypot(tx,ty)||1;return [P[j-1][0]+tx*f,P[j-1][1]+ty*f,tx/l,ty/l];}const n=P.length-1,tx=P[n][0]-P[n-1][0],ty=P[n][1]-P[n-1][1],l=Math.hypot(tx,ty)||1;return [P[n][0],P[n][1],tx/l,ty/l];};
   const hl=Math.min(L*0.45,w*1.5),e=at(L-hl),body=P.filter((_,j)=>S[j]<L-hl);body.push([e[0],e[1]]);const pl=body.map(p=>p[0].toFixed(2)+','+p[1].toFixed(2)).join(' '),end=P[P.length-1],hw=w*1.05;
   const head=[[end[0],end[1]],[e[0]-e[3]*hw,e[1]+e[2]*hw],[e[0]+e[3]*hw,e[1]-e[2]*hw]];let ch='';
