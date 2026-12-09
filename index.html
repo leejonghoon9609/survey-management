@@ -4456,7 +4456,7 @@ body.swc-drag,body.swc-drag *{cursor:col-resize!important;user-select:none!impor
    BUILD 140: 사업 공정관리 — 측량방법(전체·실시간·탐사)을 공정판 카드 안, 「전체 물량」 제목 앞으로
    BUILD 141: 진행 단계에 「정산진행중」 추가 (정위치DB 와 완료 사이) — 일은 끝났는데 정산상황이 정산완료가 아닌 건
    ======================================================================== */
-const BUILD_NO='316';
+const BUILD_NO='317';
 const LEAD=2;   /* 표 맨 앞 고정 칸 수 : 체크바 + 순번 */
 document.getElementById('buildTag').textContent='BUILD '+BUILD_NO;
 
@@ -14166,7 +14166,7 @@ function wg8Def(t){return WG8_IC.find(x=>x[0]===t);}
 function wg8List(W,si){const S=wqSh(W),L=S.ic8&&S.ic8[si];return Array.isArray(L)?L:[];}
 /* 아이콘 그리기 : k = 장표 지도 1px 당 지도 단위 (편집 칸도 같은 비율) */
 function wg8Gz(W,si){const S=wqSh(W),z=S.ic8z&&S.ic8z[si];return +z>0?+z:1;}   /* [BUILD 316] 장마다 전체 아이콘 크기 */
-function wg8IcSvg(G,L,k,sel,gz){gz=gz||1;return '<g class="wg8ic"><defs><filter id="wg8o" x="-20%" y="-20%" width="140%" height="140%" primitiveUnits="objectBoundingBox"><feMorphology in="SourceAlpha" operator="dilate" radius="0.045" result="d"/><feFlood flood-color="#fff"/><feComposite in2="d" operator="in" result="o"/><feMerge><feMergeNode in="o"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>'+L.map((a,i)=>{const D=wg8Def(a.t);if(!D)return '';const s=wgS(G,a.x,a.y),sc=a.s||1,on=i===sel;let body='',bw,bh;
+function wg8IcSvg(G,L,k,sel,gz){gz=gz||1;return '<g class="wg8ic"><defs><filter id="wg8o" x="-20%" y="-20%" width="140%" height="140%" primitiveUnits="objectBoundingBox"><feMorphology in="SourceAlpha" operator="dilate" radius="0.022" result="d"/><feFlood flood-color="#fff"/><feComposite in2="d" operator="in" result="o"/><feMerge><feMergeNode in="o"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>'+L.map((a,i)=>{const D=wg8Def(a.t);if(!D)return '';const s=wgS(G,a.x,a.y),sc=a.s||1,on=i===sel;let body='',bw,bh;
   if(a.t==='zone'){bw=(a.w||10)*sc;bh=(a.h||3.5)*sc;body='<rect x="'+(-bw/2)+'" y="'+(-bh/2)+'" width="'+bw+'" height="'+bh+'" fill="#facc15" fill-opacity=".28" stroke="#ca8a04" stroke-width="'+1.6*k+'" stroke-dasharray="'+5*k+' '+3*k+'"/>';}
   else{bw=D[3]*k*sc*gz;bh=D[4]*k*sc*gz;if(a.t==='tma')body='<g filter="url(#wg8o)" transform="translate('+(-bw/2)+','+(-bh/2)+') scale('+(bw/88)+','+(bh/44)+')">'+WG8_TMA+'</g>';
     else if(a.t==='air')body='<g filter="url(#wg8o)" transform="translate('+(-bw/2)+','+(-bh/2)+') scale('+(bw/40)+','+(bh/64)+')">'+WG8_AIR+'</g>';
