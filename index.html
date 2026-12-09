@@ -4449,7 +4449,7 @@ body.swc-drag,body.swc-drag *{cursor:col-resize!important;user-select:none!impor
    BUILD 140: 사업 공정관리 — 측량방법(전체·실시간·탐사)을 공정판 카드 안, 「전체 물량」 제목 앞으로
    BUILD 141: 진행 단계에 「정산진행중」 추가 (정위치DB 와 완료 사이) — 일은 끝났는데 정산상황이 정산완료가 아닌 건
    ======================================================================== */
-const BUILD_NO='309';
+const BUILD_NO='310';
 const LEAD=2;   /* 표 맨 앞 고정 칸 수 : 체크바 + 순번 */
 document.getElementById('buildTag').textContent='BUILD '+BUILD_NO;
 
@@ -13723,7 +13723,7 @@ window.addEventListener('pointerdown',e=>{if(!WQ7_SPM)return;const sv=e.target.c
   const p=wq7ArPt(e),H=+sv.viewBox.baseVal.height,ar=sv._ar.map(x=>Object.assign({},x,{pts:x.pts.map(q=>q.slice())}));let k=ar.findIndex(a=>a.k==='s');
   if(k>=0){const A=ar[k],W=wq7W(A,H,WQ7_HZC),r=sv.getBoundingClientRect(),u=1000/r.width,j=A.pts.findIndex(q=>Math.hypot(q[0]-p[0],q[1]-p[1])<Math.max(9*u,W(q[1])*0.72+4*u));
     if(j>=0){wq7SpCut(A,j);if(!A.pts.length){ar.splice(k,1);k=-1;}WQ7_AS=k;wq7ArCommit(ar);return;}}
-  const q=wq7Snap(p,ar);if(k<0){ar.push({g:3,k:'s',pts:[q],c:'#EA002C',w:24,wb:14});k=ar.length-1;}else ar[k].pts.push(q);WQ7_AS=k;wq7ArCommit(ar);},true);
+  const q=wq7Snap(p,ar);if(k<0){ar.push({g:3,k:'s',pts:[q],c:'#EA002C',w:24,wb:14});k=ar.length-1;}else ar[k].pts.push(q);{const A=ar[k];A.tg=(A.tg||[]).map(t=>Object.assign({},t,{ix:t.ix.slice()}));A.tg.push({t:'측점',ix:[A.pts.length-1],lo:[0,-46]});}WQ7_AS=k;wq7ArCommit(ar);},true);
 /* ===== BUILD 295 : 방향 화살표 = 작업자가 점을 찍어 그림 — 직선(두 점) · 곡선(여러 점, 두 번 누르거나 「완료」) · 찍은 점을 그대로 지남 · 멀수록 가늘게 ===== */
 var WQ7_PM='',WQ7_PP=[];
 function wq7CR(P){if(P.length<3)return P.map(p=>p.slice());const O=[];for(let i=0;i<P.length-1;i++){const p0=P[Math.max(0,i-1)],p1=P[i],p2=P[i+1],p3=P[Math.min(P.length-1,i+2)];for(let t=0;t<10;t++){const s=t/10,s2=s*s,s3=s2*s;
@@ -13837,7 +13837,7 @@ window.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('
 /* 두 번 누르기 : 선 위 = 점 추가 · 흰 원 = 점 빼기 (화살표 · 관로선 공통) */
 window.addEventListener('pointerdown',e=>{if(WQ7_PM)return;const sv=e.target.closest&&e.target.closest('#wq7ArS');if(!sv)return;const now=Date.now(),dbl=now-WQ7_LPD.t<400&&Math.hypot(e.clientX-WQ7_LPD.x,e.clientY-WQ7_LPD.y)<10,pas=WQ7_LPD.as;WQ7_LPD={t:now,x:e.clientX,y:e.clientY,as:WQ7_AS};if(!dbl)return;
   {const S0=sv._ar[pas],g0=e.target.closest('[data-ai]');if(S0&&S0.k==='s'&&!(g0&&+g0.dataset.ai===pas&&e.target.closest('[data-pi]'))){e.preventDefault();e.stopPropagation();WQ7_ADRAG=null;WQ7_PDG=null;WQ7_LPD.t=0;   /* [BUILD 299] 측점 추가 */
-    const ar=sv._ar.map(x=>Object.assign({},x,{pts:x.pts.map(p=>p.slice())}));ar[pas].pts.push(wq7Snap(wq7ArPt(e),ar));WQ7_AS=pas;wq7ArCommit(ar);return;}}
+    const ar=sv._ar.map(x=>Object.assign({},x,{pts:x.pts.map(p=>p.slice())}));ar[pas].pts.push(wq7Snap(wq7ArPt(e),ar));{const A=ar[pas];A.tg=(A.tg||[]).map(t=>Object.assign({},t,{ix:t.ix.slice()}));A.tg.push({t:'측점',ix:[A.pts.length-1],lo:[0,-46]});}WQ7_AS=pas;wq7ArCommit(ar);return;}}
   const g=e.target.closest('[data-ai]');if(!g)return;const ai=+g.dataset.ai,ar=sv._ar.map(x=>Object.assign({},x,{pts:x.pts.map(p=>p.slice())})),A=ar[ai];if(!A||A.g!==3)return;const c=e.target.closest('[data-pi]');if(!c&&(A.k==='s'||A.k==='m'))return;
   e.preventDefault();e.stopPropagation();WQ7_ADRAG=null;WQ7_PDG=null;WQ7_LPD.t=0;
   if(c){if(A.pts.length<=(A.k==='s'?1:2))return toast(A.k==='s'?'측점이 하나뿐이에요 — 지우려면 🗑':'점이 두 개뿐이라 더 뺄 수 없어요');wq7SpCut(A,+c.dataset.pi);}
@@ -13939,8 +13939,8 @@ wq7LabSvg=function(a,k,H,sel){const R=WQ7_RK[a.rk];if(!R||!a.pts||!a.pts.length)
 /* 장표(가운데 큰 장표)의 위험도 표시를 바로 끌어 옮김 */
 window.addEventListener('pointerdown',e=>{const g=e.target.closest&&e.target.closest('[data-lab]');if(!g||g.closest('#wq7ArS'))return;const sv=g.closest('svg'),slot=sv&&sv.parentElement;if(!slot||slot.dataset.rv==null||!slot.closest('#wqStage'))return;
   const d=wpCurD();if(!d)return;const i=+slot.dataset.rv,S=wqSh(wqW(d)),L=S.rv&&S.rv.L&&S.rv.L[i];if(!L||!L.ar)return;const k=+g.dataset.lab,A=L.ar[k];if(!A||(!A.rk&&A.k!=='p'&&A.k!=='m'))return;
-  e.preventDefault();e.stopPropagation();const r=sv.getBoundingClientRect(),H=+sv.viewBox.baseVal.height;WQ7_SLDG={g,sv,i,k,H,r,x0:e.clientX,y0:e.clientY,c0:wq7LabPos(A,H),ar:JSON.parse(JSON.stringify(L.ar)),moved:false};},true);
-window.addEventListener('pointermove',e=>{const D=WQ7_SLDG;if(!D)return;e.stopPropagation();const dx=(e.clientX-D.x0)/D.r.width*1000,dy=(e.clientY-D.y0)/D.r.height*D.H;if(Math.abs(dx)+Math.abs(dy)>2)D.moved=true;D.dx=dx;D.dy=dy;D.g.setAttribute('transform','translate('+dx.toFixed(1)+','+dy.toFixed(1)+')');},true);
+  e.preventDefault();e.stopPropagation();const r=sv.getBoundingClientRect(),H=+sv.viewBox.baseVal.height;WQ7_SLDG={g,sv,i,k,H,r,hz:(L.hz!=null?+L.hz:0.45),x0:e.clientX,y0:e.clientY,c0:wq7LabPos(A,H),ar:JSON.parse(JSON.stringify(L.ar)),moved:false};},true);
+window.addEventListener('pointermove',e=>{const D=WQ7_SLDG;if(!D)return;e.stopPropagation();const dx=(e.clientX-D.x0)/D.r.width*1000,dy=(e.clientY-D.y0)/D.r.height*D.H;if(Math.abs(dx)+Math.abs(dy)>2)D.moved=true;D.dx=dx;D.dy=dy;const A=D.ar[D.k];A.lo=[Math.round(D.c0[0]+dx-A.pts[0][0]),Math.round(D.c0[1]+dy-A.pts[0][1])];D.sv.innerHTML=wq7ArSvg(D.ar,D.H,-1,D.hz);},true);   /* [BUILD 310] 끄는 동안 인출선 고무줄 */
 window.addEventListener('pointerup',e=>{const D=WQ7_SLDG;if(!D)return;WQ7_SLDG=null;e.stopPropagation();if(!D.moved)return;
   const blk=ev=>{ev.stopPropagation();ev.preventDefault();window.removeEventListener('click',blk,true);};window.addEventListener('click',blk,true);setTimeout(()=>window.removeEventListener('click',blk,true),400);
   const d=wpCurD();if(!d)return;const A=D.ar[D.k];A.lo=[Math.round(D.c0[0]+D.dx-A.pts[0][0]),Math.round(D.c0[1]+D.dy-A.pts[0][1])];
@@ -14062,7 +14062,7 @@ function wq7TagEdit(rect,k,ti){const sv=document.getElementById('wq7ArS');if(!sv
 window.addEventListener('pointerdown',e=>{if(WQ7_DLM||WQ7_SPM||WQ7_MHM||WQ7_PM)return;const g=e.target.closest&&e.target.closest('#wq7ArS [data-stg]');if(!g)return;e.preventDefault();e.stopPropagation();
   const id=g.dataset.stg,now=Date.now();if(now-WQ7_TDB.t<420&&WQ7_TDB.id===id){WQ7_TDB.t=0;WQ7_TDG=null;const [k,ti]=id.split(':').map(Number);return wq7TagEdit(g.querySelector('rect'),k,ti);}WQ7_TDB={t:now,id};
   const sv=document.getElementById('wq7ArS'),[k,ti]=id.split(':').map(Number),A=sv._ar[k],H=+sv.viewBox.baseVal.height,p=wq7ArPt(e),c=wq7TagPos(A,A.tg[ti],H);WQ7_TDG={g,k,ti,H,dx:c[0]-p[0],dy:c[1]-p[1],c,moved:false};},true);
-window.addEventListener('pointermove',e=>{const D=WQ7_TDG;if(!D)return;e.stopPropagation();const p=wq7ArPt(e),n=[p[0]+D.dx,p[1]+D.dy];if(Math.hypot(n[0]-D.c[0],n[1]-D.c[1])>2)D.moved=true;D.n=n;D.g.setAttribute('transform','translate('+(n[0]-D.c[0]).toFixed(1)+','+(n[1]-D.c[1]).toFixed(1)+')');},true);
+window.addEventListener('pointermove',e=>{const D=WQ7_TDG;if(!D)return;e.stopPropagation();const p=wq7ArPt(e),n=[p[0]+D.dx,p[1]+D.dy];if(Math.hypot(n[0]-D.c[0],n[1]-D.c[1])>2)D.moved=true;D.n=n;const sv=document.getElementById('wq7ArS');if(sv){const tmp=wq7Cp(sv._ar),A=tmp[D.k],T=A&&A.tg&&A.tg[D.ti];if(T){const a=A.pts[T.ix[0]];T.lo=[n[0]-a[0],n[1]-a[1]];sv.innerHTML=wq7ArSvg(tmp,D.H,WQ7_AS);}}},true);   /* [BUILD 310] 끄는 동안 인출선 고무줄 */
 window.addEventListener('pointerup',e=>{const D=WQ7_TDG;if(!D)return;WQ7_TDG=null;e.stopPropagation();if(!D.moved)return;const sv=document.getElementById('wq7ArS');if(!sv)return;const ar=wq7Cp(sv._ar),A=ar[D.k],T=A.tg[D.ti];
   const hit=A.tg.findIndex((t,i)=>{if(i===D.ti)return false;const B=wq7TagBox(A,t,D.H);return Math.abs(D.n[0]-B.c[0])<=B.w/2+6&&Math.abs(D.n[1]-B.c[1])<=B.h/2+6;});
   if(hit>=0){const X=A.tg[hit];T.ix.forEach(i=>{if(!X.ix.includes(i))X.ix.push(i);});A.tg.splice(D.ti,1);toast('멘트를 합쳤어요 — 「'+(X.t||'측점')+'」 하나로 측점 '+X.ix.length+'개');}
