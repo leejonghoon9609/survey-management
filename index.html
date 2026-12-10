@@ -4462,7 +4462,7 @@ body.swc-drag,body.swc-drag *{cursor:col-resize!important;user-select:none!impor
    BUILD 140: 사업 공정관리 — 측량방법(전체·실시간·탐사)을 공정판 카드 안, 「전체 물량」 제목 앞으로
    BUILD 141: 진행 단계에 「정산진행중」 추가 (정위치DB 와 완료 사이) — 일은 끝났는데 정산상황이 정산완료가 아닌 건
    ======================================================================== */
-const BUILD_NO='328';
+const BUILD_NO='329';
 const LEAD=2;   /* 표 맨 앞 고정 칸 수 : 체크바 + 순번 */
 document.getElementById('buildTag').textContent='BUILD '+BUILD_NO;
 
@@ -14337,24 +14337,32 @@ function wg8NoteTag(G,a,i,k){const c=wgS(G,a.x,a.y),sc=a.s||1,hw=(a.w||8)*sc/2,h
 function wg8Place2(t,e){const d=wpCurD(),G=d&&wgGeo(d),p=wg8Pt(e);if(!G||!G.O||!p)return;const w=wgW(G,p[0],p[1]),L=wg8List(wqW(d),WG8[WQ_CUR]).map(a=>Object.assign({},a));
   const o={t:'note',x:wg8R2(w[0]),y:wg8R2(w[1]),w:8,h:5,s:1,r:0,tx:'특이사항'};L.push(o);if(e.type==='pointerup'){wg8NoteEnd({L,i:L.length-1,moved:false});return;}WG8_NT={L,i:L.length-1,w0:w,moved:false};}
 (function(){const _p=wg8Place;wg8Place=function(t,e){if(t==='note')return wg8Place2(t,e);return _p(t,e);};})();
-function wg8NoteEnd(D){WG8_PICK='';WG8_SEL=D.i;const h=document.getElementById('wgHint');if(h)h.textContent='';wg8Save(D.L);setTimeout(()=>{const x=document.querySelector('#wg8Pal [data-wg8nt]');if(x){x.focus();x.select();}},60);}
+function wg8NoteEnd(D){WG8_PICK='';WG8_SEL=D.i;const h=document.getElementById('wgHint');if(h)h.textContent='';wg8Save(D.L);setTimeout(()=>wg8NoteEdit(D.i),80);}
 window.addEventListener('pointermove',e=>{const D=WG8_NT;if(!D)return;e.stopImmediatePropagation();const d=wpCurD(),G=d&&wgGeo(d),p=wg8Pt(e);if(!G||!p)return;const w=wgW(G,p[0],p[1]),o=D.L[D.i];
   if(Math.hypot(w[0]-D.w0[0],w[1]-D.w0[1])>0.6){D.moved=true;o.x=wg8R2((w[0]+D.w0[0])/2);o.y=wg8R2((w[1]+D.w0[1])/2);o.w=wg8R2(Math.max(0.8,Math.abs(w[0]-D.w0[0])));o.h=wg8R2(Math.max(0.8,Math.abs(w[1]-D.w0[1])));}wg8Re(D.L,D.i);},true);
 window.addEventListener('pointerup',e=>{const D=WG8_NT;if(!D)return;WG8_NT=null;e.stopImmediatePropagation();wg8NoteEnd(D);},true);
 /* 멘트 끌기(고무줄) · 두 번 누르면 멘트 고치기 */
-window.addEventListener('pointerdown',e=>{if(WG8[WQ_CUR]==null||WQ_SEL!==WQ_CUR+'|map8'||WG8_PICK)return;const g=e.target.closest&&e.target.closest('#wgSvg [data-ic8t]');if(!g)return;e.preventDefault();e.stopImmediatePropagation();e.stopPropagation();
+window.addEventListener('pointerdown',e=>{if(WG8[WQ_CUR]==null||WQ_SEL!==WQ_CUR+'|map8'||WG8_PICK)return;const g=e.target.closest&&e.target.closest('[data-ic8t]');if(!g||!e.composedPath().some(x=>x&&x.id==='wgSvg'))return;e.preventDefault();e.stopImmediatePropagation();e.stopPropagation();   /* [BUILD 329] 앞 처리기가 다시 그려 떨어진 요소여도 잡음 */
   const i=+g.dataset.ic8t,d=wpCurD(),L=wg8List(wqW(d),WG8[WQ_CUR]).map(a=>Object.assign({},a));if(!L[i])return;WG8_SEL=i;const lo=Array.isArray(L[i].lo)?L[i].lo:[34,-46];WG8_TD={i,L,x:e.clientX,y:e.clientY,lo0:lo.slice(),moved:false};wg8Re(L,i);},true);
 window.addEventListener('pointermove',e=>{const D=WG8_TD;if(!D)return;e.stopImmediatePropagation();const sv=document.getElementById('wgSvg');const f=sv&&sv.clientWidth?530.4/sv.clientWidth:1,dx=(e.clientX-D.x)*f,dy=(e.clientY-D.y)*f;if(Math.hypot(dx,dy)>1.5)D.moved=true;
   D.L[D.i].lo=[Math.round(D.lo0[0]+dx),Math.round(D.lo0[1]+dy)];wg8Re(D.L,D.i);},true);
-window.addEventListener('pointerup',e=>{const D=WG8_TD;if(!D)return;WG8_TD=null;e.stopImmediatePropagation();if(D.moved)wg8Save(D.L);else wg8PalDraw();},true);
-window.addEventListener('dblclick',e=>{const g=e.target.closest&&e.target.closest('#wgSvg [data-ic8t]');if(!g)return;const x=document.querySelector('#wg8Pal [data-wg8nt]');if(x){x.focus();x.select();}},true);
+var WG8_TUP=null;window.addEventListener('pointerup',e=>{const D=WG8_TD;if(!D)return;WG8_TD=null;e.stopImmediatePropagation();if(D.moved){WG8_TUP=null;wg8Save(D.L);return;}wg8PalDraw();const now=Date.now();if(WG8_TUP&&WG8_TUP.i===D.i&&now-WG8_TUP.t<480){WG8_TUP=null;setTimeout(()=>wg8NoteEdit(D.i),0);}else WG8_TUP={i:D.i,t:now};},true);   /* [BUILD 329] 두 번 누르기는 직접 셈(누를 때 다시 그려 dblclick이 안 옴) */
+window.addEventListener('dblclick',e=>{const g=e.target.closest&&e.target.closest('#wgSvg [data-ic8t]');if(!g)return;e.preventDefault();e.stopImmediatePropagation();wg8NoteEdit(+g.dataset.ic8t);},true);
+/* [BUILD 329] 멘트 = 지도 위에서 바로 고침(두 번 누르기) · Enter 저장 · Shift+Enter 줄바꿈 · Esc 취소 */
+function wg8NoteEdit(i){const old=document.getElementById('wg8NtEd');if(old)old.remove();const r=document.querySelector('#wgSvg [data-ic8t="'+i+'"] rect');const d=wpCurD(),si=WG8[WQ_CUR];if(!r||!d||si==null)return;const A=wg8List(wqW(d),si)[i];if(!A||A.t!=='note')return;
+  const b=r.getBoundingClientRect(),ta=document.createElement('textarea');ta.id='wg8NtEd';ta.value=wg8NoteTx(A);const w=Math.max(170,b.width+40),ln=ta.value.split('\n').length;
+  ta.style.cssText='position:fixed;z-index:9999;left:'+Math.max(4,b.left+b.width/2-w/2)+'px;top:'+Math.max(4,b.top-4)+'px;width:'+w+'px;height:'+Math.max(34,ln*19+14)+'px;font-weight:700;font-size:13.5px;line-height:1.35;font-family:inherit;padding:5px 8px;border:2px solid #EA002C;border-radius:6px;background:#fff;color:#111;text-align:center;resize:none;box-shadow:0 4px 14px rgba(0,0,0,.25);outline:none';
+  document.body.appendChild(ta);ta.focus();ta.select();let done=false;
+  const fin=ok=>{if(done)return;done=true;const v=ta.value.replace(/\s+$/,'');ta.remove();if(!ok)return;const d2=wpCurD();if(!d2)return;const L=wg8List(wqW(d2),si).map(a=>Object.assign({},a));if(!L[i]||L[i].t!=='note')return;L[i].tx=v.trim()?v:'특이사항';WG8_SEL=i;wg8Save(L);};
+  ta.addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();fin(true);}else if(e.key==='Escape'){e.preventDefault();fin(false);}else setTimeout(()=>{ta.style.height=Math.max(34,ta.value.split('\n').length*19+14)+'px';},0);});
+  ta.addEventListener('blur',()=>fin(true));}
 /* 고르기 안내 */
 window.addEventListener('pointerup',()=>{if(WG8_PICK!=='note')return;setTimeout(()=>{const h=document.getElementById('wgHint');if(h&&WG8_PICK==='note')h.textContent='지도에서 특이사항 구역을 끌어서 그려요 (누르기만 하면 기본 크기) · 그만하려면 다시 누르거나 Esc';},0);},true);
 /* 팔레트 : 진행 방향 줄 끝에 「⚠ 특이사항」 · 특이사항을 고르면 멘트 입력 칸 */
 (function(){const _ph=wg8PalHtml;wg8PalHtml=function(){let h=_ph();try{const d=wpCurD(),si=WG8[WQ_CUR];if(!d||si==null)return h;const A=wg8List(wqW(d),si)[WG8_SEL];
   const btn='<button type="button" data-wg8p="note" class="ntb'+(WG8_PICK==='note'?' on':'')+'" title="누르고 지도에서 구역을 끌어 그려요 · 멘트는 끌어 옮기면 인출선이 따라와요"><svg viewBox="0 0 30 22" width="30" height="22" style="pointer-events:none"><rect x="2" y="7" width="15" height="12" fill="#EA002C" fill-opacity=".14" stroke="#EA002C" stroke-width="1.6" stroke-dasharray="3 2"/><line x1="17" y1="10" x2="21" y2="7" stroke="#EA002C" stroke-width="1.2"/><rect x="19" y="2" width="10" height="7" rx="1.5" fill="#fff" stroke="#EA002C" stroke-width="1.2"/></svg><span>특이사항</span></button>';
   h=h.replace('</span></div><div class="ed">','</span>'+btn+'</div><div class="ed">');
-  if(A&&A.t==='note')h=h.replace('<div class="ed">','<div class="nt"><b>특이사항 멘트</b><textarea data-wg8nt rows="2" placeholder="예) 보도 턱 높음 · 버스정류장 앞 보행자 주의">'+esc(wg8NoteTx(A))+'</textarea><span>Enter = 줄바꿈 · 멘트는 지도에서 끌어 옮겨요</span></div><div class="ed">');}catch(_){}return h;};})();
+}catch(_){}return h;};})();
 document.addEventListener('input',e=>{const x=e.target.closest&&e.target.closest('#wg8Pal [data-wg8nt]');if(!x)return;const d=wpCurD(),si=WG8[WQ_CUR];if(!d||si==null||WG8_SEL<0)return;const L=wg8List(wqW(d),si).map(a=>Object.assign({},a));if(!L[WG8_SEL]||L[WG8_SEL].t!=='note')return;
   L[WG8_SEL].tx=x.value;wg8Re(L,WG8_SEL);clearTimeout(x._t);const sel=WG8_SEL;x._t=setTimeout(()=>{wqMod(d,S=>{S.ic8=Object.assign({},S.ic8||{});const M=(S.ic8[si]||[]).map(a=>Object.assign({},a));if(M[sel]&&M[sel].t==='note')M[sel].tx=x.value;S.ic8[si]=M;});wqPage();wqThumb(WQ_CUR);},400);},true);
 (function(){const st=document.createElement('style');st.textContent='#wpEd .wg8-pal .dr button.ntb{margin-left:auto;width:64px;border-color:#fca5a5!important;color:#b91c1c!important;font-weight:700}#wpEd .wg8-pal .dr button.ntb.on{border-color:#EA002C!important;box-shadow:0 0 0 2px #fecaca!important;background:#fff1f2!important}'
